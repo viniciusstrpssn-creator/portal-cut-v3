@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="320" height="110">
+  <rect width="320" height="110" fill="transparent"/>
+  <g transform="translate(36, 26)">
+    <polygon points="0,48 22,6 44,48 34,48 22,24 10,48" fill="#E52229"/>
+    <polygon points="15,48 22,34 29,48" fill="#111827"/>
+    <text x="58" y="45" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="800" font-size="38" fill="#111827" letter-spacing="2.5">AHEAD</text>
+    <rect x="58" y="52" width="144" height="3" rx="1.5" fill="#E52229"/>
+  </g>
+</svg>

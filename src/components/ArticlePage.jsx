@@ -1,0 +1,253 @@
+import { useState } from 'react';
+import {
+  ArrowLeft, Clock, Share2, Check, ChevronRight, TrendingUp, ExternalLink, Newspaper, Quote
+} from 'lucide-react';
+import { ultimasNoticias, indicadoresEconomicos, relacionadas } from '../data/portalData';
+
+export default function ArticlePage({ article, onBack, onOpenArticle }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* fallback silencioso */
+    }
+  };
+
+  const relatedList = relacionadas.filter((r) => r.slug !== article.slug).slice(0, 3);
+
+  return (
+    <main className="w-full page-gutter py-7">
+      {/* Breadcrumb + Botão Voltar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90">
+        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-cut-red font-semibold hover:underline cursor-pointer"
+          >
+            <ArrowLeft size={14} /> Início
+          </button>
+          <ChevronRight size={13} className="text-gray-400" />
+          <span className="uppercase tracking-wider font-semibold text-gray-700">{article.category}</span>
+        </nav>
+
+        <span className="text-[11px] font-mono text-gray-400 hidden sm:inline">
+          URL própria da matéria • otimizada para métricas e SEO
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
+        {/* COLUNA DA MATÉRIA COMPLETA */}
+        <article className="xl:col-span-8 bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6 sm:p-8 lg:p-10">
+          {/* Categoria & Etiqueta */}
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="bg-cut-red text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+              {article.category}
+            </span>
+            {article.isOpinion && (
+              <span className="bg-red-50 text-cut-red border border-red-200 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                Artigos &amp; Opiniões
+              </span>
+            )}
+          </div>
+
+          {/* Manchete Principal */}
+          <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2.35rem] text-gray-900 leading-[1.2] tracking-tight mb-5">
+            {article.title}
+          </h1>
+
+          {/* Box de Colunista (se for Artigo/Opinião) ou Metadados da Redação */}
+          <div className="flex flex-wrap items-center justify-between gap-4 py-4 mb-6 border-y border-gray-100">
+            <div className="flex items-center gap-3">
+              {article.isOpinion ? (
+                <div
+                  className={`w-11 h-11 rounded-full ${article.avatarColor || 'bg-cut-red'} text-white font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-sm`}
+                >
+                  {article.initials || 'CUT'}
+                </div>
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-red-50 text-cut-red font-display font-bold text-xs flex items-center justify-center shrink-0 border border-red-100">
+                  CUT
+                </div>
+              )}
+              <div>
+                <div className="text-sm font-semibold text-gray-900">{article.author}</div>
+                <div className="text-xs text-gray-500 flex flex-wrap items-center gap-2">
+                  <span>{article.authorRole}</span>
+                  <span>•</span>
+                  <span>{article.publishedAt}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-xs text-gray-500 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200/70">
+                <Clock size={13} /> {article.readTime}
+              </span>
+              <button
+                onClick={handleCopyLink}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-gray-100 hover:bg-cut-red hover:text-white text-gray-700 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"
+              >
+                {copied ? <Check size={13} /> : <Share2 size={13} />}
+                <span>{copied ? 'Link copiado' : 'Compartilhar'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Foto Principal (Luminosa, sem filtro escuro) */}
+          {article.image && (
+            <figure className="mb-7">
+              <div className="rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full max-h-[460px] object-cover"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-xs text-gray-500 flex items-center justify-between gap-2">
+                <span>{article.title}</span>
+                <span className="shrink-0 font-medium text-gray-400">{article.photoCredit}</span>
+              </figcaption>
+            </figure>
+          )}
+
+          {/* Corpo Editorial da Matéria */}
+          <div className="space-y-5 text-gray-700 text-[15px] sm:text-base leading-[1.85] font-normal">
+            {article.paragraphs.map((p, idx) => (
+              <div key={idx}>
+                <p className={idx === 0 ? 'text-gray-900 font-medium text-base sm:text-[17px]' : ''}>
+                  {p}
+                </p>
+                {idx === 1 && article.pullQuote && (
+                  <blockquote className="my-7 pl-5 pr-4 py-4 border-l-4 border-cut-red bg-red-50/50 rounded-r-2xl">
+                    <Quote size={20} className="text-cut-red/40 mb-1.5" />
+                    <p className="font-serif italic text-lg sm:text-xl text-gray-900 leading-relaxed">
+                      {article.pullQuote}
+                    </p>
+                  </blockquote>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Tags da Matéria */}
+          <div className="mt-8 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider mr-1">Temas:</span>
+            {article.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-xs font-medium bg-gray-100 text-gray-700 px-3 py-1 rounded-full"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Matérias Relacionadas ao final do artigo */}
+          <div className="mt-10 pt-8 border-t border-gray-200">
+            <div className="flex items-center gap-2.5 mb-5">
+              <span className="w-1.5 h-5 bg-cut-red rounded-full" />
+              <h2 className="font-display font-bold text-lg text-gray-900">Matérias relacionadas</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {relatedList.map((rel) => (
+                <article
+                  key={rel.id}
+                  onClick={() => onOpenArticle(rel)}
+                  className="group cursor-pointer rounded-2xl overflow-hidden border border-gray-200/80 bg-[#FAFAFC] hover:border-cut-red hover:shadow-md transition-all flex flex-col"
+                >
+                  <div className="h-32 overflow-hidden relative">
+                    <img
+                      src={rel.image}
+                      alt={rel.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-3.5 flex-1">
+                    <span className="text-[10px] font-semibold uppercase text-cut-red tracking-wider block mb-1">
+                      {rel.category}
+                    </span>
+                    <h3 className="font-display font-semibold text-sm text-gray-900 group-hover:text-cut-red transition-colors leading-snug">
+                      {rel.title}
+                    </h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Botão Voltar no rodapé da matéria */}
+          <div className="mt-8 pt-6 border-t border-gray-100">
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-2 bg-cut-red hover:bg-cut-red-dark text-white px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              <ArrowLeft size={14} /> Voltar para a capa do Portal CUT
+            </button>
+          </div>
+        </article>
+
+        {/* SIDEBAR DA PÁGINA DE MATÉRIA */}
+        <aside className="xl:col-span-4 space-y-6">
+          {/* Últimas Notícias */}
+          <div className="bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6">
+            <div className="flex items-center gap-2 mb-4 text-cut-red">
+              <Newspaper size={18} />
+              <h3 className="font-display font-bold text-lg text-gray-900">Últimas notícias</h3>
+            </div>
+            <ul className="divide-y divide-gray-100">
+              {ultimasNoticias.slice(0, 5).map((u) => (
+                <li key={u.id} className="py-3 first:pt-0 last:pb-0">
+                  <button
+                    onClick={() => onOpenArticle(u)}
+                    className="group text-left w-full cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2 text-[11px] mb-1">
+                      <span className="text-cut-red font-semibold uppercase tracking-wider">{u.category}</span>
+                      <span className="text-gray-300">•</span>
+                      <span className="text-gray-400">{u.hora}</span>
+                    </div>
+                    <h4 className="font-display font-semibold text-sm text-gray-800 group-hover:text-cut-red transition-colors leading-snug">
+                      {u.title}
+                    </h4>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Indicadores Econômicos */}
+          <div className="bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6">
+            <div className="flex items-center gap-2 mb-1">
+              <TrendingUp size={18} className="text-cut-red" />
+              <h3 className="font-display font-bold text-lg text-gray-900">Indicadores Econômicos</h3>
+            </div>
+            <p className="text-[11px] text-gray-400 mb-4">Fonte: DIEESE / IBGE</p>
+            <ul className="divide-y divide-gray-100">
+              {indicadoresEconomicos.map((i) => (
+                <li key={i.label} className="py-2.5 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs text-gray-700 font-medium">{i.label}</div>
+                    <div className="text-[10px] text-gray-400">{i.var}</div>
+                  </div>
+                  <div className="font-display font-bold text-base text-gray-900">{i.valor}</div>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="https://www.dieese.org.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 text-xs font-semibold text-cut-red hover:underline flex items-center gap-1"
+            >
+              Ver todos os indicadores <ExternalLink size={12} />
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="320" height="110">
+  <rect width="320" height="110" fill="transparent"/>
+  <g transform="translate(20, 18)">
+    <rect x="0" y="4" width="76" height="66" rx="10" fill="#1E2DBE"/>
+    <!-- Engrenagem estilizada OIT -->
+    <circle cx="38" cy="37" r="22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 4" opacity="0.55"/>
+    <text x="38" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF" letter-spacing="1">OIT</text>
+  </g>
+  <text x="112" y="43" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="700" font-size="15" fill="#1E2DBE">Organização</text>
+  <text x="112" y="62" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="700" font-size="15" fill="#1E2DBE">Internacional</text>
+  <text x="112" y="81" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="600" font-size="14" fill="#4B5563">do Trabalho</text>
+</svg>

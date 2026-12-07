@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="320" height="110">
+  <rect width="320" height="110" fill="transparent"/>
+  <!-- Emblema geométrico Agência Brasil (EBC) -->
+  <g transform="translate(22, 22)">
+    <rect x="0" y="10" width="44" height="44" rx="10" fill="#009C3B"/>
+    <polygon points="22,16 39,32 22,48 5,32" fill="#FFDF00"/>
+    <circle cx="22" cy="32" r="9.5" fill="#002776"/>
+    <path d="M13.5,31 Q22,27 30.5,33" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="80" y="50" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="600" font-size="21" fill="#007A33" letter-spacing="-0.3">Agência</text>
+  <text x="80" y="79" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-weight="800" font-size="31" fill="#002776" letter-spacing="-0.6">Brasil</text>
+  <rect x="172" y="61" width="34" height="16" rx="3" fill="#009C3B"/>
+  <text x="189" y="73" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF">EBC</text>
+</svg>
