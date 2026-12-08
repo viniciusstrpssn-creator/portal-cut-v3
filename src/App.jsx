@@ -213,9 +213,11 @@ export default function App() {
   const [contatoEnviado, setContatoEnviado] = useState(false);
 
   const gridRef = useRef(null);
+  const asideRef = useRef(null);
   const maisLidasRef = useRef(null);
   const videosRef = useRef(null);
   const parceirosRef = useRef(null);
+  const [asideStickyTop, setAsideStickyTop] = useState(null);
 
   const isHome = route.view === 'home';
 
@@ -299,6 +301,36 @@ export default function App() {
       });
     }, gridRef);
     return () => ctx.revert();
+  }, [isHome]);
+
+  /* Sidebar Bottom-Sticky inteligente no desktop (>= 1280px): trava no final evitando área em branco */
+  useEffect(() => {
+    if (!isHome) return undefined;
+    const updateSticky = () => {
+      const el = asideRef.current;
+      if (!el || window.innerWidth < 1280) {
+        setAsideStickyTop(null);
+        return;
+      }
+      const headerOffset = 132;
+      const bottomGap = 24;
+      const asideHeight = el.offsetHeight;
+      const available = window.innerHeight - headerOffset - bottomGap;
+      if (asideHeight <= available) {
+        setAsideStickyTop(headerOffset);
+      } else {
+        setAsideStickyTop(window.innerHeight - asideHeight - bottomGap);
+      }
+    };
+
+    updateSticky();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateSticky) : null;
+    if (ro && asideRef.current) ro.observe(asideRef.current);
+    window.addEventListener('resize', updateSticky);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', updateSticky);
+    };
   }, [isHome]);
 
   /* Acessibilidade */
@@ -387,7 +419,7 @@ export default function App() {
   const currentHero = destaquesSlider[heroIdx];
 
   return (
-    <div className="relative min-h-screen bg-[#F7F7F9] font-sans overflow-x-hidden text-cut-dark selection:bg-cut-red selection:text-white">
+    <div className="relative min-h-screen bg-[#F7F7F9] font-sans overflow-x-clip text-cut-dark selection:bg-cut-red selection:text-white">
       {/* ============================================================== */}
       {/* BARRA UTILITÁRIA SUPERIOR — sincronizada no mesmo breakpoint   */}
       {/* do menu principal (xl >= 1280px). Some quando vira burger menu */}
@@ -1225,9 +1257,13 @@ export default function App() {
               </div>
 
               {/* ============================================================ */}
-              {/* SIDEBAR DIREITA (3 colunas)                                  */}
+              {/* SIDEBAR DIREITA (3 colunas — sticky pelo final no desktop)   */}
               {/* ============================================================ */}
-              <aside className="xl:col-span-3 space-y-6 xl:mt-[3.1rem]">
+              <aside
+                ref={asideRef}
+                style={asideStickyTop !== null ? { top: `${asideStickyTop}px` } : undefined}
+                className="xl:col-span-3 space-y-6 xl:mt-[3.1rem] xl:sticky xl:self-start"
+              >
                 {/* ITEM 16: ÚLTIMAS NOTÍCIAS NA SIDEBAR DIREITA (no lugar de Mais Lidas) */}
                 <div className="bento-item bg-white rounded-3xl border border-gray-200/80 shadow-sm p-5">
                   <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-100 text-cut-red">

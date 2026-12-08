@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   ArrowLeft, Clock, Share2, Check, ChevronRight, TrendingUp, ExternalLink, Newspaper, Quote
 } from 'lucide-react';
@@ -6,6 +6,36 @@ import { ultimasNoticias, indicadoresEconomicos, relacionadas } from '../data/po
 
 export default function ArticlePage({ article, onBack, onOpenArticle }) {
   const [copied, setCopied] = useState(false);
+  const asideRef = useRef(null);
+  const [asideStickyTop, setAsideStickyTop] = useState(null);
+
+  useEffect(() => {
+    const updateSticky = () => {
+      const el = asideRef.current;
+      if (!el || window.innerWidth < 1280) {
+        setAsideStickyTop(null);
+        return;
+      }
+      const headerOffset = 132;
+      const bottomGap = 24;
+      const asideHeight = el.offsetHeight;
+      const available = window.innerHeight - headerOffset - bottomGap;
+      if (asideHeight <= available) {
+        setAsideStickyTop(headerOffset);
+      } else {
+        setAsideStickyTop(window.innerHeight - asideHeight - bottomGap);
+      }
+    };
+
+    updateSticky();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateSticky) : null;
+    if (ro && asideRef.current) ro.observe(asideRef.current);
+    window.addEventListener('resize', updateSticky);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', updateSticky);
+    };
+  }, [article.slug]);
 
   const handleCopyLink = async () => {
     try {
@@ -186,8 +216,12 @@ export default function ArticlePage({ article, onBack, onOpenArticle }) {
           </div>
         </article>
 
-        {/* SIDEBAR DA PÁGINA DE MATÉRIA */}
-        <aside className="xl:col-span-4 space-y-6">
+        {/* SIDEBAR DA PÁGINA DE MATÉRIA (sticky pelo final no desktop) */}
+        <aside
+          ref={asideRef}
+          style={asideStickyTop !== null ? { top: `${asideStickyTop}px` } : undefined}
+          className="xl:col-span-4 space-y-6 xl:sticky xl:self-start"
+        >
           {/* Últimas Notícias */}
           <div className="bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6">
             <div className="flex items-center gap-2 mb-4 text-cut-red">
