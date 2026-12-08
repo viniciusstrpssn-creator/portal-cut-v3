@@ -27,6 +27,10 @@ import {
 } from './data/portalData';
 import ArticlePage from './components/ArticlePage';
 import VideoPlayer from './components/VideoPlayer';
+import NoticiasPage from './components/NoticiasPage';
+import OpiniaoPage from './components/OpiniaoPage';
+import MultimidiaPage from './components/MultimidiaPage';
+import BuscaPage from './components/BuscaPage';
 
 /* ------------------------------------------------------------------ */
 /* COMPONENTES DE UI                                                   */
@@ -150,14 +154,25 @@ const PhotoOverlayCard = ({ item, onOpen, className = '' }) => (
 /* ------------------------------------------------------------------ */
 
 export default function App() {
-  /* Roteamento real via URL (/materia/<slug>) para métricas e página própria (Item 2) */
-  const getInitialArticle = () => {
-    const match = window.location.pathname.match(/^\/materia\/([^/]+)/);
-    if (match) return findArticleBySlug(match[1]);
-    return null;
+  /* Roteamento real via URL (/materia/:slug, /noticias, /opiniao, /multimidia, /busca?q=...) */
+  const resolveRouteFromLocation = () => {
+    const path = window.location.pathname;
+    const matchMateria = path.match(/^\/materia\/([^/]+)/);
+    if (matchMateria) {
+      const found = findArticleBySlug(matchMateria[1]);
+      if (found) return { view: 'article', article: found, query: '' };
+    }
+    if (path === '/noticias') return { view: 'noticias', article: null, query: '' };
+    if (path === '/opiniao') return { view: 'opiniao', article: null, query: '' };
+    if (path === '/multimidia') return { view: 'multimidia', article: null, query: '' };
+    if (path === '/busca') {
+      const params = new URLSearchParams(window.location.search);
+      return { view: 'busca', article: null, query: params.get('q') || '' };
+    }
+    return { view: 'home', article: null, query: '' };
   };
 
-  const [activeArticle, setActiveArticle] = useState(getInitialArticle);
+  const [route, setRoute] = useState(resolveRouteFromLocation);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   /* Slider do Destaque Principal (Hero) */
@@ -173,9 +188,8 @@ export default function App() {
   const [selectedRamo, setSelectedRamo] = useState('CNTE');
   const [searchRamo, setSearchRamo] = useState('');
 
-  /* Busca IA, idioma, acessibilidade, vídeos, contato */
-  const [iaQuery, setIaQuery] = useState('');
-  const [iaAnswer, setIaAnswer] = useState(null);
+  /* Busca, idioma, acessibilidade, vídeos, contato */
+  const [iaQuery, setIaQuery] = useState(route.query || '');
   const [idioma, setIdioma] = useState('pt');
   const [a11yOpen, setA11yOpen] = useState(false);
   const [fontScale, setFontScale] = useState(100);
@@ -190,27 +204,45 @@ export default function App() {
   const videosRef = useRef(null);
   const parceirosRef = useRef(null);
 
-  /* Navegação para página própria da matéria */
-  const openArticle = useCallback((item) => {
-    const resolved = findArticleBySlug(item.slug) || item;
-    setActiveArticle(resolved);
-    const nextUrl = `/materia/${resolved.slug}`;
-    if (window.location.pathname !== nextUrl) {
-      window.history.pushState({ slug: resolved.slug }, '', nextUrl);
+  const isHome = route.view === 'home';
+
+  /* Navegação para rotas próprias */
+  const openPage = useCallback((view, url, extra = {}) => {
+    setRoute({ view, article: extra.article || null, query: extra.query || '' });
+    if (`${window.location.pathname}${window.location.search}` !== url) {
+      window.history.pushState({ view }, '', url);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openArticle = useCallback(
+    (item) => {
+      const resolved = findArticleBySlug(item.slug) || item;
+      openPage('article', `/materia/${resolved.slug}`, { article: resolved });
+    },
+    [openPage]
+  );
+
+  const openSearch = useCallback(
+    (q) => {
+      const clean = q.trim();
+      setIaQuery(clean);
+      const url = clean ? `/busca?q=${encodeURIComponent(clean)}` : '/busca';
+      openPage('busca', url, { query: clean });
+    },
+    [openPage]
+  );
+
   const goHome = useCallback((hash) => {
-    setActiveArticle(null);
-    if (window.location.pathname !== '/') {
+    setRoute({ view: 'home', article: null, query: '' });
+    if (window.location.pathname !== '/' || window.location.search) {
       window.history.pushState({}, '', '/');
     }
     if (hash) {
       setTimeout(() => {
         const el = document.querySelector(hash);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+      }, 80);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -219,12 +251,9 @@ export default function App() {
   /* Suporte ao botão Voltar/Avançar do navegador */
   useEffect(() => {
     const onPopState = () => {
-      const match = window.location.pathname.match(/^\/materia\/([^/]+)/);
-      if (match) {
-        setActiveArticle(findArticleBySlug(match[1]));
-      } else {
-        setActiveArticle(null);
-      }
+      const next = resolveRouteFromLocation();
+      setRoute(next);
+      if (next.view === 'busca') setIaQuery(next.query);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', onPopState);
@@ -233,16 +262,16 @@ export default function App() {
 
   /* Auto-rotação suave do Slider Hero */
   useEffect(() => {
-    if (heroPaused || activeArticle) return undefined;
+    if (heroPaused || !isHome) return undefined;
     const t = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % destaquesSlider.length);
     }, 6500);
     return () => clearInterval(t);
-  }, [heroPaused, activeArticle]);
+  }, [heroPaused, isHome]);
 
   /* Animação de entrada na capa */
   useEffect(() => {
-    if (activeArticle || !gridRef.current) return undefined;
+    if (!isHome || !gridRef.current) return undefined;
     const ctx = gsap.context(() => {
       gsap.from('.bento-item', {
         y: 22,
@@ -253,7 +282,7 @@ export default function App() {
       });
     }, gridRef);
     return () => ctx.revert();
-  }, [activeArticle]);
+  }, [isHome]);
 
   /* Acessibilidade */
   useEffect(() => {
@@ -274,7 +303,7 @@ export default function App() {
     e.preventDefault();
     const q = iaQuery.trim();
     if (!q) return;
-    setIaAnswer(q);
+    openSearch(q);
   };
 
   const handleIndicar = async () => {
@@ -346,7 +375,7 @@ export default function App() {
             >
               <Mail size={12} /> Webmail
             </button>
-            <button onClick={() => goHome('#multimidia')} className="hover:text-white transition-colors cursor-pointer">
+            <button onClick={() => openPage('multimidia', '/multimidia')} className="hover:text-white transition-colors cursor-pointer">
               Multimídia
             </button>
 
@@ -426,33 +455,35 @@ export default function App() {
           {/* Navegação Principal (Fonte mais leve e espaçada - Item 14) */}
           <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold tracking-wide">
             {[
-              ['#noticias', 'Notícias'],
-              ['#opiniao', 'Opinião'],
-              ['#campanhas', 'Campanhas'],
-              ['#multimidia', 'Multimídia'],
-              ['#estaduais', 'Estaduais'],
-              ['#ramos', 'Ramos'],
-              ['#institucional', 'Institucional'],
-            ].map(([href, label]) => (
+              { label: 'Notícias', active: route.view === 'noticias', action: () => openPage('noticias', '/noticias') },
+              { label: 'Opinião', active: route.view === 'opiniao', action: () => openPage('opiniao', '/opiniao') },
+              { label: 'Campanhas', active: false, action: () => goHome('#campanhas') },
+              { label: 'Multimídia', active: route.view === 'multimidia', action: () => openPage('multimidia', '/multimidia') },
+              { label: 'Estaduais', active: false, action: () => goHome('#estaduais') },
+              { label: 'Ramos', active: false, action: () => goHome('#ramos') },
+              { label: 'Institucional', active: false, action: () => goHome('#institucional') },
+            ].map((nav) => (
               <button
-                key={href}
-                onClick={() => goHome(href)}
-                className="text-white/95 hover:text-white transition-colors py-1 border-b-2 border-transparent hover:border-white cursor-pointer"
+                key={nav.label}
+                onClick={nav.action}
+                className={`text-white/95 hover:text-white transition-colors py-1 border-b-2 cursor-pointer ${
+                  nav.active ? 'border-white text-white' : 'border-transparent hover:border-white'
+                }`}
               >
-                {label}
+                {nav.label}
               </button>
             ))}
           </nav>
 
-          {/* Busca com IA */}
+          {/* Busca no Portal */}
           <form onSubmit={handleIaSearch} className="flex-1 max-w-xs xl:max-w-sm ml-auto relative" role="search">
             <Sparkles size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cut-red" />
             <input
               type="text"
               value={iaQuery}
               onChange={(e) => setIaQuery(e.target.value)}
-              placeholder="Pergunte à IA da CUT..."
-              aria-label="Busca com inteligência artificial"
+              placeholder="Buscar no Portal CUT..."
+              aria-label="Busca no Portal CUT"
               className="w-full bg-white text-gray-900 placeholder-gray-500 pl-9 pr-20 py-2.5 rounded-full text-xs font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-white/80"
             />
             <button
@@ -465,26 +496,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Resposta da busca com IA */}
-      {iaAnswer && (
-        <div className="bg-white border-b border-gray-200 page-gutter py-4">
-          <div className="w-full flex items-start gap-3">
-            <div className="w-8 h-8 rounded-full bg-cut-red text-white flex items-center justify-center shrink-0">
-              <Sparkles size={15} />
-            </div>
-            <div className="flex-1 text-sm">
-              <div className="font-semibold text-gray-900 mb-1">Busca com IA: “{iaAnswer}”</div>
-              <p className="text-gray-600 text-xs leading-relaxed">
-                Aqui a IA da CUT resume as matérias, notas oficiais e documentos relacionados à sua pergunta com links diretos para as páginas de cada matéria.
-              </p>
-            </div>
-            <button onClick={() => setIaAnswer(null)} aria-label="Fechar resposta" className="text-gray-400 hover:text-cut-red cursor-pointer">
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Menu mobile */}
       <div
         className={`fixed inset-0 z-30 bg-white/98 backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:hidden ${
@@ -493,23 +504,23 @@ export default function App() {
       >
         <div className="pt-28 px-8 flex flex-col space-y-4 text-lg font-display font-semibold text-gray-900">
           {[
-            ['#noticias', 'Notícias'],
-            ['#opiniao', 'Artigos & Opiniões'],
-            ['#campanhas', 'Campanhas'],
-            ['#multimidia', 'Multimídia'],
-            ['#estaduais', 'Estaduais'],
-            ['#ramos', 'Ramos'],
-            ['#institucional', 'Institucional'],
-          ].map(([href, label]) => (
+            { label: 'Notícias', action: () => openPage('noticias', '/noticias') },
+            { label: 'Artigos & Opiniões', action: () => openPage('opiniao', '/opiniao') },
+            { label: 'Campanhas', action: () => goHome('#campanhas') },
+            { label: 'Multimídia', action: () => openPage('multimidia', '/multimidia') },
+            { label: 'Estaduais', action: () => goHome('#estaduais') },
+            { label: 'Ramos', action: () => goHome('#ramos') },
+            { label: 'Institucional', action: () => goHome('#institucional') },
+          ].map((nav) => (
             <button
-              key={href}
+              key={nav.label}
               onClick={() => {
                 setIsMenuOpen(false);
-                goHome(href);
+                nav.action();
               }}
               className="text-left hover:text-cut-red transition-colors"
             >
-              {label}
+              {nav.label}
             </button>
           ))}
 
@@ -537,13 +548,39 @@ export default function App() {
       </div>
 
       {/* ============================================================== */}
-      {/* ROTEAMENTO: PÁGINA PRÓPRIA DA MATÉRIA (ITEM 2) OU CAPA DO SITE */}
+      {/* ROTEAMENTO DE PÁGINAS PRÓPRIAS                                 */}
       {/* ============================================================== */}
-      {activeArticle ? (
+      {route.view === 'article' && route.article ? (
         <ArticlePage
-          article={activeArticle}
+          article={route.article}
           onBack={() => goHome()}
           onOpenArticle={openArticle}
+        />
+      ) : route.view === 'noticias' ? (
+        <NoticiasPage onBack={() => goHome()} onOpenArticle={openArticle} />
+      ) : route.view === 'opiniao' ? (
+        <OpiniaoPage onBack={() => goHome()} onOpenArticle={openArticle} />
+      ) : route.view === 'multimidia' ? (
+        <MultimidiaPage
+          onBack={() => goHome()}
+          onOpenArticle={openArticle}
+          onOpenVideo={(idx) => setVideoIdx(idx)}
+        />
+      ) : route.view === 'busca' ? (
+        <BuscaPage
+          initialQuery={route.query}
+          onSearchChange={openSearch}
+          onBack={() => goHome()}
+          onOpenArticle={openArticle}
+          onOpenVideo={(idx) => setVideoIdx(idx)}
+          onSelectEstado={(uf) => {
+            setSelectedEstado(uf);
+            goHome('#estaduais');
+          }}
+          onSelectRamo={(sigla) => {
+            setSelectedRamo(sigla);
+            goHome('#ramos');
+          }}
         />
       ) : (
         <>
@@ -871,7 +908,7 @@ export default function App() {
                     subtitle="Análises, colunas e pontos de vista de lideranças sindicais e especialistas"
                     action={
                       <button
-                        onClick={() => openArticle(artigosOpiniao[0])}
+                        onClick={() => openPage('opiniao', '/opiniao')}
                         className="text-cut-red text-xs font-semibold flex items-center gap-1 hover:underline cursor-pointer"
                       >
                         Todos os artigos <ChevronRight size={14} />
@@ -1161,7 +1198,7 @@ export default function App() {
                   Multimídia
                 </h2>
                 <button
-                  onClick={() => openArticle(multimediaItems[0])}
+                  onClick={() => openPage('multimidia', '/multimidia')}
                   className="bg-white text-cut-red-dark hover:bg-red-50 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
                 >
                   Acessar Multimídia <ChevronRight size={15} />
@@ -1447,10 +1484,10 @@ export default function App() {
               Navegação
             </h4>
             <ul className="space-y-2 text-xs text-red-100/80">
-              <li><button onClick={() => goHome('#noticias')} className="hover:text-white cursor-pointer">Notícias</button></li>
-              <li><button onClick={() => goHome('#opiniao')} className="hover:text-white cursor-pointer">Artigos e Opiniões</button></li>
+              <li><button onClick={() => openPage('noticias', '/noticias')} className="hover:text-white cursor-pointer">Notícias</button></li>
+              <li><button onClick={() => openPage('opiniao', '/opiniao')} className="hover:text-white cursor-pointer">Artigos e Opiniões</button></li>
               <li><button onClick={() => goHome('#campanhas')} className="hover:text-white cursor-pointer">Campanhas</button></li>
-              <li><button onClick={() => goHome('#multimidia')} className="hover:text-white cursor-pointer">Multimídia</button></li>
+              <li><button onClick={() => openPage('multimidia', '/multimidia')} className="hover:text-white cursor-pointer">Multimídia</button></li>
               <li><button onClick={() => goHome('#estaduais')} className="hover:text-white cursor-pointer">Estaduais</button></li>
               <li><button onClick={() => goHome('#ramos')} className="hover:text-white cursor-pointer">Ramos</button></li>
             </ul>
