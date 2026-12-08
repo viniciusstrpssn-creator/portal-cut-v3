@@ -496,7 +496,7 @@ export const parceiros = [
   { sigla: 'IndustriALL', nome: 'IndustriALL Global Union', url: 'https://www.industriall-union.org', logo: '/images/parceiros/industriaal_norm.png' },
   { sigla: 'Agência Brasil', nome: 'Agência Brasil (EBC)', url: 'https://agenciabrasil.ebc.com.br', logo: '/images/parceiros/agencia-brasil.svg' },
   { sigla: 'ICL', nome: 'Instituto Conhecimento Liberta', url: 'https://iclnoticias.com.br', logo: '/images/parceiros/icl.svg' },
-  { sigla: 'OIT', nome: 'Organização Internacional do Trabalho', url: 'https://www.ilo.org/pt-pt/brasil', logo: '/images/parceiros/oit.svg' },
+  { sigla: 'OIT', nome: 'Organização Internacional do Trabalho', url: 'https://www.ilo.org/pt-pt/brasil', logo: '/images/parceiros/oit.png' },
   { sigla: 'AHEAD', nome: 'AHEAD', url: 'https://www.cut.org.br', logo: '/images/parceiros/ahead.png' },
 ];
 
