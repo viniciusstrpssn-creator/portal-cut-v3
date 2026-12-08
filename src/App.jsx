@@ -618,9 +618,9 @@ export default function App() {
           <div className="bg-gradient-to-r from-cut-red to-cut-red-dark text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0 shadow-md">
             <div>
               <img
-                src="/images/logo-cut-oficial.svg"
-                alt="CUT Brasil"
-                className="h-10 w-auto drop-shadow-sm"
+                src="/images/logo-cut-box.png"
+                alt="CUT - Central Única dos Trabalhadores"
+                className="h-14 w-auto drop-shadow-sm"
               />
               <div className="text-[11px] text-red-100/85 mt-1">{dataHoje}</div>
             </div>
