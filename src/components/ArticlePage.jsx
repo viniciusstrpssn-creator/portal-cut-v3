@@ -33,10 +33,6 @@ export default function ArticlePage({ article, onBack, onOpenArticle }) {
           <ChevronRight size={13} className="text-gray-400" />
           <span className="uppercase tracking-wider font-semibold text-gray-700">{article.category}</span>
         </nav>
-
-        <span className="text-[11px] font-mono text-gray-400 hidden sm:inline">
-          URL própria da matéria • otimizada para métricas e SEO
-        </span>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">

@@ -1133,7 +1133,6 @@ export default function App() {
                 {/* GRADE MODULAR FLEXÍVEL: MAIS MATÉRIAS (4, 6 OU 8 CARDS => 15, 17 OU 19 NA CAPA - ITEM 9) */}
                 <div className="bento-item">
                   <SectionTitle
-                    subtitle={`Exibindo ${layoutCount} matérias em destaque na capa (grade modular sem espaços vazios)`}
                     action={
                       <div className="flex items-center gap-2">
                         {[15, 17, 19].map((qty) => (
