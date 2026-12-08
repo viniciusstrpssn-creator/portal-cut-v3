@@ -542,16 +542,33 @@ export default function App() {
         />
       ) : (
         <>
-          {/* Ticker claro & editorial */}
+          {/* Ticker claro & editorial — títulos clicáveis das últimas matérias */}
           <div className="bg-white text-gray-800 text-xs py-2.5 page-gutter overflow-hidden border-b border-gray-200/90">
             <div className="w-full flex items-center gap-4">
               <span className="bg-cut-red text-white font-semibold px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider shrink-0">
-                Urgente
+                Últimas
               </span>
-              <div className="overflow-hidden whitespace-nowrap text-gray-600 font-medium w-full">
-                <div className="animate-marquee flex items-center gap-8">
-                  <span>Lula é reeleito e chega ao quarto mandato • Governo envia ao Congresso proposta de tarifa zero no transporte • Fim da escala 6x1: 13 perguntas e respostas • Nas ruas e nas redes, juventude defende a democracia • Centrais sindicais reagem a pacote de decretos •</span>
-                  <span>Lula é reeleito e chega ao quarto mandato • Governo envia ao Congresso proposta de tarifa zero no transporte • Fim da escala 6x1: 13 perguntas e respostas • Nas ruas e nas redes, juventude defende a democracia • Centrais sindicais reagem a pacote de decretos •</span>
+              <div className="overflow-hidden whitespace-nowrap text-gray-700 font-medium w-full">
+                <div className="animate-marquee flex items-center">
+                  {[0, 1].map((dup) => (
+                    <div key={dup} className="flex items-center shrink-0" aria-hidden={dup === 1}>
+                      {ultimasNoticias.map((item) => (
+                        <span key={`${dup}-${item.id}`} className="inline-flex items-center">
+                          <button
+                            type="button"
+                            onClick={() => openArticle(item)}
+                            className="hover:text-cut-red hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                          >
+                            <span className="text-[10px] font-semibold uppercase tracking-wider text-cut-red">
+                              {item.category}
+                            </span>
+                            <span>{item.title}</span>
+                          </button>
+                          <span className="mx-5 text-cut-red/40 select-none">•</span>
+                        </span>
+                      ))}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
