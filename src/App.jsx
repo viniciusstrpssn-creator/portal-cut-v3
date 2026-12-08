@@ -5,7 +5,7 @@ import {
   CreditCard, Mail, Globe, ExternalLink, ArrowRight,
   Search, Sparkles, Accessibility, Share2, Phone, TrendingUp,
   Flame, Send, Plus, Minus, Contrast, RotateCcw, Film,
-  Newspaper, PenTool, LayoutGrid, Clock
+  Newspaper, PenTool, LayoutGrid, Clock, Home, Megaphone, Building2
 } from 'lucide-react';
 import {
   destaquesSlider,
@@ -174,6 +174,7 @@ export default function App() {
 
   const [route, setRoute] = useState(resolveRouteFromLocation);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   /* Slider do Destaque Principal (Hero) */
   const [heroIdx, setHeroIdx] = useState(0);
@@ -293,6 +294,27 @@ export default function App() {
     document.documentElement.classList.toggle('high-contrast', highContrast);
   }, [highContrast]);
 
+  /* Burger Menu Drawer: trava scroll do body, fecha com ESC e fecha ao atingir desktop (>=1280px) */
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1280) {
+        setIsMenuOpen(false);
+        setMobileSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [isMenuOpen]);
+
   const scrollRef = (ref, direction, amount = 340) => {
     if (ref.current) {
       ref.current.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
@@ -351,12 +373,13 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[#F7F7F9] font-sans overflow-x-hidden text-cut-dark selection:bg-cut-red selection:text-white">
       {/* ============================================================== */}
-      {/* BARRA UTILITÁRIA SUPERIOR (Boletos mantidos no cabeçalho - #5) */}
+      {/* BARRA UTILITÁRIA SUPERIOR — sincronizada no mesmo breakpoint   */}
+      {/* do menu principal (xl >= 1280px). Some quando vira burger menu */}
       {/* ============================================================== */}
-      <div className="bg-cut-red-deep text-white/90 text-xs py-2 page-gutter border-b border-white/10 hidden md:block">
-        <div className="w-full flex justify-between items-center font-normal gap-6">
-          <span className="text-red-100/80">{dataHoje}</span>
-          <div className="flex items-center gap-5 text-red-100/90">
+      <div className="hidden xl:block bg-cut-red-deep text-white/90 text-xs py-2 page-gutter border-b border-white/10">
+        <div className="w-full flex justify-between items-center font-normal gap-4 whitespace-nowrap">
+          <span className="text-red-100/80 truncate">{dataHoje}</span>
+          <div className="flex items-center gap-4 2xl:gap-5 text-red-100/90 shrink-0">
             <button onClick={() => goHome('#estaduais')} className="hover:text-white transition-colors cursor-pointer">
               Estaduais
             </button>
@@ -365,13 +388,13 @@ export default function App() {
             </button>
             <button
               onClick={() => alert('Abrindo portal de Emissão de Boletos da CUT...')}
-              className="hover:text-white transition-colors flex items-center gap-1 font-medium cursor-pointer"
+              className="hover:text-white transition-colors inline-flex items-center gap-1 font-medium cursor-pointer"
             >
               <CreditCard size={12} /> Boletos
             </button>
             <button
               onClick={() => alert('Redirecionando para o Webmail Institucional da CUT...')}
-              className="hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+              className="hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
               <Mail size={12} /> Webmail
             </button>
@@ -383,12 +406,12 @@ export default function App() {
 
             <button
               onClick={handleIndicar}
-              className="hover:text-white transition-colors flex items-center gap-1.5 font-medium cursor-pointer"
+              className="hover:text-white transition-colors inline-flex items-center gap-1.5 font-medium cursor-pointer"
             >
               <Share2 size={12} /> {indicado ? 'Link copiado!' : 'Indique este site'}
             </button>
 
-            <label className="flex items-center gap-1.5">
+            <label className="inline-flex items-center gap-1.5">
               <Globe size={12} />
               <select
                 value={idioma}
@@ -426,20 +449,26 @@ export default function App() {
       </div>
 
       {/* ============================================================== */}
-      {/* HEADER PRINCIPAL VERMELHO CUT — LOGO MONUMENTAL (ITEM 7)       */}
+      {/* HEADER PRINCIPAL VERMELHO CUT — RESPONSIVIDADE ZERO BUGS       */}
+      {/* Breakpoint unificado: >= xl (1280px) desktop | < xl burger     */}
       {/* ============================================================== */}
       <header className="sticky top-0 z-40 bg-cut-red text-white border-b border-red-800/40 shadow-lg">
-        <div className="w-full page-gutter py-2.5 sm:py-3 flex items-center justify-between gap-4 lg:gap-6">
-          {/* Botão Mobile + LOGO GIGANTE DA CUT QUE PULA NA CARA */}
-          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+        <div className="w-full page-gutter py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-5">
+          {/* ESQUERDA: Botão Burger (< xl) + Logo CUT imponente */}
+          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
             <button
-              className="lg:hidden p-2 text-white hover:bg-black/15 rounded-xl transition-colors"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Abrir menu"
+              type="button"
+              className="xl:hidden w-10 h-10 rounded-xl bg-black/15 hover:bg-black/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              onClick={() => setIsMenuOpen(true)}
+              aria-label="Abrir menu de navegação"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-drawer"
             >
-              {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              <Menu size={22} />
             </button>
+
             <button
+              type="button"
               onClick={() => goHome()}
               className="flex items-center shrink-0 group cursor-pointer focus:outline-none"
               aria-label="Voltar à capa do Portal CUT"
@@ -447,13 +476,16 @@ export default function App() {
               <img
                 src="/images/logo-cut-box.png"
                 alt="CUT - Central Única dos Trabalhadores"
-                className="h-16 sm:h-20 md:h-[92px] lg:h-[104px] w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.22)] group-hover:scale-[1.03] transition-transform duration-300"
+                className="h-14 xs:h-16 sm:h-20 md:h-[86px] xl:h-[94px] 2xl:h-[104px] w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.22)] group-hover:scale-[1.03] transition-transform duration-300"
               />
             </button>
           </div>
 
-          {/* Navegação Principal (Fonte mais leve e espaçada - Item 14) */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold tracking-wide">
+          {/* CENTRO: Navegação Principal (visível apenas em >= xl, junto com a Top Bar) */}
+          <nav
+            aria-label="Navegação principal"
+            className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13px] font-semibold tracking-wide whitespace-nowrap"
+          >
             {[
               { label: 'Notícias', active: route.view === 'noticias', action: () => openPage('noticias', '/noticias') },
               { label: 'Opinião', active: route.view === 'opiniao', action: () => openPage('opiniao', '/opiniao') },
@@ -465,6 +497,7 @@ export default function App() {
             ].map((nav) => (
               <button
                 key={nav.label}
+                type="button"
                 onClick={nav.action}
                 className={`text-white/95 hover:text-white transition-colors py-1 border-b-2 cursor-pointer ${
                   nav.active ? 'border-white text-white' : 'border-transparent hover:border-white'
@@ -475,76 +508,279 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Busca no Portal */}
-          <form onSubmit={handleIaSearch} className="flex-1 max-w-xs xl:max-w-sm ml-auto relative" role="search">
-            <Sparkles size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cut-red" />
-            <input
-              type="text"
-              value={iaQuery}
-              onChange={(e) => setIaQuery(e.target.value)}
-              placeholder="Buscar no Portal CUT..."
-              aria-label="Busca no Portal CUT"
-              className="w-full bg-white text-gray-900 placeholder-gray-500 pl-9 pr-20 py-2.5 rounded-full text-xs font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-white/80"
-            />
+          {/* DIREITA: Busca inline (>= sm) + botão de busca compacto (< sm) */}
+          <div className="flex items-center gap-2 ml-auto sm:ml-0 sm:flex-1 sm:max-w-xs xl:max-w-[260px] 2xl:max-w-xs justify-end">
+            <form onSubmit={handleIaSearch} className="hidden sm:block w-full relative" role="search">
+              <Sparkles size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cut-red pointer-events-none" />
+              <input
+                type="text"
+                value={iaQuery}
+                onChange={(e) => setIaQuery(e.target.value)}
+                placeholder="Buscar no Portal CUT..."
+                aria-label="Busca no Portal CUT"
+                className="w-full bg-white text-gray-900 placeholder-gray-500 pl-9 pr-20 py-2.5 rounded-full text-xs font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-white/80"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-cut-red hover:bg-cut-red-dark text-white px-3 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+              >
+                <Search size={12} /> Buscar
+              </button>
+            </form>
+
+            {/* Botão lupa para celular muito estreito (< 640px) — evita esmagar o logo */}
             <button
-              type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-cut-red hover:bg-cut-red-dark text-white px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+              type="button"
+              onClick={() => setMobileSearchOpen((v) => !v)}
+              aria-label={mobileSearchOpen ? 'Fechar busca' : 'Abrir busca'}
+              aria-expanded={mobileSearchOpen}
+              className="sm:hidden w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
-              <Search size={12} /> Buscar
+              {mobileSearchOpen ? <X size={20} /> : <Search size={20} />}
             </button>
-          </form>
+          </div>
         </div>
+
+        {/* Barra de busca expansível no celular (< 640px) */}
+        {mobileSearchOpen && (
+          <div className="sm:hidden bg-cut-red-dark/95 border-t border-white/15 page-gutter py-3">
+            <form
+              onSubmit={(e) => {
+                handleIaSearch(e);
+                setMobileSearchOpen(false);
+              }}
+              className="relative w-full"
+              role="search"
+            >
+              <Sparkles size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cut-red" />
+              <input
+                type="text"
+                autoFocus
+                value={iaQuery}
+                onChange={(e) => setIaQuery(e.target.value)}
+                placeholder="Buscar no Portal CUT..."
+                aria-label="Busca no Portal CUT"
+                className="w-full bg-white text-gray-900 placeholder-gray-500 pl-9 pr-20 py-2.5 rounded-full text-xs font-medium shadow focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-cut-red text-white px-3.5 py-1.5 rounded-full text-[11px] font-semibold"
+              >
+                Buscar
+              </button>
+            </form>
+          </div>
+        )}
       </header>
 
-      {/* Menu mobile */}
+      {/* ============================================================== */}
+      {/* DRAWER LATERAL DO BURGER MENU (< xl) — REPENSADO DO ZERO       */}
+      {/* ============================================================== */}
       <div
-        className={`fixed inset-0 z-30 bg-white/98 backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:hidden ${
-          isMenuOpen ? 'translate-y-0' : '-translate-y-full'
+        id="mobile-drawer"
+        aria-hidden={!isMenuOpen}
+        className={`fixed inset-0 z-[90] xl:hidden transition-opacity duration-300 ${
+          isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <div className="pt-28 px-8 flex flex-col space-y-4 text-lg font-display font-semibold text-gray-900">
-          {[
-            { label: 'Notícias', action: () => openPage('noticias', '/noticias') },
-            { label: 'Artigos & Opiniões', action: () => openPage('opiniao', '/opiniao') },
-            { label: 'Campanhas', action: () => goHome('#campanhas') },
-            { label: 'Multimídia', action: () => openPage('multimidia', '/multimidia') },
-            { label: 'Estaduais', action: () => goHome('#estaduais') },
-            { label: 'Ramos', action: () => goHome('#ramos') },
-            { label: 'Institucional', action: () => goHome('#institucional') },
-          ].map((nav) => (
+        {/* Backdrop escuro com blur (fecha ao clicar fora) */}
+        <div
+          onClick={() => setIsMenuOpen(false)}
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        />
+
+        {/* Painel deslizante à esquerda */}
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação do Portal CUT"
+          className={`relative w-[88vw] max-w-[360px] h-full bg-[#F7F7F9] text-gray-900 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+            isMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          {/* Topo do Drawer em Vermelho CUT */}
+          <div className="bg-gradient-to-r from-cut-red to-cut-red-dark text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0 shadow-md">
+            <div>
+              <img
+                src="/images/logo-cut-oficial.svg"
+                alt="CUT Brasil"
+                className="h-10 w-auto drop-shadow-sm"
+              />
+              <div className="text-[11px] text-red-100/85 mt-1">{dataHoje}</div>
+            </div>
             <button
-              key={nav.label}
-              onClick={() => {
-                setIsMenuOpen(false);
-                nav.action();
-              }}
-              className="text-left hover:text-cut-red transition-colors"
+              type="button"
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Fechar menu"
+              className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
-              {nav.label}
+              <X size={20} />
             </button>
-          ))}
-
-          <div className="pt-3 border-t border-gray-200 flex items-center gap-4 text-sm text-cut-red font-semibold">
-            <button onClick={() => alert('Abrindo portal de Emissão de Boletos...')}>Boletos</button>
-            <span className="text-gray-300">•</span>
-            <button onClick={() => alert('Abrindo Webmail Institucional...')}>Webmail</button>
           </div>
 
-          <div className="flex items-center gap-2 pt-3">
-            {redesSociais.map((r) => (
-              <a
-                key={r.id}
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={r.nome}
-                className="w-9 h-9 rounded-full bg-cut-red-dark text-white flex items-center justify-center"
+          {/* Conteúdo rolável interno */}
+          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+            {/* Busca rápida dentro do Drawer */}
+            <form
+              onSubmit={(e) => {
+                handleIaSearch(e);
+                setIsMenuOpen(false);
+              }}
+              className="relative"
+              role="search"
+            >
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                value={iaQuery}
+                onChange={(e) => setIaQuery(e.target.value)}
+                placeholder="Buscar notícias, temas, UFs..."
+                className="w-full bg-white border border-gray-200 rounded-xl pl-10 pr-16 py-2.5 text-xs font-medium text-gray-800 shadow-sm focus:outline-none focus:border-cut-red"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-cut-red text-white px-3 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer"
               >
-                <SocialGlyph id={r.id} />
-              </a>
-            ))}
+                Ir
+              </button>
+            </form>
+
+            {/* Bloco 1: Navegação Principal */}
+            <div>
+              <div className="px-2 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
+                Navegação
+              </div>
+              <nav className="bg-white rounded-2xl border border-gray-200/80 divide-y divide-gray-100 overflow-hidden shadow-sm">
+                {[
+                  { label: 'Início', icon: Home, active: route.view === 'home', action: () => goHome() },
+                  { label: 'Notícias', icon: Newspaper, active: route.view === 'noticias', action: () => openPage('noticias', '/noticias') },
+                  { label: 'Artigos e Opiniões', icon: PenTool, active: route.view === 'opiniao', action: () => openPage('opiniao', '/opiniao') },
+                  { label: 'Campanhas', icon: Megaphone, active: false, action: () => goHome('#campanhas') },
+                  { label: 'Multimídia', icon: Film, active: route.view === 'multimidia', action: () => openPage('multimidia', '/multimidia') },
+                  { label: 'Estaduais', icon: MapPin, active: false, action: () => goHome('#estaduais') },
+                  { label: 'Ramos', icon: Layers, active: false, action: () => goHome('#ramos') },
+                  { label: 'Institucional', icon: Building2, active: false, action: () => goHome('#institucional') },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        item.action();
+                      }}
+                      className={`w-full px-4 py-3 flex items-center justify-between text-left text-sm font-display font-semibold transition-colors cursor-pointer ${
+                        item.active
+                          ? 'bg-red-50 text-cut-red'
+                          : 'text-gray-800 hover:bg-gray-50 hover:text-cut-red'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon size={16} className={item.active ? 'text-cut-red' : 'text-gray-400'} />
+                        <span>{item.label}</span>
+                      </span>
+                      <ChevronRight size={15} className="text-gray-300" />
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Bloco 2: Serviços & Utilidades (todos os itens da Top Bar / anexo) */}
+            <div>
+              <div className="px-2 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
+                Serviços &amp; Utilidades
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    alert('Abrindo portal de Emissão de Boletos da CUT...');
+                  }}
+                  className="bg-white border border-gray-200/80 hover:border-cut-red rounded-2xl p-3.5 text-left shadow-sm transition-all cursor-pointer group"
+                >
+                  <CreditCard size={18} className="text-cut-red mb-1.5" />
+                  <div className="font-display font-semibold text-xs text-gray-900 group-hover:text-cut-red">
+                    Boletos
+                  </div>
+                  <div className="text-[10px] text-gray-400 mt-0.5">Emissão de guias</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    alert('Redirecionando para o Webmail Institucional da CUT...');
+                  }}
+                  className="bg-white border border-gray-200/80 hover:border-cut-red rounded-2xl p-3.5 text-left shadow-sm transition-all cursor-pointer group"
+                >
+                  <Mail size={18} className="text-cut-red mb-1.5" />
+                  <div className="font-display font-semibold text-xs text-gray-900 group-hover:text-cut-red">
+                    Webmail
+                  </div>
+                  <div className="text-[10px] text-gray-400 mt-0.5">E-mail institucional</div>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleIndicar}
+                className="mt-2.5 w-full bg-white border border-gray-200/80 hover:border-cut-red rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold text-gray-700 hover:text-cut-red shadow-sm transition-colors cursor-pointer"
+              >
+                <Share2 size={14} className="text-cut-red" />
+                <span>{indicado ? 'Link copiado para compartilhar!' : 'Indique este site'}</span>
+              </button>
+            </div>
+
+            {/* Bloco 3: Seletor de Idioma */}
+            <div>
+              <div className="px-2 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400 flex items-center gap-1.5">
+                <Globe size={12} className="text-cut-red" /> Idioma
+              </div>
+              <div className="bg-white rounded-xl border border-gray-200/80 p-1 grid grid-cols-3 gap-1 shadow-sm">
+                {idiomas.map((i) => (
+                  <button
+                    key={i.code}
+                    type="button"
+                    onClick={() => setIdioma(i.code)}
+                    aria-pressed={idioma === i.code}
+                    className={`py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      idioma === i.code
+                        ? 'bg-cut-red text-white shadow-sm'
+                        : 'text-gray-600 hover:bg-gray-100'
+                    }`}
+                  >
+                    {i.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Bloco 4: Redes Sociais da CUT */}
+            <div className="pb-4">
+              <div className="px-2 mb-2.5 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
+                Redes Sociais da CUT
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {redesSociais.map((r) => (
+                  <a
+                    key={r.id}
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`CUT no ${r.nome}`}
+                    title={r.nome}
+                    className={`w-10 h-10 rounded-full bg-cut-red-dark text-white flex items-center justify-center shadow-sm transition-all hover:scale-110 ${r.cor}`}
+                  >
+                    <SocialGlyph id={r.id} />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </aside>
       </div>
 
       {/* ============================================================== */}
