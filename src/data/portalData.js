@@ -493,14 +493,14 @@ export const ramos = [
 /* ------------------------------------------------------------------ */
 
 export const parceiros = [
-  { sigla: 'DIEESE', nome: 'DIEESE', url: 'https://www.dieese.org.br', logo: '/images/parceiros/dieese_norm.png' },
-  { sigla: 'DIAP', nome: 'DIAP', url: 'https://www.diap.org.br', logo: '/images/parceiros/diap_norm.png' },
-  { sigla: 'MPT', nome: 'Ministério Público do Trabalho', url: 'https://www.prt2.mpt.mp.br', logo: '/images/parceiros/mpt_norm.png' },
-  { sigla: 'IndustriALL', nome: 'IndustriALL Global Union', url: 'https://www.industriall-union.org', logo: '/images/parceiros/industriaal_norm.png' },
-  { sigla: 'Agência Brasil', nome: 'Agência Brasil (EBC)', url: 'https://agenciabrasil.ebc.com.br', logo: '/images/parceiros/agencia-brasil.svg' },
-  { sigla: 'ICL', nome: 'Instituto Conhecimento Liberta', url: 'https://iclnoticias.com.br', logo: '/images/parceiros/icl.svg' },
-  { sigla: 'OIT', nome: 'Organização Internacional do Trabalho', url: 'https://www.ilo.org/pt-pt/brasil', logo: '/images/parceiros/oit.png' },
-  { sigla: 'AHEAD', nome: 'AHEAD', url: 'https://www.cut.org.br', logo: '/images/parceiros/ahead.png' },
+  { sigla: 'DIEESE', nome: 'DIEESE', url: 'https://www.dieese.org.br/', logo: '/images/parceiros/dieese_norm.png' },
+  { sigla: 'DIAP', nome: 'DIAP', url: 'https://www.diap.org.br/', logo: '/images/parceiros/diap_norm.png' },
+  { sigla: 'MPT', nome: 'Ministério Público do Trabalho', url: 'https://mpt.mp.br/', logo: '/images/parceiros/mpt_norm.png' },
+  { sigla: 'IndustriALL', nome: 'IndustriALL Global Union', url: 'https://www.industriall-union.org/', logo: '/images/parceiros/industriaal_norm.png' },
+  { sigla: 'Agência Brasil', nome: 'Agência Brasil (EBC)', url: 'https://agenciabrasil.ebc.com.br/', logo: '/images/parceiros/agencia-brasil.svg' },
+  { sigla: 'ICL', nome: 'Instituto Conhecimento Liberta', url: 'https://icl.com.br/', logo: '/images/parceiros/icl.svg' },
+  { sigla: 'OIT', nome: 'Organização Internacional do Trabalho', url: 'https://www.ilo.org/brasil', logo: '/images/parceiros/oit.png' },
+  { sigla: 'AHEAD', nome: 'AHEAD', url: 'https://aheadmkt.com/', logo: '/images/parceiros/ahead.png' },
 ];
 
 /* ------------------------------------------------------------------ */
