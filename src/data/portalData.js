@@ -405,6 +405,7 @@ export const videosCurtos = [
 export const multimediaItems = [
   enrichArticle({
     id: 'm1',
+    isMultimedia: true,
     category: 'Fotografia',
     title: 'Congresso de Fundação da CUT (1983)',
     year: '1983',
@@ -414,6 +415,7 @@ export const multimediaItems = [
   }),
   enrichArticle({
     id: 'm2',
+    isMultimedia: true,
     category: 'Vídeo',
     title: 'Primeiro Conclat: A Fundação da CUT',
     year: '1983',
@@ -423,6 +425,7 @@ export const multimediaItems = [
   }),
   enrichArticle({
     id: 'm3',
+    isMultimedia: true,
     category: 'Memória',
     title: '10º CONCUT: Desenvolvimento com Renda e Direitos',
     year: '2009',

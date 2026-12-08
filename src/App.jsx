@@ -30,6 +30,7 @@ import VideoPlayer from './components/VideoPlayer';
 import NoticiasPage from './components/NoticiasPage';
 import OpiniaoPage from './components/OpiniaoPage';
 import MultimidiaPage from './components/MultimidiaPage';
+import MultimediaDetailPage from './components/MultimediaDetailPage';
 import BuscaPage from './components/BuscaPage';
 
 /* ------------------------------------------------------------------ */
@@ -154,13 +155,24 @@ const PhotoOverlayCard = ({ item, onOpen, className = '' }) => (
 /* ------------------------------------------------------------------ */
 
 export default function App() {
-  /* Roteamento real via URL (/materia/:slug, /noticias, /opiniao, /multimidia, /busca?q=...) */
+  /* Roteamento real via URL (/materia/:slug, /multimidia/:slug, /noticias, /opiniao, /multimidia, /busca?q=...) */
   const resolveRouteFromLocation = () => {
     const path = window.location.pathname;
+    const matchMulti = path.match(/^\/multimidia\/([^/]+)/);
+    if (matchMulti) {
+      const found = findArticleBySlug(matchMulti[1]);
+      if (found) return { view: 'multimediaDetail', article: found, query: '' };
+    }
     const matchMateria = path.match(/^\/materia\/([^/]+)/);
     if (matchMateria) {
       const found = findArticleBySlug(matchMateria[1]);
-      if (found) return { view: 'article', article: found, query: '' };
+      if (found) {
+        return {
+          view: found.isMultimedia ? 'multimediaDetail' : 'article',
+          article: found,
+          query: '',
+        };
+      }
     }
     if (path === '/noticias') return { view: 'noticias', article: null, query: '' };
     if (path === '/opiniao') return { view: 'opiniao', article: null, query: '' };
@@ -219,7 +231,11 @@ export default function App() {
   const openArticle = useCallback(
     (item) => {
       const resolved = findArticleBySlug(item.slug) || item;
-      openPage('article', `/materia/${resolved.slug}`, { article: resolved });
+      if (resolved.isMultimedia) {
+        openPage('multimediaDetail', `/multimidia/${resolved.slug}`, { article: resolved });
+      } else {
+        openPage('article', `/materia/${resolved.slug}`, { article: resolved });
+      }
     },
     [openPage]
   );
@@ -786,7 +802,15 @@ export default function App() {
       {/* ============================================================== */}
       {/* ROTEAMENTO DE PÁGINAS PRÓPRIAS                                 */}
       {/* ============================================================== */}
-      {route.view === 'article' && route.article ? (
+      {route.view === 'multimediaDetail' && route.article ? (
+        <MultimediaDetailPage
+          item={route.article}
+          onBackHome={() => goHome()}
+          onBackMultimidia={() => openPage('multimidia', '/multimidia')}
+          onOpenMultimedia={openArticle}
+          onOpenVideo={(idx) => setVideoIdx(idx)}
+        />
+      ) : route.view === 'article' && route.article ? (
         <ArticlePage
           article={route.article}
           onBack={() => goHome()}
