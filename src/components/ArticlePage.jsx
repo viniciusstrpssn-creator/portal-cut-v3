@@ -215,21 +215,21 @@ export default function ArticlePage({ article, onBack, onOpenArticle }) {
             </ul>
           </div>
 
-          {/* Indicadores Econômicos (oculto no celular/mobile para leitura mais limpa) */}
-          <div className="hidden lg:block bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6">
+          {/* Indicadores Econômicos (oculto no celular/mobile para leitura mais limpa — cor igual à v1) */}
+          <div className="hidden lg:block bg-cut-dark text-white rounded-3xl shadow-sm p-6">
             <div className="flex items-center gap-2 mb-1">
               <TrendingUp size={18} className="text-cut-red" />
-              <h3 className="font-display font-bold text-lg text-gray-900">Indicadores Econômicos</h3>
+              <h3 className="font-display font-bold text-lg text-white">Indicadores Econômicos</h3>
             </div>
-            <p className="text-[11px] text-gray-400 mb-4">Fonte: DIEESE / IBGE</p>
-            <ul className="divide-y divide-gray-100">
+            <p className="text-[10px] text-gray-400 mb-4 uppercase tracking-wider">Fonte: DIEESE / IBGE</p>
+            <ul className="divide-y divide-white/10">
               {indicadoresEconomicos.map((i) => (
                 <li key={i.label} className="py-2.5 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs text-gray-700 font-medium">{i.label}</div>
-                    <div className="text-[10px] text-gray-400">{i.var}</div>
+                    <div className="text-xs text-gray-300 font-medium">{i.label}</div>
+                    <div className="text-[10px] text-gray-500">{i.var}</div>
                   </div>
-                  <div className="font-display font-bold text-base text-gray-900">{i.valor}</div>
+                  <div className="font-display font-bold text-lg text-white">{i.valor}</div>
                 </li>
               ))}
             </ul>
