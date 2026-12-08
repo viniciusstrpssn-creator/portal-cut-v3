@@ -219,8 +219,8 @@ export default function ArticlePage({ article, onBack, onOpenArticle }) {
             </ul>
           </div>
 
-          {/* Indicadores Econômicos */}
-          <div className="bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6">
+          {/* Indicadores Econômicos (oculto no celular/mobile para leitura mais limpa) */}
+          <div className="hidden lg:block bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6">
             <div className="flex items-center gap-2 mb-1">
               <TrendingUp size={18} className="text-cut-red" />
               <h3 className="font-display font-bold text-lg text-gray-900">Indicadores Econômicos</h3>
