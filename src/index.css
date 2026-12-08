@@ -64,15 +64,36 @@
 }
 
 /*
- * Item 15: Ao passar o mouse sobre a foto da matéria, a manchete fica quase 100% transparente
- * para o leitor ver a fotografia limpa e sem obstruções.
+ * Nova interação editorial nos cards sobre foto:
+ * - O título NUNCA some (100% legível o tempo todo)
+ * - No hover: micro-elevação suave do título + expansão da barra vermelha CUT + CTA discreto
  */
 .photo-headline-overlay {
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .photo-headline-overlay {
-  opacity: 0.08;
-  transform: translateY(3px);
+  transform: translateY(-4px);
+}
+
+.photo-accent-bar {
+  width: 2rem;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: #E52229;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+.group:hover .photo-accent-bar {
+  width: 4.5rem;
+}
+
+.photo-read-cta {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .photo-read-cta {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* Textura sutil de Multimídia em vermelho CUT */

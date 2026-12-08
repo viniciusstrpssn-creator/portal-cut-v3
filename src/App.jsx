@@ -74,11 +74,11 @@ const SectionTitle = ({ children, action, subtitle }) => (
   </div>
 );
 
-/* Card de Notícia limpo: SEM linha fina (Item 10), apenas Categoria + Manchete leve (Item 14) */
+/* Card de Notícia limpo: SEM linha fina, apenas Categoria + Manchete + barra vermelha animada no hover */
 const NewsCard = ({ item, onOpen, horizontal = false, className = '' }) => (
   <article
     onClick={() => onOpen(item)}
-    className={`group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-lg hover:border-cut-red/40 hover:-translate-y-0.5 transition-all duration-300 flex ${
+    className={`group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-cut-red/50 hover:-translate-y-1 transition-all duration-300 flex ${
       horizontal ? 'flex-row items-stretch' : 'flex-col'
     } ${className}`}
   >
@@ -89,6 +89,7 @@ const NewsCard = ({ item, onOpen, horizontal = false, className = '' }) => (
           <Tag cor={item.cor}>{item.category}</Tag>
         </span>
       )}
+      <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
     </div>
     <div className={`${horizontal ? 'p-3.5' : 'p-4'} flex-1 flex flex-col justify-between`}>
       <div>
@@ -115,20 +116,18 @@ const NewsCard = ({ item, onOpen, horizontal = false, className = '' }) => (
 
 /*
  * Card sobre Foto (Secundárias):
- * - Item 10: Apenas Manchete (sem linha fina)
- * - Item 12: Sem "fade to black" pesado — foto 100% viva + drop-shadow maroto no texto
- * - Item 15: Ao passar o mouse sobre a foto, a manchete fica quase 100% transparente (.photo-headline-overlay)
+ * - Foto viva sem fade-to-black pesado + drop-shadow maroto no texto
+ * - Hover editorial: título 100% visível com micro-elevação + barra vermelha animada + "Ler matéria →"
  */
 const PhotoOverlayCard = ({ item, onOpen, className = '' }) => (
   <article
     onClick={() => onOpen(item)}
-    className={`group relative cursor-pointer rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 ${className}`}
+    className={`group relative cursor-pointer rounded-3xl overflow-hidden shadow-md hover:shadow-2xl ring-2 ring-transparent hover:ring-cut-red/60 transition-all duration-500 ${className}`}
   >
     <HoverImg src={item.image} alt={item.title} className="absolute inset-0 w-full h-full" />
-    {/* Gradiente ultrassutil apenas na base extrema (desaparece no hover para mostrar a foto limpa) */}
-    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/45 via-black/15 to-transparent z-[5] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-[5] pointer-events-none" />
 
-    <span className="absolute top-4 left-4 z-10 photo-headline-overlay">
+    <span className="absolute top-4 left-4 z-10">
       <Tag>{item.category}</Tag>
     </span>
 
@@ -136,6 +135,12 @@ const PhotoOverlayCard = ({ item, onOpen, className = '' }) => (
       <h3 className="font-display text-lg md:text-[1.22rem] font-bold text-white leading-snug photo-text-shadow">
         {item.title}
       </h3>
+      <div className="mt-2.5 flex items-center gap-3">
+        <span className="photo-accent-bar" />
+        <span className="photo-read-cta inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
+          Ler matéria <ArrowRight size={12} />
+        </span>
+      </div>
     </div>
   </article>
 );
@@ -645,12 +650,12 @@ export default function App() {
                   </SectionTitle>
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-2 gap-4 lg:h-[36rem]">
-                    {/* SLIDER HERO PRINCIPAL — SEM FADE TO BLACK PESADO, DROP-SHADOW MAROTO + HOVER QUASE TRANSPARENTE */}
+                    {/* SLIDER HERO PRINCIPAL — FOTO VIVA + DROP-SHADOW + HOVER EDITORIAL COM BARRA ANIMADA */}
                     <article
                       onClick={() => openArticle(currentHero)}
                       onMouseEnter={() => setHeroPaused(true)}
                       onMouseLeave={() => setHeroPaused(false)}
-                      className="bento-item group relative cursor-pointer lg:col-span-7 lg:row-span-2 min-h-[23rem] rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-500 bg-gray-900"
+                      className="bento-item group relative cursor-pointer lg:col-span-7 lg:row-span-2 min-h-[23rem] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl ring-2 ring-transparent hover:ring-cut-red/60 transition-all duration-500 bg-gray-900"
                     >
                       <HoverImg
                         src={currentHero.image}
@@ -658,11 +663,11 @@ export default function App() {
                         className="absolute inset-0 w-full h-full"
                       />
 
-                      {/* Sem fade-to-black escuro: apenas leve apoio na base que some no hover */}
-                      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 via-black/10 to-transparent z-[5] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+                      {/* Sem fade-to-black escuro: apenas apoio sutil na base */}
+                      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-[5] pointer-events-none" />
 
                       {/* Tag Superior */}
-                      <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between photo-headline-overlay">
+                      <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
                         <Tag>{currentHero.category}</Tag>
                         <span className="bg-black/45 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full">
                           {heroIdx + 1} / {destaquesSlider.length}
@@ -693,11 +698,17 @@ export default function App() {
                         <ChevronRight size={18} />
                       </button>
 
-                      {/* Manchete Principal (SEM linha fina, COM drop-shadow maroto, quase 100% transparente no hover) */}
-                      <div className="absolute bottom-0 inset-x-0 z-10 p-5 md:p-7 photo-headline-overlay">
+                      {/* Manchete Principal: sempre 100% legível + barra vermelha animada + CTA sutil no hover */}
+                      <div className="absolute bottom-0 inset-x-0 z-10 p-5 md:p-7 pb-8 photo-headline-overlay">
                         <h1 className="font-display text-2xl sm:text-3xl md:text-[2.15rem] font-bold text-white leading-[1.2] photo-text-shadow">
                           {currentHero.title}
                         </h1>
+                        <div className="mt-3 flex items-center gap-3">
+                          <span className="photo-accent-bar" />
+                          <span className="photo-read-cta inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-white photo-text-shadow">
+                            Ler matéria completa <ArrowRight size={13} />
+                          </span>
+                        </div>
                       </div>
 
                       {/* Indicadores do slider no canto inferior direito */}
@@ -796,12 +807,12 @@ export default function App() {
                           {m.n}
                         </span>
 
-                        {/* Card vertical com foto viva + drop-shadow + hover quase transparente */}
-                        <div className="relative flex-1 min-w-0 aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm group-hover:shadow-xl group-hover:border-cut-red/40 transition-all duration-300">
+                        {/* Card vertical com foto viva + drop-shadow + barra animada no hover */}
+                        <div className="relative flex-1 min-w-0 aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm group-hover:shadow-xl ring-2 ring-transparent group-hover:ring-cut-red/60 transition-all duration-300">
                           <HoverImg src={m.image} alt={m.title} className="absolute inset-0 w-full h-full" />
-                          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-[5] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+                          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/55 via-black/15 to-transparent z-[5] pointer-events-none" />
 
-                          <div className="absolute top-3 left-3 z-10 photo-headline-overlay">
+                          <div className="absolute top-3 left-3 z-10">
                             <Tag>{m.category}</Tag>
                           </div>
 
@@ -809,6 +820,12 @@ export default function App() {
                             <h3 className="font-display font-bold text-[15px] sm:text-base text-white leading-snug line-clamp-3 photo-text-shadow">
                               {m.title}
                             </h3>
+                            <div className="mt-2 flex items-center gap-2">
+                              <span className="photo-accent-bar" />
+                              <span className="photo-read-cta inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
+                                Ler <ArrowRight size={11} />
+                              </span>
+                            </div>
                           </div>
                         </div>
                       </article>
@@ -1100,9 +1117,9 @@ export default function App() {
                     className="group relative shrink-0 snap-start aspect-[9/16] w-[58%] xs:w-[44%] sm:w-[32%] md:w-[25%] lg:w-[20%] xl:w-0 xl:flex-1 xl:min-w-[195px] rounded-2xl overflow-hidden ring-1 ring-white/20 hover:ring-white shadow-lg transition-all duration-300 text-left cursor-pointer"
                   >
                     <HoverImg src={v.image} alt={v.title} className="absolute inset-0 w-full h-full" />
-                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/55 via-black/15 to-transparent z-[5] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent z-[5] pointer-events-none" />
 
-                    <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between photo-headline-overlay">
+                    <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between">
                       <span className="bg-cut-red text-white text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full">
                         {v.tag}
                       </span>
@@ -1120,6 +1137,12 @@ export default function App() {
                     <div className="absolute bottom-0 inset-x-0 p-3.5 z-10 photo-headline-overlay">
                       <div className="text-white font-display font-semibold text-sm leading-snug line-clamp-3 photo-text-shadow">
                         {v.title}
+                      </div>
+                      <div className="mt-2 flex items-center gap-2">
+                        <span className="photo-accent-bar" />
+                        <span className="photo-read-cta text-[10px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
+                          Assistir
+                        </span>
                       </div>
                     </div>
                   </button>
@@ -1150,12 +1173,12 @@ export default function App() {
                   <article
                     key={item.id}
                     onClick={() => openArticle(item)}
-                    className="group relative h-[300px] sm:h-[340px] rounded-2xl overflow-hidden border border-white/20 hover:border-white shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-end"
+                    className="group relative h-[300px] sm:h-[340px] rounded-2xl overflow-hidden border border-white/25 hover:border-white shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-end"
                   >
                     <HoverImg src={item.image} alt={item.title} className="absolute inset-0 w-full h-full" />
-                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/55 via-black/15 to-transparent z-[5] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent z-[5] pointer-events-none" />
 
-                    <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10 photo-headline-overlay">
+                    <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
                       <span className="bg-white text-gray-900 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full shadow">
                         {item.category}
                       </span>
@@ -1168,6 +1191,12 @@ export default function App() {
                       <h3 className="font-display font-bold text-lg sm:text-xl text-white leading-snug photo-text-shadow">
                         {item.title}
                       </h3>
+                      <div className="mt-2.5 flex items-center gap-2.5">
+                        <span className="photo-accent-bar !bg-white" />
+                        <span className="photo-read-cta inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
+                          Ver conteúdo <ArrowRight size={12} />
+                        </span>
+                      </div>
                     </div>
                   </article>
                 ))}
