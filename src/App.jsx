@@ -524,7 +524,7 @@ export default function App() {
               <img
                 src="/images/logo-cut-box.png"
                 alt="CUT - Central Única dos Trabalhadores"
-                className="h-14 xs:h-16 sm:h-20 md:h-[86px] xl:h-[94px] 2xl:h-[104px] w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.22)] group-hover:scale-[1.03] transition-transform duration-300"
+                className="h-[48px] sm:h-[58px] md:h-[68px] xl:h-[78px] 2xl:h-[88px] w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)] group-hover:scale-[1.03] transition-transform duration-300"
               />
             </button>
           </div>
@@ -652,9 +652,9 @@ export default function App() {
               <img
                 src="/images/logo-cut-box.png"
                 alt="CUT - Central Única dos Trabalhadores"
-                className="h-14 w-auto drop-shadow-sm"
+                className="h-[56px] w-auto drop-shadow-sm"
               />
-              <div className="text-[11px] text-red-100/85 mt-1">{dataHoje}</div>
+              <div className="text-[11px] text-red-100/85 mt-1.5">{dataHoje}</div>
             </div>
             <button
               type="button"
