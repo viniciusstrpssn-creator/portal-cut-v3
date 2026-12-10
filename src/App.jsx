@@ -1448,20 +1448,36 @@ export default function App() {
                     aria-label={`Assistir: ${v.title}`}
                     className="group relative shrink-0 snap-start aspect-[9/16] w-[58%] xs:w-[44%] sm:w-[32%] md:w-[25%] lg:w-[20%] xl:w-0 xl:flex-1 xl:min-w-[195px] rounded-2xl overflow-hidden ring-1 ring-white/20 hover:ring-white shadow-lg transition-all duration-300 text-left cursor-pointer"
                   >
-                    <HoverImg src={v.image} alt={v.title} className="absolute inset-0 w-full h-full" />
-                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent z-[5] pointer-events-none" />
+                    {v.video ? (
+                      <div className="img-hover absolute inset-0 w-full h-full">
+                        <video
+                          src={v.video}
+                          poster={v.image}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                          aria-label={v.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <HoverImg src={v.image} alt={v.title} className="absolute inset-0 w-full h-full" />
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 via-black/25 to-transparent z-[5] pointer-events-none" />
 
                     <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between">
-                      <span className="bg-cut-red text-white text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full">
+                      <span className="bg-cut-red text-white text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full shadow-sm">
                         {v.tag}
                       </span>
-                      <span className="bg-black/55 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded-full">
+                      <span className="bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded-full">
                         {v.duration}
                       </span>
                     </div>
 
                     <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                      <div className="w-12 h-12 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center group-hover:scale-110 group-hover:bg-cut-red group-hover:border-cut-red transition-all">
+                      <div className="w-12 h-12 rounded-full bg-black/40 backdrop-blur-md border border-white/60 flex items-center justify-center group-hover:scale-110 group-hover:bg-cut-red group-hover:border-cut-red transition-all shadow-md">
                         <Play size={19} fill="#fff" className="ml-0.5 text-white" />
                       </div>
                     </div>

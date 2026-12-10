@@ -391,11 +391,19 @@ export const indicadoresEconomicos = [
 /* ------------------------------------------------------------------ */
 
 export const videosCurtos = [
-  { id: 'v1', tag: 'Direitos', duration: '0:15', title: 'Fim da 6x1 em 60 segundos', image: '/images/cut-atual-5.jpg', caption: 'Entenda em poucos segundos o que muda na sua jornada com o fim da escala 6x1. #6x1 #CUT' },
-  { id: 'v2', tag: 'Democracia', duration: '0:15', title: 'Juventude nas ruas pela democracia', image: '/images/cut-news-1.png', caption: 'Nas ruas e nas redes, a juventude trabalhadora defende a democracia. #Democracia #CUT' },
-  { id: 'v3', tag: 'Denuncie', duration: '0:15', title: 'Você sabe o que é assédio eleitoral?', image: '/images/cut-atual-3.jpg', caption: 'Assédio eleitoral é crime. Saiba como identificar e onde denunciar. #ÉCrime' },
-  { id: 'v4', tag: 'Memória', duration: '0:15', title: 'Memória: o Conclat de 1983', image: '/images/conclat-1983-delegados.jpg', caption: 'Os 5.059 delegados que fundaram a CUT em São Bernardo do Campo. #Memória' },
-  { id: 'v5', tag: 'Explica', duration: '0:15', title: 'Tarifa zero: como funciona', image: '/images/cut-news-4.jpg', caption: 'Como a proposta de tarifa zero pode mudar a vida de quem depende do transporte. #TarifaZero' },
+  {
+    id: 'v1',
+    tag: 'Laço Branco',
+    duration: '0:15',
+    title: 'Dia do Laço Branco: mobilização pelo fim da violência',
+    image: '/images/reels-laco-branco-thumb.jpg',
+    video: '/videos/reels-laco-branco-15s.mp4',
+    caption: 'Sérgio Nobre, presidente nacional da CUT, destaca o Dia do Laço Branco na mobilização pelo fim da violência contra as mulheres. #LaçoBranco #CUT',
+  },
+  { id: 'v2', tag: 'Direitos', duration: '0:15', title: 'Fim da 6x1 em 60 segundos', image: '/images/cut-atual-5.jpg', caption: 'Entenda em poucos segundos o que muda na sua jornada com o fim da escala 6x1. #6x1 #CUT' },
+  { id: 'v3', tag: 'Democracia', duration: '0:15', title: 'Juventude nas ruas pela democracia', image: '/images/cut-news-1.png', caption: 'Nas ruas e nas redes, a juventude trabalhadora defende a democracia. #Democracia #CUT' },
+  { id: 'v4', tag: 'Denuncie', duration: '0:15', title: 'Você sabe o que é assédio eleitoral?', image: '/images/cut-atual-3.jpg', caption: 'Assédio eleitoral é crime. Saiba como identificar e onde denunciar. #ÉCrime' },
+  { id: 'v5', tag: 'Memória', duration: '0:15', title: 'Memória: o Conclat de 1983', image: '/images/conclat-1983-delegados.jpg', caption: 'Os 5.059 delegados que fundaram a CUT em São Bernardo do Campo. #Memória' },
 ];
 
 /* ------------------------------------------------------------------ */

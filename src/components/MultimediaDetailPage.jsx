@@ -243,12 +243,26 @@ export default function MultimediaDetailPage({
               className="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-black ring-1 ring-white/20 hover:ring-white shadow-lg transition-all text-left cursor-pointer"
             >
               <div className="img-hover absolute inset-0 w-full h-full">
-                <img src={v.image} alt={v.title} className="w-full h-full object-cover" />
+                {v.video ? (
+                  <video
+                    src={v.video}
+                    poster={v.image}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={v.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <img src={v.image} alt={v.title} className="w-full h-full object-cover" />
+                )}
               </div>
-              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 via-black/20 to-transparent z-[5] pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 via-black/25 to-transparent z-[5] pointer-events-none" />
 
               <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between">
-                <span className="bg-cut-red text-white text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full">
+                <span className="bg-cut-red text-white text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full shadow-sm">
                   {v.tag}
                 </span>
                 <span className="bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded-full">
@@ -257,7 +271,7 @@ export default function MultimediaDetailPage({
               </div>
 
               <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                <div className="w-11 h-11 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center group-hover:scale-110 group-hover:bg-cut-red group-hover:border-cut-red transition-all">
+                <div className="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/60 flex items-center justify-center group-hover:scale-110 group-hover:bg-cut-red group-hover:border-cut-red transition-all shadow-md">
                   <Play size={18} fill="#fff" className="ml-0.5 text-white" />
                 </div>
               </div>

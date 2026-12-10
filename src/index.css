@@ -39,11 +39,14 @@
   position: relative;
   overflow: hidden;
 }
-.img-hover img {
+.img-hover img,
+.img-hover video {
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
 .group:hover .img-hover img,
-.img-hover:hover img {
+.img-hover:hover img,
+.group:hover .img-hover video,
+.img-hover:hover video {
   transform: scale(1.06);
   filter: brightness(1.04) saturate(1.06);
 }

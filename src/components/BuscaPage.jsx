@@ -296,7 +296,21 @@ export default function BuscaPage({
                   onClick={() => onOpenVideo(v.idx)}
                   className="group relative aspect-[9/14] rounded-2xl overflow-hidden text-left shadow-md cursor-pointer"
                 >
-                  <img src={v.image} alt={v.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  {v.video ? (
+                    <video
+                      src={v.video}
+                      poster={v.image}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={v.title}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <img src={v.image} alt={v.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  )}
                   <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="w-11 h-11 rounded-full bg-cut-red text-white flex items-center justify-center shadow-lg">
