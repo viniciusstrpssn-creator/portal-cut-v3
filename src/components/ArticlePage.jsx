@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import {
   ArrowLeft, Clock, Share2, Check, ChevronRight, TrendingUp, ExternalLink, Newspaper, Quote
 } from 'lucide-react';
-import { ultimasNoticias, indicadoresEconomicos, relacionadas } from '../data/portalData';
+import { ultimasNoticias, indicadoresEconomicos, relacionadas, findArticleById } from '../data/portalData';
 
 export default function ArticlePage({ article, onBack, onOpenArticle }) {
   const [copied, setCopied] = useState(false);
@@ -47,7 +47,13 @@ export default function ArticlePage({ article, onBack, onOpenArticle }) {
     }
   };
 
-  const relatedList = relacionadas.filter((r) => r.slug !== article.slug).slice(0, 3);
+  const explicitRelated = (article.relatedIds || [])
+    .map((id) => findArticleById(id))
+    .filter((r) => r && r.slug !== article.slug);
+  const relatedList =
+    explicitRelated.length > 0
+      ? explicitRelated.slice(0, 3)
+      : relacionadas.filter((r) => r.slug !== article.slug).slice(0, 3);
 
   return (
     <main className="w-full page-gutter py-7">

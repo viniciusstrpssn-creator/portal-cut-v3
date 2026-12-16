@@ -5,13 +5,12 @@ import {
   CreditCard, Mail, Globe, ExternalLink, ArrowRight,
   Search, Sparkles, Accessibility, Share2, Phone, TrendingUp,
   Flame, Send, Plus, Minus, Contrast, RotateCcw, Film,
-  Newspaper, PenTool, LayoutGrid, Home, Megaphone, Building2,
+  Newspaper, PenTool, Home, Megaphone, Building2,
   Sun, Moon
 } from 'lucide-react';
 import {
-  destaquesSlider,
+  destaquePrincipal,
   secundarias,
-  relacionadas,
   maisLidas,
   ultimasNoticias,
   gradeMateriasPool,
@@ -75,29 +74,42 @@ const SectionTitle = ({ children, action, subtitle }) => (
   </div>
 );
 
-/* Card de Notícia limpo: Imagem 16:9 sem texto sobreposto + Categoria e Manchete do lado de fora */
-const NewsCard = ({ item, onOpen, className = '' }) => (
+/* Card Editorial de Notícia (somente texto — sem foto): foco em categoria, manchete e linha fina */
+const TextNewsCard = ({ item, onOpen, className = '' }) => (
   <article
     onClick={() => onOpen(item)}
-    className={`group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:border-cut-red/50 dark:hover:border-cut-red/60 hover:-translate-y-1 transition-all duration-300 flex flex-col ${className}`}
+    className={`group relative cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-lg hover:border-cut-red/50 dark:hover:border-cut-red/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between p-5 ${className}`}
   >
-    <div className="relative shrink-0 overflow-hidden aspect-video w-full bg-gray-100 dark:bg-zinc-900">
-      <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
-      <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
-    </div>
-    <div className="p-4 flex-1 flex flex-col justify-between">
-      <div>
-        <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red block mb-1.5">
+    {/* Filete vermelho CUT no topo que expande suavemente no hover */}
+    <span className="absolute top-0 left-0 h-[3px] w-10 group-hover:w-full bg-cut-red transition-all duration-500" />
+
+    <div>
+      <div className="flex items-center gap-2 mb-2.5">
+        <span className="w-1.5 h-1.5 rounded-full bg-cut-red shrink-0" />
+        <span className="text-[10.5px] font-bold uppercase tracking-wider text-cut-red dark:text-red-400">
           {item.category}
         </span>
-        <h3 className="font-display font-semibold text-[15px] md:text-[16px] text-gray-900 dark:text-zinc-100 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
-          {item.title}
-        </h3>
       </div>
-      <div className="mt-3 pt-2 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-[11px] font-medium text-cut-red dark:text-red-400">
+
+      <h3 className="font-display font-bold text-[16px] sm:text-[17px] text-gray-900 dark:text-zinc-100 leading-[1.3] tracking-tight group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
+        {item.title}
+      </h3>
+
+      {item.text && (
+        <p className="mt-2.5 text-[13px] sm:text-[13.5px] text-gray-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+          {item.text}
+        </p>
+      )}
+    </div>
+
+    <div className="mt-4 pt-3 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-[11.5px]">
+      <span className="text-gray-400 dark:text-zinc-500 font-normal">
+        {item.readTime}
+      </span>
+      <span className="inline-flex items-center gap-1 font-semibold text-cut-red dark:text-red-400">
         <span>Ler matéria</span>
         <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-      </div>
+      </span>
     </div>
   </article>
 );
@@ -106,24 +118,52 @@ const NewsCard = ({ item, onOpen, className = '' }) => (
  * Card de Destaque Secundário (estilo Agência Brasil abaixo da principal):
  * - Foto 16:9 limpa, SEM texto sobre a foto
  * - Categoria e Título fora da foto (abaixo)
+ * - Bloco "Veja Também" com matérias relacionadas apenas em linha de texto (sem foto)
  */
-const SecondaryHighlightCard = ({ item, onOpen, className = '' }) => (
-  <article
-    onClick={() => onOpen(item)}
-    className={`group cursor-pointer flex flex-col ${className}`}
-  >
-    <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-900 shadow-sm group-hover:shadow-md transition-shadow">
-      <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
-      <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
+const SecondaryHighlightCard = ({ item, relatedItems = [], onOpen, className = '' }) => (
+  <article className={`flex flex-col h-full ${className}`}>
+    <div
+      onClick={() => onOpen(item)}
+      className="group/card cursor-pointer flex flex-col"
+    >
+      <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-900 shadow-sm group-hover/card:shadow-md transition-shadow">
+        <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
+        <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover/card:w-full bg-cut-red transition-all duration-500 z-10" />
+      </div>
+      <div className="pt-2.5 flex flex-col">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red mb-1">
+          {item.category}
+        </span>
+        <h3 className="font-display font-bold text-[14.5px] sm:text-[15px] text-gray-900 dark:text-zinc-100 leading-snug group-hover/card:text-cut-red dark:group-hover/card:text-red-400 transition-colors">
+          {item.title}
+        </h3>
+      </div>
     </div>
-    <div className="pt-2.5 flex-1 flex flex-col">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red mb-1">
-        {item.category}
-      </span>
-      <h3 className="font-display font-bold text-[14.5px] sm:text-[15px] text-gray-900 dark:text-zinc-100 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
-        {item.title}
-      </h3>
-    </div>
+
+    {relatedItems.length > 0 && (
+      <div className="mt-auto pt-3">
+        <div className="pt-2.5 border-t border-gray-100 dark:border-zinc-800">
+          <ul className="space-y-1.5">
+            {relatedItems.map((rel) => (
+              <li key={rel.id}>
+                <button
+                  type="button"
+                  onClick={() => onOpen(rel)}
+                  className="group/rel flex items-start gap-1.5 text-left w-full cursor-pointer"
+                >
+                  <span className="text-cut-red font-bold text-xs leading-snug shrink-0 select-none">
+                    +
+                  </span>
+                  <span className="text-[12.5px] font-medium text-gray-700 dark:text-zinc-300 group-hover/rel:text-cut-red dark:group-hover/rel:text-red-400 transition-colors leading-snug">
+                    {rel.title}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
   </article>
 );
 
@@ -164,13 +204,6 @@ export default function App() {
   const [route, setRoute] = useState(resolveRouteFromLocation);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-
-  /* Slider do Destaque Principal (Hero) */
-  const [heroIdx, setHeroIdx] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-
-  /* Mobilidade de Layout: 15, 17 ou 19 matérias em destaque na capa (Item 9) */
-  const [layoutCount, setLayoutCount] = useState(17);
 
   /* Displays simétricos de Estaduais e Ramos (Item 8) */
   const [selectedEstado, setSelectedEstado] = useState('SP');
@@ -262,15 +295,6 @@ export default function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
-
-  /* Auto-rotação suave do Slider Hero */
-  useEffect(() => {
-    if (heroPaused || !isHome) return undefined;
-    const t = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % destaquesSlider.length);
-    }, 6500);
-    return () => clearInterval(t);
-  }, [heroPaused, isHome]);
 
   /* Animação de entrada na capa */
   useEffect(() => {
@@ -399,21 +423,15 @@ export default function App() {
     return s.charAt(0).toUpperCase() + s.slice(1);
   })();
 
-  /* Cálculo da mobilidade de layout (Item 9): 15, 17 ou 19 matérias em destaque na capa */
-  const flexibleCount = Math.max(4, layoutCount - 11); // 15->4, 17->6, 19->8
-  const flexibleItems = gradeMateriasPool.slice(0, flexibleCount);
-  const flexibleGridClass =
-    flexibleCount === 6
-      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-      : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4';
+  /* Seção "Mais matérias": fixa com 4 matérias editoriais (grade 2x2) */
+  const maisMateriasItems = gradeMateriasPool.slice(0, 4);
 
   const estadoSel = estaduais.find((e) => e.uf === selectedEstado);
   const ramoSel = ramos.find((r) => r.sigla === selectedRamo);
-  const currentHero = destaquesSlider[heroIdx];
-  const heroVejaTambem = (currentHero.relatedIds || [])
+  const currentHero = destaquePrincipal;
+  const vejaTambemList = (currentHero.relatedIds || [])
     .map((id) => findArticleById(id))
     .filter(Boolean);
-  const vejaTambemList = heroVejaTambem.length > 0 ? heroVejaTambem : relacionadas;
 
   return (
     <div className="relative min-h-screen bg-[#F7F7F9] dark:bg-[#0F1115] font-sans overflow-x-clip text-cut-dark dark:text-zinc-100 selection:bg-cut-red selection:text-white transition-colors duration-300">
@@ -937,7 +955,7 @@ export default function App() {
           {/* Banner de Campanha no topo */}
           <section id="campanhas" className="w-full page-gutter pt-5">
             <div
-              onClick={() => openArticle(destaquesSlider[0])}
+              onClick={() => openArticle(destaquePrincipal)}
               className="w-full bg-gradient-to-r from-[#99040D] via-[#C90511] to-[#640208] rounded-2xl border border-red-900/20 px-5 py-3.5 text-white relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 group cursor-pointer shadow-md hover:shadow-lg transition-all"
             >
               <div className="flex items-center gap-3.5 z-10">
@@ -974,48 +992,17 @@ export default function App() {
               <div className="xl:col-span-9 space-y-10">
                 {/* 1. DESTAQUE PRINCIPAL ESTILO AGÊNCIA BRASIL (FOTO 16:9 À ESQUERDA + MANCHETE/LINHA FINA/VEJA TAMBÉM À DIREITA) + 4 DESTAQUES ABAIXO */}
                 <div>
-                  <SectionTitle
-                    action={
-                      /* Controle de Mobilidade de Layout: 15, 17 ou 19 matérias na capa */
-                      <div
-                        className="inline-flex items-center gap-1.5 bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-800 rounded-full px-2.5 py-1 shadow-sm"
-                        title="Alternar quantidade de matérias em destaque na capa (mobilidade de layout)"
-                      >
-                        <LayoutGrid size={13} className="text-cut-red ml-1" />
-                        <span className="text-[11px] font-medium text-gray-500 dark:text-zinc-400 hidden sm:inline mr-1">
-                          Capa:
-                        </span>
-                        {[15, 17, 19].map((qty) => (
-                          <button
-                            key={qty}
-                            onClick={() => setLayoutCount(qty)}
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
-                              layoutCount === qty
-                                ? 'bg-cut-red text-white shadow-sm'
-                                : 'text-gray-600 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800'
-                            }`}
-                          >
-                            {qty}
-                          </button>
-                        ))}
-                      </div>
-                    }
-                  >
-                    Matérias em destaque
-                  </SectionTitle>
+                  <SectionTitle>Matérias em destaque</SectionTitle>
 
                   <div className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 p-5 sm:p-6 shadow-sm transition-colors">
-                    {/* BLOCO PRINCIPAL: FOTO 16:9 À ESQUERDA + TEXTO FORA DA FOTO À DIREITA */}
-                    <div
-                      onMouseEnter={() => setHeroPaused(true)}
-                      onMouseLeave={() => setHeroPaused(false)}
-                      className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-                    >
-                      {/* Foto 16:9 limpa à esquerda com barra vermelha CUT na base */}
-                      <div className="lg:col-span-7">
+                    {/* BLOCO PRINCIPAL (MATÉRIA ÚNICA): FOTO 16:9 À ESQUERDA + TEXTO À DIREITA */}
+                    {/* Em tela cheia (>= 2xl): "Veja Também" fica ao lado da imagem. Ao reduzir a tela (< 2xl): desce para faixa horizontal sem deixar espaço vazio sob a foto */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                      {/* Foto 16:9 limpa à esquerda; acompanha suavemente a altura da coluna direita para nunca sobrar espaço */}
+                      <div className="lg:col-span-7 flex">
                         <div
                           onClick={() => openArticle(currentHero)}
-                          className="group relative aspect-video w-full rounded-xl overflow-hidden bg-gray-900 shadow-sm cursor-pointer"
+                          className="group relative aspect-video lg:h-full w-full rounded-xl overflow-hidden bg-gray-900 shadow-sm cursor-pointer"
                         >
                           <HoverImg
                             src={currentHero.image}
@@ -1025,152 +1012,138 @@ export default function App() {
                           {/* Gradiente mínimo apenas na borda inferior para legibilidade do crédito */}
                           <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/20 to-transparent pointer-events-none z-[5]" />
 
-                          {/* Setas sutis do slider no hover */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setHeroIdx((p) => (p - 1 + destaquesSlider.length) % destaquesSlider.length);
-                            }}
-                            aria-label="Destaque anterior"
-                            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-cut-red text-gray-900 hover:text-white flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-                          >
-                            <ChevronLeft size={18} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setHeroIdx((p) => (p + 1) % destaquesSlider.length);
-                            }}
-                            aria-label="Próximo destaque"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-cut-red text-gray-900 hover:text-white flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-                          >
-                            <ChevronRight size={18} />
-                          </button>
-
                           {/* Crédito da foto no canto inferior direito (estilo Agência Brasil) */}
                           <span className="absolute bottom-2.5 right-3 z-10 text-[10px] font-semibold uppercase tracking-wider text-white/90 drop-shadow">
                             {currentHero.photoCredit}
                           </span>
-
-                          {/* Indicadores discretos do slider no canto inferior esquerdo */}
-                          <div
-                            className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            {destaquesSlider.map((d, idx) => (
-                              <button
-                                key={d.id}
-                                type="button"
-                                onClick={() => setHeroIdx(idx)}
-                                aria-label={`Ir para destaque ${idx + 1}`}
-                                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                                  idx === heroIdx ? 'w-6 bg-cut-red' : 'w-2 bg-white/75 hover:bg-white'
-                                }`}
-                              />
-                            ))}
-                          </div>
 
                           {/* Barra de identidade CUT na base da foto */}
                           <div className="absolute bottom-0 inset-x-0 h-[5px] bg-cut-red z-10" />
                         </div>
                       </div>
 
-                      {/* Coluna Direita: Categoria + Manchete + Linha Fina + Veja Também */}
-                      <div className="lg:col-span-5 flex flex-col justify-between">
+                      {/* Coluna Direita: Categoria + Manchete + Linha Fina (+ Veja Também ao lado da foto em >= 2xl) */}
+                      <div className="lg:col-span-5 flex flex-col justify-center 2xl:justify-between">
                         <div>
-                          <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="mb-3">
                             <span className="inline-block bg-cut-red text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-md">
                               {currentHero.category}
-                            </span>
-                            <span className="text-[11px] font-medium text-gray-400 dark:text-zinc-500">
-                              {heroIdx + 1} / {destaquesSlider.length}
                             </span>
                           </div>
 
                           <h1
                             onClick={() => openArticle(currentHero)}
-                            className="font-display font-extrabold text-2xl sm:text-[1.8rem] xl:text-[1.95rem] text-gray-900 dark:text-white leading-[1.16] tracking-tight cursor-pointer hover:text-cut-red dark:hover:text-red-400 transition-colors"
+                            className="font-display font-extrabold text-2xl sm:text-[1.75rem] lg:text-[1.65rem] xl:text-[1.8rem] 2xl:text-[1.9rem] text-gray-900 dark:text-white leading-[1.16] tracking-tight cursor-pointer hover:text-cut-red dark:hover:text-red-400 transition-colors"
                           >
                             {currentHero.title}
                           </h1>
 
                           {/* Linha fina */}
-                          <p className="mt-3 text-sm sm:text-[15px] text-gray-600 dark:text-zinc-300 leading-relaxed">
+                          <p className="mt-3 text-sm sm:text-[15px] 2xl:text-[14.5px] text-gray-600 dark:text-zinc-300 leading-relaxed">
                             {currentHero.text}
                           </p>
+
+                          <button
+                            type="button"
+                            onClick={() => openArticle(currentHero)}
+                            className="group/cta 2xl:hidden mt-4 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-cut-red dark:text-red-400 hover:underline cursor-pointer"
+                          >
+                            <span>Ler matéria completa</span>
+                            <ArrowRight size={14} className="group-hover/cta:translate-x-1 transition-transform" />
+                          </button>
                         </div>
 
-                        {/* Bloco "Veja Também" — somente as manchetes relacionadas */}
-                        <div className="mt-5 pt-4 border-t border-gray-100 dark:border-zinc-800">
-                          <div className="flex items-center gap-2 mb-2.5">
-                            <span className="w-1.5 h-4 bg-cut-red rounded-sm shrink-0" />
-                            <span className="font-display font-bold text-xs sm:text-[13px] text-gray-900 dark:text-zinc-100">
-                              Veja Também
-                            </span>
+                        {/* "Veja Também" ao lado da imagem em telas cheias (>= 2xl) */}
+                        {vejaTambemList.length > 0 && (
+                          <div className="hidden 2xl:block mt-4 pt-3.5 border-t border-gray-100 dark:border-zinc-800">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className="w-1.5 h-4 bg-cut-red rounded-sm shrink-0" />
+                              <span className="font-display font-bold text-[13px] text-gray-900 dark:text-zinc-100">
+                                Veja Também
+                              </span>
+                            </div>
+                            <ul className="space-y-1.5">
+                              {vejaTambemList.map((rel) => (
+                                <li key={rel.id}>
+                                  <button
+                                    type="button"
+                                    onClick={() => openArticle(rel)}
+                                    className="group/rel flex items-start gap-2 text-left w-full cursor-pointer"
+                                  >
+                                    <span className="text-cut-red font-bold text-sm leading-snug shrink-0 select-none">
+                                      +
+                                    </span>
+                                    <span className="text-[13.5px] font-medium text-gray-800 dark:text-zinc-200 group-hover/rel:text-cut-red dark:group-hover/rel:text-red-400 transition-colors leading-snug">
+                                      {rel.title}
+                                    </span>
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                          <ul className="space-y-2">
-                            {vejaTambemList.map((rel) => (
-                              <li key={rel.id}>
-                                <button
-                                  type="button"
-                                  onClick={() => openArticle(rel)}
-                                  className="group/rel flex items-start gap-2 text-left w-full cursor-pointer"
-                                >
-                                  <span className="text-cut-red font-bold text-sm leading-snug shrink-0 select-none">
-                                    +
-                                  </span>
-                                  <span className="text-[13.5px] font-medium text-gray-800 dark:text-zinc-200 group-hover/rel:text-cut-red dark:group-hover/rel:text-red-400 transition-colors leading-snug">
-                                    {rel.title}
-                                  </span>
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        )}
                       </div>
                     </div>
+
+                    {/* "Veja Também" em faixa horizontal abaixo quando a janela é reduzida (< 2xl) — evita espaço vazio sob a foto */}
+                    {vejaTambemList.length > 0 && (
+                      <div className="2xl:hidden mt-5 pt-4 border-t border-gray-100 dark:border-zinc-800">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="w-1.5 h-4 bg-cut-red rounded-sm shrink-0" />
+                          <span className="font-display font-bold text-xs sm:text-[13px] text-gray-900 dark:text-zinc-100">
+                            Veja Também
+                          </span>
+                        </div>
+                        <ul className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
+                          {vejaTambemList.map((rel) => (
+                            <li key={rel.id}>
+                              <button
+                                type="button"
+                                onClick={() => openArticle(rel)}
+                                className="group/rel flex items-start gap-2 text-left w-full cursor-pointer"
+                              >
+                                <span className="text-cut-red font-bold text-sm leading-snug shrink-0 select-none">
+                                  +
+                                </span>
+                                <span className="text-[13.5px] font-medium text-gray-800 dark:text-zinc-200 group-hover/rel:text-cut-red dark:group-hover/rel:text-red-400 transition-colors leading-snug">
+                                  {rel.title}
+                                </span>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
                     {/* Divisória horizontal sutil (estilo Agência Brasil) */}
                     <hr className="my-6 border-gray-200/90 dark:border-zinc-800" />
 
-                    {/* OUTRAS MATÉRIAS EM DESTAQUE ABAIXO (4 CARDS EM 16:9 COM TÍTULOS FORA DA FOTO) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                      {secundarias.map((s) => (
-                        <SecondaryHighlightCard key={s.id} item={s} onOpen={openArticle} />
-                      ))}
+                    {/* OUTRAS MATÉRIAS EM DESTAQUE ABAIXO (4 CARDS EM 16:9 COM TÍTULOS FORA DA FOTO E RELACIONADAS EM TEXTO) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+                      {secundarias.map((s) => {
+                        const relatedItems = (s.relatedIds || [])
+                          .map((id) => findArticleById(id))
+                          .filter(Boolean);
+                        return (
+                          <SecondaryHighlightCard
+                            key={s.id}
+                            item={s}
+                            relatedItems={relatedItems}
+                            onOpen={openArticle}
+                          />
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
 
-                {/* 2. MAIS MATÉRIAS (INVERTIDO PARA VIR ANTES DE MAIS LIDAS — PRIVILEGIANDO MATÉRIAS RECENTES) */}
+                {/* 2. MAIS MATÉRIAS (SOMENTE TEXTO — 4 CARDS EM GRADE 2x2) */}
                 <div className="bento-item">
-                  <SectionTitle
-                    action={
-                      <div className="flex items-center gap-2">
-                        {[15, 17, 19].map((qty) => (
-                          <button
-                            key={qty}
-                            onClick={() => setLayoutCount(qty)}
-                            className={`text-xs px-3 py-1 rounded-full font-semibold border transition-colors cursor-pointer ${
-                              layoutCount === qty
-                                ? 'bg-cut-red text-white border-cut-red'
-                                : 'bg-white dark:bg-[#181A20] text-gray-600 dark:text-zinc-300 border-gray-200 dark:border-zinc-700 hover:border-cut-red hover:text-cut-red dark:hover:text-red-400'
-                            }`}
-                          >
-                            {qty} matérias
-                          </button>
-                        ))}
-                      </div>
-                    }
-                  >
-                    Mais matérias
-                  </SectionTitle>
+                  <SectionTitle>Mais matérias</SectionTitle>
 
-                  <div className={`grid ${flexibleGridClass} gap-4`}>
-                    {flexibleItems.map((m) => (
-                      <NewsCard key={m.id} item={m} onOpen={openArticle} />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {maisMateriasItems.map((m) => (
+                      <TextNewsCard key={m.id} item={m} onOpen={openArticle} />
                     ))}
                   </div>
                 </div>
@@ -1746,7 +1719,7 @@ export default function App() {
             </section>
 
             {/* ============================================================ */}
-            {/* PARCEIROS COMPACTO (SÓ LOGOS) EM FORMATO SLIDER              */}
+            {/* PARCEIROS COMPACTO (SÓ LOGOS) CENTRALIZADO                   */}
             {/* ============================================================ */}
             <section id="parceiros" className="py-6 border-t border-gray-200/90 dark:border-zinc-800">
               <div className="flex items-center justify-between mb-4 gap-4">
@@ -1754,7 +1727,7 @@ export default function App() {
                   <span className="w-1.5 h-5 bg-cut-red rounded-full" />
                   Parceiros
                 </h2>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 2xl:hidden">
                   <button
                     onClick={() => scrollRef(parceirosRef, 'left', 260)}
                     aria-label="Parceiros anteriores"
@@ -1774,25 +1747,27 @@ export default function App() {
 
               <div
                 ref={parceirosRef}
-                className="flex items-center gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar scroll-smooth"
+                className="flex items-center overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar scroll-smooth"
               >
-                {parceiros.map((p) => (
-                  <a
-                    key={p.sigla}
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={p.nome}
-                    aria-label={p.nome}
-                    className="group shrink-0 snap-start w-40 sm:w-44 h-16 sm:h-[72px] bg-white rounded-xl border border-gray-200/80 dark:border-zinc-700 hover:border-cut-red/60 hover:shadow-md px-3.5 py-2.5 flex items-center justify-center transition-all duration-300"
-                  >
-                    <img
-                      src={p.logo}
-                      alt={p.sigla}
-                      className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 select-none"
-                    />
-                  </a>
-                ))}
+                <div className="flex items-center gap-3 mx-auto">
+                  {parceiros.map((p) => (
+                    <a
+                      key={p.sigla}
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={p.nome}
+                      aria-label={p.nome}
+                      className="group shrink-0 snap-start w-36 sm:w-[152px] h-16 sm:h-[68px] bg-white rounded-xl border border-gray-200/80 dark:border-zinc-700 hover:border-cut-red/60 hover:shadow-md px-3.5 py-2.5 flex items-center justify-center transition-all duration-300"
+                    >
+                      <img
+                        src={p.logo}
+                        alt={p.sigla}
+                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 select-none"
+                      />
+                    </a>
+                  ))}
+                </div>
               </div>
             </section>
           </main>

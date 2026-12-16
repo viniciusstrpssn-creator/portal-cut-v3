@@ -41,51 +41,30 @@ const enrichArticle = (item, extra = {}) => ({
 });
 
 /* ------------------------------------------------------------------ */
-/* DESTAQUES DO SLIDER PRINCIPAL (HERO)                               */
+/* DESTAQUE PRINCIPAL DO TOPO (MATÉRIA ÚNICA — SEM SLIDER)            */
 /* ------------------------------------------------------------------ */
 
-export const destaquesSlider = [
-  enrichArticle({
-    id: 'd1',
-    category: 'VITÓRIA HISTÓRICA',
-    image: '/images/cut-atual-1.jpg',
-    title: 'A esperança venceu com a energia das ruas para construir o futuro. Obrigado, Lula!',
-    text: 'Com a força da mobilização popular nas ruas e nas redes, Lula é reeleito e chega ao quarto mandato. A CUT celebra a vitória da classe trabalhadora e da democracia.',
-    publishedAt: '03 de dezembro de 2026 • 16h10',
-    readTime: '5 min de leitura',
-    photoCredit: 'ROBERTO PARIZOTTI / CUT',
-    relatedIds: ['r1', 'r2', 'r3'],
-    pullQuote: '“A vitória nas urnas renova o compromisso histórico com a valorização do salário mínimo, a geração de empregos e o fim da jornada exaustiva.”',
-    paragraphs: [
-      'Com a força da mobilização popular nas ruas, nos locais de trabalho e nas redes sociais, o presidente Luiz Inácio Lula da Silva consolida uma vitória histórica que reafirma o projeto democrático e popular no Brasil.',
-      'A Central Única dos Trabalhadores (CUT) destaca que o resultado expressa o desejo da maioria do povo brasileiro por mais empregos de qualidade, valorização real dos salários, ampliação dos serviços públicos e redução da jornada de trabalho.',
-      'Para a direção nacional da Central, o novo ciclo abre caminho para aprofundar a pauta da classe trabalhadora no Congresso Nacional — incluindo o fim da escala 6x1, a isenção do Imposto de Renda para quem ganha até R$ 5 mil e a defesa irrestrita da negociação coletiva.',
-      'Nas 27 unidades da federação, sindicatos, federações e confederações cutistas já organizam plenárias para atualizar a pauta unitária do movimento sindical e fortalecer a participação social nas políticas públicas.',
-    ],
-  }),
-  enrichArticle({
-    id: 'd2',
-    category: 'FIM DA ESCALA 6X1',
-    image: '/images/cut-atual-5.jpg',
-    title: 'Fim da escala 6x1: 13 perguntas e respostas sobre o que muda com a nova regra',
-    text: 'Tire suas dúvidas sobre a nova jornada de trabalho, descanso semanal remunerado e os direitos garantidos sem redução salarial.',
-    publishedAt: '03 de dezembro de 2026 • 15h30',
-    readTime: '6 min de leitura',
-    photoCredit: 'DIVULGAÇÃO / CUT NACIONAL',
-    relatedIds: ['g7', 'g6', 'u2'],
-  }),
-  enrichArticle({
-    id: 'd3',
-    category: 'PORTUÁRIOS NA LUTA',
-    image: '/images/cut-atual-4.jpeg',
-    title: 'Portuários se mobilizam por empregos, direitos e paz em ação internacional',
-    text: 'Trabalhadores portuários de vários países realizam ação conjunta em defesa do emprego, da segurança laboral e dos direitos coletivos.',
-    publishedAt: '03 de dezembro de 2026 • 14h45',
-    readTime: '4 min de leitura',
-    photoCredit: 'ACERVO / CUT BRASIL',
-    relatedIds: ['g6', 'u3', 'r2'],
-  }),
-];
+export const destaquePrincipal = enrichArticle({
+  id: 'd1',
+  category: 'VITÓRIA HISTÓRICA',
+  image: '/images/cut-atual-1.jpg',
+  title: 'A esperança venceu com a energia das ruas para construir o futuro. Obrigado, Lula!',
+  text: 'Com a força da mobilização popular nas ruas e nas redes, Lula é reeleito e chega ao quarto mandato. A CUT celebra a vitória da classe trabalhadora e da democracia.',
+  publishedAt: '03 de dezembro de 2026 • 16h10',
+  readTime: '5 min de leitura',
+  photoCredit: 'ROBERTO PARIZOTTI / CUT',
+  relatedIds: ['r1', 'r2', 'r3'],
+  pullQuote: '“A vitória nas urnas renova o compromisso histórico com a valorização do salário mínimo, a geração de empregos e o fim da jornada exaustiva.”',
+  paragraphs: [
+    'Com a força da mobilização popular nas ruas, nos locais de trabalho e nas redes sociais, o presidente Luiz Inácio Lula da Silva consolida uma vitória histórica que reafirma o projeto democrático e popular no Brasil.',
+    'A Central Única dos Trabalhadores (CUT) destaca que o resultado expressa o desejo da maioria do povo brasileiro por mais empregos de qualidade, valorização real dos salários, ampliação dos serviços públicos e redução da jornada de trabalho.',
+    'Para a direção nacional da Central, o novo ciclo abre caminho para aprofundar a pauta da classe trabalhadora no Congresso Nacional — incluindo o fim da escala 6x1, a isenção do Imposto de Renda para quem ganha até R$ 5 mil e a defesa irrestrita da negociação coletiva.',
+    'Nas 27 unidades da federação, sindicatos, federações e confederações cutistas já organizam plenárias para atualizar a pauta unitária do movimento sindical e fortalecer a participação social nas políticas públicas.',
+  ],
+});
+
+/* Mantido para compatibilidade com páginas internas (listagem de notícias) */
+export const destaquesSlider = [destaquePrincipal];
 
 /* ------------------------------------------------------------------ */
 /* OUTRAS MATÉRIAS EM DESTAQUE (4 CARDS ABAIXO DA PRINCIPAL)          */
@@ -99,6 +78,7 @@ export const secundarias = [
     title: 'Reeleição de Lula repercute entre líderes mundiais e na imprensa internacional',
     text: 'Chefes de Estado e os principais veículos estrangeiros destacam a vitória de Lula como um "banho de democracia" e estabilidade institucional no Brasil.',
     publishedAt: '03 de dezembro de 2026 • 15h05',
+    relatedIds: ['sr1', 'sr2'],
   }),
   enrichArticle({
     id: 's2',
@@ -107,6 +87,7 @@ export const secundarias = [
     title: 'MPT recebe 437 denúncias de assédio após eleições; órgão processa deputada do PL',
     text: 'Ministério Público do Trabalho intensifica a apuração de casos de assédio eleitoral e move ação civil pública contra parlamentar.',
     publishedAt: '03 de dezembro de 2026 • 14h15',
+    relatedIds: ['sr3', 'sr4'],
   }),
   enrichArticle({
     id: 's3',
@@ -115,6 +96,7 @@ export const secundarias = [
     title: '17ª Plenária Nacional da CUT define plano de lutas por emprego, renda e direitos',
     text: 'Delegados e delegadas de todo o país aprovam resoluções para fortalecer a organização sindical e ampliar conquistas da classe trabalhadora.',
     publishedAt: '03 de dezembro de 2026 • 13h20',
+    relatedIds: ['sr5', 'sr6'],
   }),
   enrichArticle({
     id: 's4',
@@ -123,11 +105,12 @@ export const secundarias = [
     title: 'Centrais sindicais entregam pauta prioritária para valorização do trabalho em 2026',
     text: 'Documento reúne propostas de redução da jornada sem corte de salário, valorização do serviço público e proteção social.',
     publishedAt: '03 de dezembro de 2026 • 12h45',
+    relatedIds: ['sr7', 'sr8'],
   }),
 ];
 
 /* ------------------------------------------------------------------ */
-/* MATÉRIAS RELACIONADAS (COM MAIS DESTAQUE ABAIXO DA MANCHETE)       */
+/* MATÉRIAS RELACIONADAS AO DESTAQUE PRINCIPAL (VEJA TAMBÉM)          */
 /* ------------------------------------------------------------------ */
 
 export const relacionadas = [
@@ -135,22 +118,89 @@ export const relacionadas = [
     id: 'r1',
     category: 'ELEIÇÕES 2026',
     image: '/images/cut-news-1.png',
-    title: 'Nas ruas e nas redes, juventude defende a democracia',
-    text: 'Mobilização de jovens trabalhadores e estudantes marcou a reta final da campanha em capitais e cidades do interior.',
+    title: 'Nas ruas e nas redes, juventude trabalhadora celebra vitória da democracia',
+    text: 'Mobilização de jovens trabalhadores e estudantes marcou a reta final da campanha e as celebrações pela reeleição de Lula em capitais e cidades do interior.',
   }),
   enrichArticle({
     id: 'r2',
-    category: 'PAUTA SINDICAL',
-    image: '/images/cut-news-2.jpg',
-    title: 'Centrais sindicais preparam pauta prioritária para o novo mandato',
-    text: 'Emprego, valorização salarial, reforma tributária justa e fim da escala 6x1 estão no topo das prioridades.',
+    category: 'MOBILIZAÇÃO SINDICAL',
+    image: '/images/cut-atual-1.jpg',
+    title: 'Sérgio Nobre destaca papel dos sindicatos na mobilização pela reeleição de Lula',
+    text: 'Presidente nacional da CUT ressalta a atuação da base nas fábricas, escolas e praças públicas como decisiva para a conquista do quarto mandato.',
   }),
   enrichArticle({
     id: 'r3',
+    category: 'NOVO MANDATO',
+    image: '/images/17plenaria-cut.png',
+    title: 'CUT convoca plenárias estaduais para organizar pauta trabalhista no novo mandato',
+    text: 'Direção nacional orienta as 27 centrais estaduais a consolidarem propostas de geração de emprego, valorização salarial e redução da jornada.',
+  }),
+];
+
+/* ------------------------------------------------------------------ */
+/* MATÉRIAS RELACIONADAS AOS 4 DESTAQUES EM LINHA (SEM FOTO NO CARD)  */
+/* ------------------------------------------------------------------ */
+
+export const relacionadasSecundarias = [
+  /* Relacionadas a s1 (Repercussão internacional da reeleição) */
+  enrichArticle({
+    id: 'sr1',
+    category: 'SOLIDARIEDADE GLOBAL',
+    image: '/images/cut-atual-2.png',
+    title: 'Centrais sindicais da América Latina e Europa saúdam reeleição no Brasil',
+    text: 'Entidades internacionais como a CSI e a CSA enviam mensagens de apoio à classe trabalhadora brasileira e celebram a vitória democrática.',
+  }),
+  enrichArticle({
+    id: 'sr2',
+    category: 'IMPRENSA MUNDIAL',
+    image: '/images/cut-atual-2.png',
+    title: 'Jornais estrangeiros destacam força das instituições e estabilidade democrática',
+    text: 'Principais diários da Europa e das Américas ressaltam a participação popular nas urnas e o protagonismo brasileiro na agenda ambiental e social.',
+  }),
+  /* Relacionadas a s2 (Assédio eleitoral / MPT) */
+  enrichArticle({
+    id: 'sr3',
     category: 'DENUNCIE',
     image: '/images/cut-news-3.jpg',
-    title: 'Assédio eleitoral no trabalho: como denunciar e se proteger',
-    text: 'Canais oficiais do MPT e da CUT recebem denúncias sigilosas de trabalhadores e trabalhadoras em todo o país.',
+    title: 'Assédio eleitoral no trabalho: como reunir provas, denunciar e se proteger',
+    text: 'Canais oficiais do MPT e da CUT recebem denúncias sigilosas de trabalhadores e trabalhadoras vítimas de coação política nas empresas.',
+  }),
+  enrichArticle({
+    id: 'sr4',
+    category: 'APOIO JURÍDICO',
+    image: '/images/cut-atual-3.jpg',
+    title: 'CUT reforça canal nacional de apoio jurídico a vítimas de coação laboral',
+    text: 'Rede de advogados sindicais oferece orientação gratuita e acompanha inquéritos abertos pelo Ministério Público do Trabalho nos estados.',
+  }),
+  /* Relacionadas a s3 (17ª Plenária Nacional da CUT) */
+  enrichArticle({
+    id: 'sr5',
+    category: 'PLANO DE LUTAS',
+    image: '/images/cut-atual-5.jpg',
+    title: 'Delegados aprovam calendário nacional de atos pelo fim da escala 6x1',
+    text: 'Plenária define dias nacionais de mobilização nos locais de trabalho e pressão no Congresso pela redução da jornada sem corte de salário.',
+  }),
+  enrichArticle({
+    id: 'sr6',
+    category: 'RESOLUÇÕES',
+    image: '/images/17plenaria-cut.png',
+    title: 'Resoluções da 17ª Plenária priorizam igualdade salarial e organização na base',
+    text: 'Documento final reforça a defesa da negociação coletiva, da proteção a trabalhadores por aplicativo e da equidade de gênero no trabalho.',
+  }),
+  /* Relacionadas a s4 (Pauta unitária das centrais sindicais) */
+  enrichArticle({
+    id: 'sr7',
+    category: 'CONGRESSO NACIONAL',
+    image: '/images/cut-news-5.jpg',
+    title: 'Isenção do IR até R$ 5 mil e redução da jornada lideram agenda no Congresso',
+    text: 'Centrais sindicais articulam audiências públicas e diálogo com lideranças partidárias para acelerar a votação das propostas prioritárias.',
+  }),
+  enrichArticle({
+    id: 'sr8',
+    category: 'SERVIÇO PÚBLICO',
+    image: '/images/cut-news-2.jpg',
+    title: 'Fórum das Centrais propõe mesa permanente de valorização do serviço público',
+    text: 'Entidades cobram reestruturação de carreiras, ampliação de concursos e regulamentação da convenção 151 da OIT no setor público.',
   }),
 ];
 
@@ -559,6 +609,7 @@ export const allArticles = [
   ...destaquesSlider,
   ...secundarias,
   ...relacionadas,
+  ...relacionadasSecundarias,
   ...maisLidas,
   ...ultimasNoticias,
   ...gradeMateriasPool,
