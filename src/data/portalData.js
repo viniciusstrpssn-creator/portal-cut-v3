@@ -53,7 +53,8 @@ export const destaquesSlider = [
     text: 'Com a força da mobilização popular nas ruas e nas redes, Lula é reeleito e chega ao quarto mandato. A CUT celebra a vitória da classe trabalhadora e da democracia.',
     publishedAt: '03 de dezembro de 2026 • 16h10',
     readTime: '5 min de leitura',
-    photoCredit: 'Foto: Roberto Parizotti / CUT',
+    photoCredit: 'ROBERTO PARIZOTTI / CUT',
+    relatedIds: ['r1', 'r2', 'r3'],
     pullQuote: '“A vitória nas urnas renova o compromisso histórico com a valorização do salário mínimo, a geração de empregos e o fim da jornada exaustiva.”',
     paragraphs: [
       'Com a força da mobilização popular nas ruas, nos locais de trabalho e nas redes sociais, o presidente Luiz Inácio Lula da Silva consolida uma vitória histórica que reafirma o projeto democrático e popular no Brasil.',
@@ -70,7 +71,8 @@ export const destaquesSlider = [
     text: 'Tire suas dúvidas sobre a nova jornada de trabalho, descanso semanal remunerado e os direitos garantidos sem redução salarial.',
     publishedAt: '03 de dezembro de 2026 • 15h30',
     readTime: '6 min de leitura',
-    photoCredit: 'Foto: Divulgação / CUT Nacional',
+    photoCredit: 'DIVULGAÇÃO / CUT NACIONAL',
+    relatedIds: ['g7', 'g6', 'u2'],
   }),
   enrichArticle({
     id: 'd3',
@@ -80,11 +82,13 @@ export const destaquesSlider = [
     text: 'Trabalhadores portuários de vários países realizam ação conjunta em defesa do emprego, da segurança laboral e dos direitos coletivos.',
     publishedAt: '03 de dezembro de 2026 • 14h45',
     readTime: '4 min de leitura',
+    photoCredit: 'ACERVO / CUT BRASIL',
+    relatedIds: ['g6', 'u3', 'r2'],
   }),
 ];
 
 /* ------------------------------------------------------------------ */
-/* SECUNDÁRIAS (AO LADO DO DESTAQUE PRINCIPAL)                        */
+/* OUTRAS MATÉRIAS EM DESTAQUE (4 CARDS ABAIXO DA PRINCIPAL)          */
 /* ------------------------------------------------------------------ */
 
 export const secundarias = [
@@ -103,6 +107,22 @@ export const secundarias = [
     title: 'MPT recebe 437 denúncias de assédio após eleições; órgão processa deputada do PL',
     text: 'Ministério Público do Trabalho intensifica a apuração de casos de assédio eleitoral e move ação civil pública contra parlamentar.',
     publishedAt: '03 de dezembro de 2026 • 14h15',
+  }),
+  enrichArticle({
+    id: 's3',
+    category: 'PLENÁRIA NACIONAL',
+    image: '/images/17plenaria-cut.png',
+    title: '17ª Plenária Nacional da CUT define plano de lutas por emprego, renda e direitos',
+    text: 'Delegados e delegadas de todo o país aprovam resoluções para fortalecer a organização sindical e ampliar conquistas da classe trabalhadora.',
+    publishedAt: '03 de dezembro de 2026 • 13h20',
+  }),
+  enrichArticle({
+    id: 's4',
+    category: 'PAUTA UNITÁRIA',
+    image: '/images/cut-news-2.jpg',
+    title: 'Centrais sindicais entregam pauta prioritária para valorização do trabalho em 2026',
+    text: 'Documento reúne propostas de redução da jornada sem corte de salário, valorização do serviço público e proteção social.',
+    publishedAt: '03 de dezembro de 2026 • 12h45',
   }),
 ];
 
@@ -548,3 +568,6 @@ export const allArticles = [
 
 export const findArticleBySlug = (slug) =>
   allArticles.find((a) => a.slug === slug) || null;
+
+export const findArticleById = (id) =>
+  allArticles.find((a) => a.id === id) || null;

@@ -7,7 +7,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-[#F7F7F9] text-cut-dark font-sans antialiased;
+    @apply bg-[#F7F7F9] text-cut-dark font-sans antialiased transition-colors duration-300;
+  }
+  html.dark body {
+    @apply bg-[#0F1115] text-zinc-100;
   }
 }
 
@@ -82,7 +85,7 @@
   width: 2rem;
   height: 3px;
   border-radius: 9999px;
-  background-color: #E52229;
+  background-color: #E30613;
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 .group:hover .photo-accent-bar {
@@ -101,20 +104,20 @@
 
 /* Textura sutil de Multimídia em vermelho CUT */
 .multimidia-red-bg {
-  background-color: #8f141a;
+  background-color: #99040D;
   background-image:
-    radial-gradient(ellipse at 18% 20%, rgba(229, 34, 41, 0.92) 0%, rgba(122, 17, 22, 0.96) 68%, rgba(74, 9, 13, 0.98) 100%),
+    radial-gradient(ellipse at 18% 20%, rgba(227, 6, 19, 0.94) 0%, rgba(153, 4, 13, 0.96) 68%, rgba(100, 2, 8, 0.98) 100%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 4px);
 }
 
-/* Top 5 Mais Lidas: numeral equilibrado e elegante (menos gigante que v2.2) */
+/* Top 5 Mais Lidas: numeral equilibrado e elegante */
 .top5-rank-num {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  line-height: 0.88;
+  line-height: 0.9;
   letter-spacing: -0.05em;
-  color: #E52229;
-  text-shadow: 0 4px 14px rgba(229, 34, 41, 0.16);
+  color: #E30613;
+  text-shadow: 0 4px 14px rgba(227, 6, 19, 0.16);
 }
 
 /* Utilitários */
@@ -131,4 +134,7 @@ html.high-contrast {
 }
 html.high-contrast body {
   background: #ffffff;
+}
+html.dark.high-contrast body {
+  background: #000000;
 }

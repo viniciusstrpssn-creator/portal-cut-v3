@@ -5,7 +5,8 @@ import {
   CreditCard, Mail, Globe, ExternalLink, ArrowRight,
   Search, Sparkles, Accessibility, Share2, Phone, TrendingUp,
   Flame, Send, Plus, Minus, Contrast, RotateCcw, Film,
-  Newspaper, PenTool, LayoutGrid, Clock, Home, Megaphone, Building2
+  Newspaper, PenTool, LayoutGrid, Home, Megaphone, Building2,
+  Sun, Moon
 } from 'lucide-react';
 import {
   destaquesSlider,
@@ -24,6 +25,7 @@ import {
   redesSociais,
   idiomas,
   findArticleBySlug,
+  findArticleById,
 } from './data/portalData';
 import ArticlePage from './components/ArticlePage';
 import VideoPlayer from './components/VideoPlayer';
@@ -60,58 +62,39 @@ const HoverImg = ({ src, alt = '', className = '' }) => (
   </div>
 );
 
-const Tag = ({ children, cor = 'bg-cut-red' }) => (
-  <span className={`${cor} text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full w-fit photo-tag-shadow`}>
-    {children}
-  </span>
-);
-
 const SectionTitle = ({ children, action, subtitle }) => (
   <div className="flex flex-wrap items-end justify-between mb-4 gap-3">
     <div>
-      <h2 className="font-display font-bold text-xl md:text-[1.45rem] text-gray-900 flex items-center gap-2.5 tracking-tight">
+      <h2 className="font-display font-bold text-xl md:text-[1.45rem] text-gray-900 dark:text-zinc-100 flex items-center gap-2.5 tracking-tight">
         <span className="w-1.5 h-6 bg-cut-red rounded-full shrink-0" />
         {children}
       </h2>
-      {subtitle && <p className="text-xs text-gray-500 mt-1 ml-4">{subtitle}</p>}
+      {subtitle && <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1 ml-4">{subtitle}</p>}
     </div>
     {action}
   </div>
 );
 
-/* Card de Notícia limpo: SEM linha fina, apenas Categoria + Manchete + barra vermelha animada no hover */
-const NewsCard = ({ item, onOpen, horizontal = false, className = '' }) => (
+/* Card de Notícia limpo: Imagem 16:9 sem texto sobreposto + Categoria e Manchete do lado de fora */
+const NewsCard = ({ item, onOpen, className = '' }) => (
   <article
     onClick={() => onOpen(item)}
-    className={`group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-cut-red/50 hover:-translate-y-1 transition-all duration-300 flex ${
-      horizontal ? 'flex-row items-stretch' : 'flex-col'
-    } ${className}`}
+    className={`group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:border-cut-red/50 dark:hover:border-cut-red/60 hover:-translate-y-1 transition-all duration-300 flex flex-col ${className}`}
   >
-    <div className={`relative shrink-0 overflow-hidden ${horizontal ? 'w-28 sm:w-32 min-h-[104px]' : 'aspect-[16/10] w-full'}`}>
+    <div className="relative shrink-0 overflow-hidden aspect-video w-full bg-gray-100 dark:bg-zinc-900">
       <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
-      {!horizontal && (
-        <span className="absolute top-3 left-3 z-10">
-          <Tag cor={item.cor}>{item.category}</Tag>
-        </span>
-      )}
       <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
     </div>
-    <div className={`${horizontal ? 'p-3.5' : 'p-4'} flex-1 flex flex-col justify-between`}>
+    <div className="p-4 flex-1 flex flex-col justify-between">
       <div>
-        {horizontal && (
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-cut-red block mb-1">
-            {item.category}
-          </span>
-        )}
-        <h3
-          className={`font-display font-semibold text-gray-900 leading-snug group-hover:text-cut-red transition-colors ${
-            horizontal ? 'text-[14px] sm:text-[15px]' : 'text-[15px] md:text-[16px]'
-          }`}
-        >
+        <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red block mb-1.5">
+          {item.category}
+        </span>
+        <h3 className="font-display font-semibold text-[15px] md:text-[16px] text-gray-900 dark:text-zinc-100 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
           {item.title}
         </h3>
       </div>
-      <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] font-medium text-cut-red">
+      <div className="mt-3 pt-2 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-[11px] font-medium text-cut-red dark:text-red-400">
         <span>Ler matéria</span>
         <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
       </div>
@@ -120,32 +103,26 @@ const NewsCard = ({ item, onOpen, horizontal = false, className = '' }) => (
 );
 
 /*
- * Card sobre Foto (Secundárias):
- * - Foto viva sem fade-to-black pesado + drop-shadow maroto no texto
- * - Hover editorial: título 100% visível com micro-elevação + barra vermelha animada + "Ler matéria →"
+ * Card de Destaque Secundário (estilo Agência Brasil abaixo da principal):
+ * - Foto 16:9 limpa, SEM texto sobre a foto
+ * - Categoria e Título fora da foto (abaixo)
  */
-const PhotoOverlayCard = ({ item, onOpen, className = '' }) => (
+const SecondaryHighlightCard = ({ item, onOpen, className = '' }) => (
   <article
     onClick={() => onOpen(item)}
-    className={`group relative cursor-pointer rounded-3xl overflow-hidden shadow-md hover:shadow-2xl ring-2 ring-transparent hover:ring-cut-red/60 transition-all duration-500 ${className}`}
+    className={`group cursor-pointer flex flex-col ${className}`}
   >
-    <HoverImg src={item.image} alt={item.title} className="absolute inset-0 w-full h-full" />
-    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-[5] pointer-events-none" />
-
-    <span className="absolute top-4 left-4 z-10">
-      <Tag>{item.category}</Tag>
-    </span>
-
-    <div className="absolute bottom-0 inset-x-0 z-10 p-5 photo-headline-overlay">
-      <h3 className="font-display text-lg md:text-[1.22rem] font-bold text-white leading-snug photo-text-shadow">
+    <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-900 shadow-sm group-hover:shadow-md transition-shadow">
+      <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
+      <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
+    </div>
+    <div className="pt-2.5 flex-1 flex flex-col">
+      <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red mb-1">
+        {item.category}
+      </span>
+      <h3 className="font-display font-bold text-[14.5px] sm:text-[15px] text-gray-900 dark:text-zinc-100 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
         {item.title}
       </h3>
-      <div className="mt-2.5 flex items-center gap-3">
-        <span className="photo-accent-bar" />
-        <span className="photo-read-cta inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
-          Ler matéria <ArrowRight size={12} />
-        </span>
-      </div>
     </div>
   </article>
 );
@@ -175,7 +152,7 @@ export default function App() {
       }
     }
     if (path === '/noticias') return { view: 'noticias', article: null, query: '' };
-    if (path === '/opiniao') return { view: 'opiniao', article: null, query: '' };
+    if (path === '/artigos' || path === '/opiniao') return { view: 'opiniao', article: null, query: '' };
     if (path === '/multimidia') return { view: 'multimidia', article: null, query: '' };
     if (path === '/busca') {
       const params = new URLSearchParams(window.location.search);
@@ -201,12 +178,19 @@ export default function App() {
   const [selectedRamo, setSelectedRamo] = useState('CNTE');
   const [searchRamo, setSearchRamo] = useState('');
 
-  /* Busca, idioma, acessibilidade, vídeos, contato */
+  /* Busca, idioma, acessibilidade, tema claro/escuro, vídeos, contato */
   const [iaQuery, setIaQuery] = useState(route.query || '');
   const [idioma, setIdioma] = useState('pt');
   const [a11yOpen, setA11yOpen] = useState(false);
   const [fontScale, setFontScale] = useState(100);
   const [highContrast, setHighContrast] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('portal-cut-theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const [videoIdx, setVideoIdx] = useState(null);
   const [indicado, setIndicado] = useState(false);
   const [contato, setContato] = useState({ nome: '', email: '', mensagem: '' });
@@ -333,7 +317,7 @@ export default function App() {
     };
   }, [isHome]);
 
-  /* Acessibilidade */
+  /* Acessibilidade & Tema Claro/Escuro */
   useEffect(() => {
     document.documentElement.style.fontSize = `${fontScale}%`;
   }, [fontScale]);
@@ -341,6 +325,15 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('high-contrast', highContrast);
   }, [highContrast]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem('portal-cut-theme', darkMode ? 'dark' : 'light');
+    } catch {
+      /* storage indisponível */
+    }
+  }, [darkMode]);
 
   /* Burger Menu Drawer: trava scroll do body, fecha com ESC e fecha ao atingir desktop (>=1280px) */
   useEffect(() => {
@@ -417,9 +410,13 @@ export default function App() {
   const estadoSel = estaduais.find((e) => e.uf === selectedEstado);
   const ramoSel = ramos.find((r) => r.sigla === selectedRamo);
   const currentHero = destaquesSlider[heroIdx];
+  const heroVejaTambem = (currentHero.relatedIds || [])
+    .map((id) => findArticleById(id))
+    .filter(Boolean);
+  const vejaTambemList = heroVejaTambem.length > 0 ? heroVejaTambem : relacionadas;
 
   return (
-    <div className="relative min-h-screen bg-[#F7F7F9] font-sans overflow-x-clip text-cut-dark selection:bg-cut-red selection:text-white">
+    <div className="relative min-h-screen bg-[#F7F7F9] dark:bg-[#0F1115] font-sans overflow-x-clip text-cut-dark dark:text-zinc-100 selection:bg-cut-red selection:text-white transition-colors duration-300">
       {/* ============================================================== */}
       {/* BARRA UTILITÁRIA SUPERIOR — sincronizada no mesmo breakpoint   */}
       {/* do menu principal (xl >= 1280px). Some quando vira burger menu */}
@@ -477,6 +474,19 @@ export default function App() {
 
             <span className="w-px h-3.5 bg-white/20" />
 
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              aria-pressed={darkMode}
+              title={darkMode ? 'Alternar para modo claro' : 'Alternar para modo escuro'}
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-medium transition-colors cursor-pointer"
+            >
+              {darkMode ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{darkMode ? 'Claro' : 'Escuro'}</span>
+            </button>
+
+            <span className="w-px h-3.5 bg-white/20" />
+
             <div className="flex items-center gap-1.5" aria-label="Redes sociais da CUT">
               {redesSociais.map((r) => (
                 <a
@@ -522,9 +532,9 @@ export default function App() {
               aria-label="Voltar à capa do Portal CUT"
             >
               <img
-                src="/images/logo-cut-box.png"
-                alt="CUT - Central Única dos Trabalhadores"
-                className="h-[48px] sm:h-[58px] md:h-[68px] xl:h-[78px] 2xl:h-[88px] w-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)] group-hover:scale-[1.03] transition-transform duration-300"
+                src="/images/logo-cut-oficial.svg"
+                alt="CUT Brasil - Central Única dos Trabalhadores"
+                className="h-[48px] sm:h-[58px] md:h-[68px] xl:h-[78px] 2xl:h-[88px] w-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.18)] group-hover:scale-[1.03] transition-transform duration-300"
               />
             </button>
           </div>
@@ -536,7 +546,7 @@ export default function App() {
           >
             {[
               { label: 'Notícias', active: route.view === 'noticias', action: () => openPage('noticias', '/noticias') },
-              { label: 'Opinião', active: route.view === 'opiniao', action: () => openPage('opiniao', '/opiniao') },
+              { label: 'Artigos', active: route.view === 'opiniao', action: () => openPage('opiniao', '/artigos') },
               { label: 'Campanhas', active: false, action: () => goHome('#campanhas') },
               { label: 'Multimídia', active: route.view === 'multimidia', action: () => openPage('multimidia', '/multimidia') },
               { label: 'Estaduais', active: false, action: () => goHome('#estaduais') },
@@ -642,19 +652,19 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação do Portal CUT"
-          className={`relative w-[88vw] max-w-[360px] h-full bg-[#F7F7F9] text-gray-900 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+          className={`relative w-[88vw] max-w-[360px] h-full bg-[#F7F7F9] dark:bg-[#13151B] text-gray-900 dark:text-zinc-100 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
             isMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          {/* Topo do Drawer em Vermelho CUT */}
-          <div className="bg-gradient-to-r from-cut-red to-cut-red-dark text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0 shadow-md">
+          {/* Topo do Drawer em Vermelho CUT Oficial */}
+          <div className="bg-cut-red text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0 shadow-md">
             <div>
               <img
-                src="/images/logo-cut-box.png"
-                alt="CUT - Central Única dos Trabalhadores"
-                className="h-[56px] w-auto drop-shadow-sm"
+                src="/images/logo-cut-oficial.svg"
+                alt="CUT Brasil - Central Única dos Trabalhadores"
+                className="h-[54px] w-auto drop-shadow-sm"
               />
-              <div className="text-[11px] text-red-100/85 mt-1.5">{dataHoje}</div>
+              <div className="text-[11px] text-red-100/90 mt-1.5">{dataHoje}</div>
             </div>
             <button
               type="button"
@@ -683,7 +693,7 @@ export default function App() {
                 value={iaQuery}
                 onChange={(e) => setIaQuery(e.target.value)}
                 placeholder="Buscar notícias, temas, UFs..."
-                className="w-full bg-white border border-gray-200 rounded-xl pl-10 pr-16 py-2.5 text-xs font-medium text-gray-800 shadow-sm focus:outline-none focus:border-cut-red"
+                className="w-full bg-white dark:bg-[#1C1F26] border border-gray-200 dark:border-zinc-700 rounded-xl pl-10 pr-16 py-2.5 text-xs font-medium text-gray-800 dark:text-zinc-100 shadow-sm focus:outline-none focus:border-cut-red"
               />
               <button
                 type="submit"
@@ -693,16 +703,32 @@ export default function App() {
               </button>
             </form>
 
+            {/* Tema Claro / Escuro rápido no Drawer */}
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              aria-pressed={darkMode}
+              className="w-full bg-white dark:bg-[#1C1F26] border border-gray-200/80 dark:border-zinc-700 hover:border-cut-red rounded-xl px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-gray-800 dark:text-zinc-100 shadow-sm transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2.5">
+                {darkMode ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} className="text-cut-red" />}
+                <span>Aparência: {darkMode ? 'Modo escuro' : 'Modo claro'}</span>
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-cut-red dark:text-red-400">
+                Alternar
+              </span>
+            </button>
+
             {/* Bloco 1: Navegação Principal */}
             <div>
               <div className="px-2 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
                 Navegação
               </div>
-              <nav className="bg-white rounded-2xl border border-gray-200/80 divide-y divide-gray-100 overflow-hidden shadow-sm">
+              <nav className="bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200/80 dark:border-zinc-800 divide-y divide-gray-100 dark:divide-zinc-800 overflow-hidden shadow-sm">
                 {[
                   { label: 'Início', icon: Home, active: route.view === 'home', action: () => goHome() },
                   { label: 'Notícias', icon: Newspaper, active: route.view === 'noticias', action: () => openPage('noticias', '/noticias') },
-                  { label: 'Artigos e Opiniões', icon: PenTool, active: route.view === 'opiniao', action: () => openPage('opiniao', '/opiniao') },
+                  { label: 'Artigos', icon: PenTool, active: route.view === 'opiniao', action: () => openPage('opiniao', '/artigos') },
                   { label: 'Campanhas', icon: Megaphone, active: false, action: () => goHome('#campanhas') },
                   { label: 'Multimídia', icon: Film, active: route.view === 'multimidia', action: () => openPage('multimidia', '/multimidia') },
                   { label: 'Estaduais', icon: MapPin, active: false, action: () => goHome('#estaduais') },
@@ -720,15 +746,15 @@ export default function App() {
                       }}
                       className={`w-full px-4 py-3 flex items-center justify-between text-left text-sm font-display font-semibold transition-colors cursor-pointer ${
                         item.active
-                          ? 'bg-red-50 text-cut-red'
-                          : 'text-gray-800 hover:bg-gray-50 hover:text-cut-red'
+                          ? 'bg-red-50 dark:bg-red-950/40 text-cut-red dark:text-red-400'
+                          : 'text-gray-800 dark:text-zinc-200 hover:bg-gray-50 dark:hover:bg-zinc-800/60 hover:text-cut-red dark:hover:text-red-400'
                       }`}
                     >
                       <span className="flex items-center gap-3">
-                        <Icon size={16} className={item.active ? 'text-cut-red' : 'text-gray-400'} />
+                        <Icon size={16} className={item.active ? 'text-cut-red dark:text-red-400' : 'text-gray-400'} />
                         <span>{item.label}</span>
                       </span>
-                      <ChevronRight size={15} className="text-gray-300" />
+                      <ChevronRight size={15} className="text-gray-300 dark:text-zinc-600" />
                     </button>
                   );
                 })}
@@ -747,10 +773,10 @@ export default function App() {
                     setIsMenuOpen(false);
                     alert('Abrindo portal de Emissão de Boletos da CUT...');
                   }}
-                  className="bg-white border border-gray-200/80 hover:border-cut-red rounded-2xl p-3.5 text-left shadow-sm transition-all cursor-pointer group"
+                  className="bg-white dark:bg-[#181A20] border border-gray-200/80 dark:border-zinc-800 hover:border-cut-red rounded-2xl p-3.5 text-left shadow-sm transition-all cursor-pointer group"
                 >
                   <CreditCard size={18} className="text-cut-red mb-1.5" />
-                  <div className="font-display font-semibold text-xs text-gray-900 group-hover:text-cut-red">
+                  <div className="font-display font-semibold text-xs text-gray-900 dark:text-zinc-100 group-hover:text-cut-red">
                     Boletos
                   </div>
                   <div className="text-[10px] text-gray-400 mt-0.5">Emissão de guias</div>
@@ -762,10 +788,10 @@ export default function App() {
                     setIsMenuOpen(false);
                     alert('Redirecionando para o Webmail Institucional da CUT...');
                   }}
-                  className="bg-white border border-gray-200/80 hover:border-cut-red rounded-2xl p-3.5 text-left shadow-sm transition-all cursor-pointer group"
+                  className="bg-white dark:bg-[#181A20] border border-gray-200/80 dark:border-zinc-800 hover:border-cut-red rounded-2xl p-3.5 text-left shadow-sm transition-all cursor-pointer group"
                 >
                   <Mail size={18} className="text-cut-red mb-1.5" />
-                  <div className="font-display font-semibold text-xs text-gray-900 group-hover:text-cut-red">
+                  <div className="font-display font-semibold text-xs text-gray-900 dark:text-zinc-100 group-hover:text-cut-red">
                     Webmail
                   </div>
                   <div className="text-[10px] text-gray-400 mt-0.5">E-mail institucional</div>
@@ -775,7 +801,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleIndicar}
-                className="mt-2.5 w-full bg-white border border-gray-200/80 hover:border-cut-red rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold text-gray-700 hover:text-cut-red shadow-sm transition-colors cursor-pointer"
+                className="mt-2.5 w-full bg-white dark:bg-[#181A20] border border-gray-200/80 dark:border-zinc-800 hover:border-cut-red rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold text-gray-700 dark:text-zinc-200 hover:text-cut-red shadow-sm transition-colors cursor-pointer"
               >
                 <Share2 size={14} className="text-cut-red" />
                 <span>{indicado ? 'Link copiado para compartilhar!' : 'Indique este site'}</span>
@@ -787,7 +813,7 @@ export default function App() {
               <div className="px-2 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400 flex items-center gap-1.5">
                 <Globe size={12} className="text-cut-red" /> Idioma
               </div>
-              <div className="bg-white rounded-xl border border-gray-200/80 p-1 grid grid-cols-3 gap-1 shadow-sm">
+              <div className="bg-white dark:bg-[#181A20] rounded-xl border border-gray-200/80 dark:border-zinc-800 p-1 grid grid-cols-3 gap-1 shadow-sm">
                 {idiomas.map((i) => (
                   <button
                     key={i.code}
@@ -797,7 +823,7 @@ export default function App() {
                     className={`py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       idioma === i.code
                         ? 'bg-cut-red text-white shadow-sm'
-                        : 'text-gray-600 hover:bg-gray-100'
+                        : 'text-gray-600 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800'
                     }`}
                   >
                     {i.label}
@@ -877,12 +903,12 @@ export default function App() {
       ) : (
         <>
           {/* Ticker claro & editorial — títulos clicáveis das últimas matérias */}
-          <div className="bg-white text-gray-800 text-xs py-2.5 page-gutter overflow-hidden border-b border-gray-200/90">
+          <div className="bg-white dark:bg-[#16181E] text-gray-800 dark:text-zinc-200 text-xs py-2.5 page-gutter overflow-hidden border-b border-gray-200/90 dark:border-zinc-800 transition-colors">
             <div className="w-full flex items-center gap-4">
               <span className="bg-cut-red text-white font-semibold px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider shrink-0">
                 Últimas
               </span>
-              <div className="overflow-hidden whitespace-nowrap text-gray-700 font-medium w-full">
+              <div className="overflow-hidden whitespace-nowrap text-gray-700 dark:text-zinc-300 font-medium w-full">
                 <div className="animate-marquee flex items-center">
                   {[0, 1].map((dup) => (
                     <div key={dup} className="flex items-center shrink-0" aria-hidden={dup === 1}>
@@ -891,9 +917,9 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => openArticle(item)}
-                            className="hover:text-cut-red hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                            className="hover:text-cut-red dark:hover:text-red-400 hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
                           >
-                            <span className="text-[10px] font-semibold uppercase tracking-wider text-cut-red">
+                            <span className="text-[10px] font-semibold uppercase tracking-wider text-cut-red dark:text-red-400">
                               {item.category}
                             </span>
                             <span>{item.title}</span>
@@ -912,7 +938,7 @@ export default function App() {
           <section id="campanhas" className="w-full page-gutter pt-5">
             <div
               onClick={() => openArticle(destaquesSlider[0])}
-              className="w-full bg-gradient-to-r from-[#8E141A] via-[#B81B22] to-[#7A1116] rounded-2xl border border-red-900/20 px-5 py-3.5 text-white relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 group cursor-pointer shadow-md hover:shadow-lg transition-all"
+              className="w-full bg-gradient-to-r from-[#99040D] via-[#C90511] to-[#640208] rounded-2xl border border-red-900/20 px-5 py-3.5 text-white relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 group cursor-pointer shadow-md hover:shadow-lg transition-all"
             >
               <div className="flex items-center gap-3.5 z-10">
                 <div className="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center text-xl shrink-0">
@@ -940,23 +966,23 @@ export default function App() {
             </div>
           </section>
 
-          {/* CONTEÚDO PRINCIPAL — LAYOUT CLARO BASE V2.1 + INOVAÇÕES V2.2 */}
+          {/* CONTEÚDO PRINCIPAL — PORTAL CUT v3.2 */}
           <main ref={gridRef} className="w-full page-gutter py-7">
             {/* ============ NOTÍCIAS + SIDEBAR ============ */}
             <section id="noticias" className="grid grid-cols-1 xl:grid-cols-12 gap-7 mb-12">
               {/* COLUNA PRINCIPAL (9 colunas) */}
-              <div className="xl:col-span-9 space-y-9">
-                {/* 1. DESTAQUE SLIDER (SEM FADE TO BLACK + HOVER TRANSPARENTE) + SECUNDÁRIAS */}
+              <div className="xl:col-span-9 space-y-10">
+                {/* 1. DESTAQUE PRINCIPAL ESTILO AGÊNCIA BRASIL (FOTO 16:9 À ESQUERDA + MANCHETE/LINHA FINA/VEJA TAMBÉM À DIREITA) + 4 DESTAQUES ABAIXO */}
                 <div>
                   <SectionTitle
                     action={
-                      /* Controle de Mobilidade de Layout (Item 9): 15, 17 ou 19 matérias na capa */
+                      /* Controle de Mobilidade de Layout: 15, 17 ou 19 matérias na capa */
                       <div
-                        className="inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-full px-2.5 py-1 shadow-sm"
+                        className="inline-flex items-center gap-1.5 bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-800 rounded-full px-2.5 py-1 shadow-sm"
                         title="Alternar quantidade de matérias em destaque na capa (mobilidade de layout)"
                       >
                         <LayoutGrid size={13} className="text-cut-red ml-1" />
-                        <span className="text-[11px] font-medium text-gray-500 hidden sm:inline mr-1">
+                        <span className="text-[11px] font-medium text-gray-500 dark:text-zinc-400 hidden sm:inline mr-1">
                           Capa:
                         </span>
                         {[15, 17, 19].map((qty) => (
@@ -966,7 +992,7 @@ export default function App() {
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
                               layoutCount === qty
                                 ? 'bg-cut-red text-white shadow-sm'
-                                : 'text-gray-600 hover:bg-gray-100'
+                                : 'text-gray-600 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800'
                             }`}
                           >
                             {qty}
@@ -978,191 +1004,147 @@ export default function App() {
                     Matérias em destaque
                   </SectionTitle>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-2 gap-4 lg:h-[36rem]">
-                    {/* SLIDER HERO PRINCIPAL — FOTO VIVA + DROP-SHADOW + HOVER EDITORIAL COM BARRA ANIMADA */}
-                    <article
-                      onClick={() => openArticle(currentHero)}
+                  <div className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 p-5 sm:p-6 shadow-sm transition-colors">
+                    {/* BLOCO PRINCIPAL: FOTO 16:9 À ESQUERDA + TEXTO FORA DA FOTO À DIREITA */}
+                    <div
                       onMouseEnter={() => setHeroPaused(true)}
                       onMouseLeave={() => setHeroPaused(false)}
-                      className="bento-item group relative cursor-pointer lg:col-span-7 lg:row-span-2 min-h-[23rem] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl ring-2 ring-transparent hover:ring-cut-red/60 transition-all duration-500 bg-gray-900"
+                      className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
                     >
-                      <HoverImg
-                        src={currentHero.image}
-                        alt={currentHero.title}
-                        className="absolute inset-0 w-full h-full"
-                      />
+                      {/* Foto 16:9 limpa à esquerda com barra vermelha CUT na base */}
+                      <div className="lg:col-span-7">
+                        <div
+                          onClick={() => openArticle(currentHero)}
+                          className="group relative aspect-video w-full rounded-xl overflow-hidden bg-gray-900 shadow-sm cursor-pointer"
+                        >
+                          <HoverImg
+                            src={currentHero.image}
+                            alt={currentHero.title}
+                            className="w-full h-full"
+                          />
+                          {/* Gradiente mínimo apenas na borda inferior para legibilidade do crédito */}
+                          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/20 to-transparent pointer-events-none z-[5]" />
 
-                      {/* Sem fade-to-black escuro: apenas apoio sutil na base */}
-                      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-[5] pointer-events-none" />
+                          {/* Setas sutis do slider no hover */}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setHeroIdx((p) => (p - 1 + destaquesSlider.length) % destaquesSlider.length);
+                            }}
+                            aria-label="Destaque anterior"
+                            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-cut-red text-gray-900 hover:text-white flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                          >
+                            <ChevronLeft size={18} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setHeroIdx((p) => (p + 1) % destaquesSlider.length);
+                            }}
+                            aria-label="Próximo destaque"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-cut-red text-gray-900 hover:text-white flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                          >
+                            <ChevronRight size={18} />
+                          </button>
 
-                      {/* Tag Superior */}
-                      <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
-                        <Tag>{currentHero.category}</Tag>
-                        <span className="bg-black/45 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full">
-                          {heroIdx + 1} / {destaquesSlider.length}
-                        </span>
-                      </div>
-
-                      {/* Setas sutis do slider */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setHeroIdx((p) => (p - 1 + destaquesSlider.length) % destaquesSlider.length);
-                        }}
-                        aria-label="Destaque anterior"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-cut-red text-gray-900 hover:text-white flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-                      >
-                        <ChevronLeft size={18} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setHeroIdx((p) => (p + 1) % destaquesSlider.length);
-                        }}
-                        aria-label="Próximo destaque"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-cut-red text-gray-900 hover:text-white flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-                      >
-                        <ChevronRight size={18} />
-                      </button>
-
-                      {/* Manchete Principal: sempre 100% legível + barra vermelha animada + CTA sutil no hover */}
-                      <div className="absolute bottom-0 inset-x-0 z-10 p-5 md:p-7 pb-8 photo-headline-overlay">
-                        <h1 className="font-display text-2xl sm:text-3xl md:text-[2.15rem] font-bold text-white leading-[1.2] photo-text-shadow">
-                          {currentHero.title}
-                        </h1>
-                        <div className="mt-3 flex items-center gap-3">
-                          <span className="photo-accent-bar" />
-                          <span className="photo-read-cta inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-white photo-text-shadow">
-                            Ler matéria completa <ArrowRight size={13} />
+                          {/* Crédito da foto no canto inferior direito (estilo Agência Brasil) */}
+                          <span className="absolute bottom-2.5 right-3 z-10 text-[10px] font-semibold uppercase tracking-wider text-white/90 drop-shadow">
+                            {currentHero.photoCredit}
                           </span>
+
+                          {/* Indicadores discretos do slider no canto inferior esquerdo */}
+                          <div
+                            className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {destaquesSlider.map((d, idx) => (
+                              <button
+                                key={d.id}
+                                type="button"
+                                onClick={() => setHeroIdx(idx)}
+                                aria-label={`Ir para destaque ${idx + 1}`}
+                                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                  idx === heroIdx ? 'w-6 bg-cut-red' : 'w-2 bg-white/75 hover:bg-white'
+                                }`}
+                              />
+                            ))}
+                          </div>
+
+                          {/* Barra de identidade CUT na base da foto */}
+                          <div className="absolute bottom-0 inset-x-0 h-[5px] bg-cut-red z-10" />
                         </div>
                       </div>
 
-                      {/* Indicadores do slider no canto inferior direito */}
-                      <div
-                        className="absolute bottom-3.5 right-5 z-20 flex items-center gap-1.5"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {destaquesSlider.map((d, idx) => (
-                          <button
-                            key={d.id}
-                            type="button"
-                            onClick={() => setHeroIdx(idx)}
-                            aria-label={`Ir para destaque ${idx + 1}`}
-                            className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                              idx === heroIdx ? 'w-7 bg-cut-red' : 'w-2 bg-white/75 hover:bg-white'
-                            }`}
-                          />
-                        ))}
+                      {/* Coluna Direita: Categoria + Manchete + Linha Fina + Veja Também */}
+                      <div className="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-3">
+                            <span className="inline-block bg-cut-red text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-md">
+                              {currentHero.category}
+                            </span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-zinc-500">
+                              {heroIdx + 1} / {destaquesSlider.length}
+                            </span>
+                          </div>
+
+                          <h1
+                            onClick={() => openArticle(currentHero)}
+                            className="font-display font-extrabold text-2xl sm:text-[1.8rem] xl:text-[1.95rem] text-gray-900 dark:text-white leading-[1.16] tracking-tight cursor-pointer hover:text-cut-red dark:hover:text-red-400 transition-colors"
+                          >
+                            {currentHero.title}
+                          </h1>
+
+                          {/* Linha fina */}
+                          <p className="mt-3 text-sm sm:text-[15px] text-gray-600 dark:text-zinc-300 leading-relaxed">
+                            {currentHero.text}
+                          </p>
+                        </div>
+
+                        {/* Bloco "Veja Também" — somente as manchetes relacionadas */}
+                        <div className="mt-5 pt-4 border-t border-gray-100 dark:border-zinc-800">
+                          <div className="flex items-center gap-2 mb-2.5">
+                            <span className="w-1.5 h-4 bg-cut-red rounded-sm shrink-0" />
+                            <span className="font-display font-bold text-xs sm:text-[13px] text-gray-900 dark:text-zinc-100">
+                              Veja Também
+                            </span>
+                          </div>
+                          <ul className="space-y-2">
+                            {vejaTambemList.map((rel) => (
+                              <li key={rel.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => openArticle(rel)}
+                                  className="group/rel flex items-start gap-2 text-left w-full cursor-pointer"
+                                >
+                                  <span className="text-cut-red font-bold text-sm leading-snug shrink-0 select-none">
+                                    +
+                                  </span>
+                                  <span className="text-[13.5px] font-medium text-gray-800 dark:text-zinc-200 group-hover/rel:text-cut-red dark:group-hover/rel:text-red-400 transition-colors leading-snug">
+                                    {rel.title}
+                                  </span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
-                    </article>
-
-                    {/* 2 SECUNDÁRIAS AO LADO */}
-                    {secundarias.map((s) => (
-                      <PhotoOverlayCard
-                        key={s.id}
-                        item={s}
-                        onOpen={openArticle}
-                        className="bento-item lg:col-span-5 min-h-[16.5rem]"
-                      />
-                    ))}
-                  </div>
-
-                  {/* ITEM 11: "Matérias relacionadas" com MAIS DESTAQUE */}
-                  <div className="bento-item mt-5 bg-white rounded-2xl border border-gray-200/80 border-l-4 border-l-cut-red p-4 sm:p-5 shadow-sm">
-                    <div className="flex items-center justify-between mb-3.5">
-                      <h3 className="font-display font-bold text-sm sm:text-base text-gray-900 flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-cut-red" />
-                        Matérias relacionadas
-                      </h3>
-                      <span className="text-[11px] font-medium text-gray-400 hidden sm:inline">
-                        Cobertura especial
-                      </span>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                      {relacionadas.map((r) => (
-                        <NewsCard
-                          key={r.id}
-                          item={r}
-                          onOpen={openArticle}
-                          horizontal
-                          className="border-gray-100 shadow-none hover:shadow-md bg-[#FAFAFC]"
-                        />
+
+                    {/* Divisória horizontal sutil (estilo Agência Brasil) */}
+                    <hr className="my-6 border-gray-200/90 dark:border-zinc-800" />
+
+                    {/* OUTRAS MATÉRIAS EM DESTAQUE ABAIXO (4 CARDS EM 16:9 COM TÍTULOS FORA DA FOTO) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {secundarias.map((s) => (
+                        <SecondaryHighlightCard key={s.id} item={s} onOpen={openArticle} />
                       ))}
                     </div>
                   </div>
                 </div>
 
-                {/* ITEM 16: MAIS LIDAS NA ÁREA PRINCIPAL (ESTILO LAYOUT 2 COM NÚMEROS EQUILIBRADOS) */}
-                <div className="bento-item">
-                  <SectionTitle
-                    action={
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => scrollRef(maisLidasRef, 'left')}
-                          aria-label="Mais lidas anteriores"
-                          className="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                        >
-                          <ChevronLeft size={18} />
-                        </button>
-                        <button
-                          onClick={() => scrollRef(maisLidasRef, 'right')}
-                          aria-label="Próximas mais lidas"
-                          className="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                        >
-                          <ChevronRight size={18} />
-                        </button>
-                      </div>
-                    }
-                  >
-                    <Flame size={20} className="text-cut-red -ml-1" />
-                    Mais lidas da semana
-                  </SectionTitle>
-
-                  <div
-                    ref={maisLidasRef}
-                    className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-3 pt-1 no-scrollbar scroll-smooth"
-                  >
-                    {maisLidas.map((m) => (
-                      <article
-                        key={m.id}
-                        onClick={() => openArticle(m)}
-                        className="group shrink-0 snap-start cursor-pointer flex items-end w-[78vw] xs:w-[62vw] sm:w-[270px] md:w-[285px] lg:w-[275px]"
-                      >
-                        {/* Número em tamanho equilibrado (não exagerado como na v2.2 - Item 16) */}
-                        <span className="top5-rank-num text-5xl sm:text-6xl -mr-2.5 pb-1 z-10 shrink-0 select-none transition-transform duration-300 group-hover:scale-110">
-                          {m.n}
-                        </span>
-
-                        {/* Card vertical com foto viva + drop-shadow + barra animada no hover */}
-                        <div className="relative flex-1 min-w-0 aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm group-hover:shadow-xl ring-2 ring-transparent group-hover:ring-cut-red/60 transition-all duration-300">
-                          <HoverImg src={m.image} alt={m.title} className="absolute inset-0 w-full h-full" />
-                          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/55 via-black/15 to-transparent z-[5] pointer-events-none" />
-
-                          <div className="absolute top-3 left-3 z-10">
-                            <Tag>{m.category}</Tag>
-                          </div>
-
-                          <div className="absolute bottom-0 inset-x-0 z-10 p-4 photo-headline-overlay">
-                            <h3 className="font-display font-bold text-[15px] sm:text-base text-white leading-snug line-clamp-3 photo-text-shadow">
-                              {m.title}
-                            </h3>
-                            <div className="mt-2 flex items-center gap-2">
-                              <span className="photo-accent-bar" />
-                              <span className="photo-read-cta inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
-                                Ler <ArrowRight size={11} />
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-
-                {/* GRADE MODULAR FLEXÍVEL: MAIS MATÉRIAS (4, 6 OU 8 CARDS => 15, 17 OU 19 NA CAPA - ITEM 9) */}
+                {/* 2. MAIS MATÉRIAS (INVERTIDO PARA VIR ANTES DE MAIS LIDAS — PRIVILEGIANDO MATÉRIAS RECENTES) */}
                 <div className="bento-item">
                   <SectionTitle
                     action={
@@ -1174,7 +1156,7 @@ export default function App() {
                             className={`text-xs px-3 py-1 rounded-full font-semibold border transition-colors cursor-pointer ${
                               layoutCount === qty
                                 ? 'bg-cut-red text-white border-cut-red'
-                                : 'bg-white text-gray-600 border-gray-200 hover:border-cut-red hover:text-cut-red'
+                                : 'bg-white dark:bg-[#181A20] text-gray-600 dark:text-zinc-300 border-gray-200 dark:border-zinc-700 hover:border-cut-red hover:text-cut-red dark:hover:text-red-400'
                             }`}
                           >
                             {qty} matérias
@@ -1193,21 +1175,82 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* ITEM 3: ÁREA DE ARTIGOS E OPINIÕES */}
+                {/* 3. MAIS LIDAS DA SEMANA (AGORA ABAIXO DE MAIS MATÉRIAS, IMAGENS 16:9 E TÍTULO FORA DA FOTO) */}
+                <div className="bento-item">
+                  <SectionTitle
+                    action={
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => scrollRef(maisLidasRef, 'left')}
+                          aria-label="Mais lidas anteriores"
+                          className="w-9 h-9 rounded-full bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                        >
+                          <ChevronLeft size={18} />
+                        </button>
+                        <button
+                          onClick={() => scrollRef(maisLidasRef, 'right')}
+                          aria-label="Próximas mais lidas"
+                          className="w-9 h-9 rounded-full bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                        >
+                          <ChevronRight size={18} />
+                        </button>
+                      </div>
+                    }
+                  >
+                    <Flame size={20} className="text-cut-red -ml-1" />
+                    Mais lidas da semana
+                  </SectionTitle>
+
+                  <div
+                    ref={maisLidasRef}
+                    className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-3 pt-1 no-scrollbar scroll-smooth"
+                  >
+                    {maisLidas.map((m) => (
+                      <article
+                        key={m.id}
+                        onClick={() => openArticle(m)}
+                        className="group shrink-0 snap-start cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:border-cut-red/50 hover:-translate-y-1 transition-all duration-300 flex flex-col w-[78vw] xs:w-[64vw] sm:w-[290px] md:w-[300px]"
+                      >
+                        {/* Foto 16:9 limpa, sem título por cima */}
+                        <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-zinc-900">
+                          <HoverImg src={m.image} alt={m.title} className="w-full h-full" />
+                          <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
+                        </div>
+
+                        {/* Ranking + Categoria + Título do lado de fora da foto */}
+                        <div className="p-4 flex-1 flex items-start gap-3">
+                          <span className="top5-rank-num text-4xl sm:text-[2.6rem] shrink-0 select-none transition-transform duration-300 group-hover:scale-110 pt-0.5">
+                            {m.n}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red block mb-1">
+                              {m.category}
+                            </span>
+                            <h3 className="font-display font-bold text-[14.5px] sm:text-[15px] text-gray-900 dark:text-zinc-100 leading-snug line-clamp-3 group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
+                              {m.title}
+                            </h3>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 4. ÁREA DE ARTIGOS */}
                 <div id="opiniao" className="bento-item pt-2">
                   <SectionTitle
                     subtitle="Análises, colunas e pontos de vista de lideranças sindicais e especialistas"
                     action={
                       <button
-                        onClick={() => openPage('opiniao', '/opiniao')}
-                        className="text-cut-red text-xs font-semibold flex items-center gap-1 hover:underline cursor-pointer"
+                        onClick={() => openPage('opiniao', '/artigos')}
+                        className="text-cut-red dark:text-red-400 text-xs font-semibold flex items-center gap-1 hover:underline cursor-pointer"
                       >
                         Todos os artigos <ChevronRight size={14} />
                       </button>
                     }
                   >
                     <PenTool size={19} className="text-cut-red -ml-1" />
-                    Artigos e Opiniões
+                    Artigos
                   </SectionTitle>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1215,7 +1258,7 @@ export default function App() {
                       <article
                         key={art.id}
                         onClick={() => openArticle(art)}
-                        className="group cursor-pointer bg-white rounded-2xl border border-gray-200/80 hover:border-cut-red/50 p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                        className="group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200/80 dark:border-zinc-800 hover:border-cut-red/50 p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -1226,26 +1269,26 @@ export default function App() {
                                 {art.initials}
                               </div>
                               <div>
-                                <div className="text-sm font-semibold text-gray-900 leading-tight">
+                                <div className="text-sm font-semibold text-gray-900 dark:text-zinc-100 leading-tight">
                                   {art.author}
                                 </div>
-                                <div className="text-[11px] text-gray-500 leading-tight mt-0.5">
+                                <div className="text-[11px] text-gray-500 dark:text-zinc-400 leading-tight mt-0.5">
                                   {art.authorRole}
                                 </div>
                               </div>
                             </div>
-                            <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-50 text-cut-red border border-red-100 shrink-0">
+                            <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950/50 text-cut-red dark:text-red-400 border border-red-100 dark:border-red-900/50 shrink-0">
                               {art.category}
                             </span>
                           </div>
 
-                          <h3 className="font-serif font-semibold text-lg text-gray-900 group-hover:text-cut-red transition-colors leading-snug">
+                          <h3 className="font-serif font-semibold text-lg text-gray-900 dark:text-zinc-100 group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors leading-snug">
                             “{art.title}”
                           </h3>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-medium text-cut-red">
-                          <span className="text-gray-400 text-[11px]">{art.readTime}</span>
+                        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-xs font-medium text-cut-red dark:text-red-400">
+                          <span className="text-gray-400 dark:text-zinc-500 text-[11px]">{art.readTime}</span>
                           <span className="inline-flex items-center gap-1">
                             Ler artigo <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -1264,29 +1307,25 @@ export default function App() {
                 style={asideStickyTop !== null ? { top: `${asideStickyTop}px` } : undefined}
                 className="xl:col-span-3 space-y-6 xl:mt-[3.1rem] xl:sticky xl:self-start"
               >
-                {/* ITEM 16: ÚLTIMAS NOTÍCIAS NA SIDEBAR DIREITA (no lugar de Mais Lidas) */}
-                <div className="bento-item bg-white rounded-3xl border border-gray-200/80 shadow-sm p-5">
-                  <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-100 text-cut-red">
+                {/* ÚLTIMAS NOTÍCIAS NA SIDEBAR DIREITA (SEM HORÁRIO/TEMPO DE POSTAGEM) */}
+                <div className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-sm p-5 transition-colors">
+                  <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-100 dark:border-zinc-800 text-cut-red">
                     <Newspaper size={18} />
-                    <h3 className="font-display font-bold text-lg text-gray-900">Últimas notícias</h3>
+                    <h3 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100">Últimas notícias</h3>
                   </div>
-                  <ul className="divide-y divide-gray-100">
+                  <ul className="divide-y divide-gray-100 dark:divide-zinc-800">
                     {ultimasNoticias.map((u) => (
                       <li key={u.id} className="py-3 first:pt-0 last:pb-0">
                         <button
                           onClick={() => openArticle(u)}
                           className="group text-left w-full cursor-pointer"
                         >
-                          <div className="flex items-center gap-2 text-[10px] mb-1">
-                            <span className="font-semibold uppercase tracking-wider text-cut-red">
+                          <div className="text-[10px] mb-1">
+                            <span className="font-bold uppercase tracking-wider text-cut-red dark:text-red-400">
                               {u.category}
                             </span>
-                            <span className="text-gray-300">•</span>
-                            <span className="text-gray-400 inline-flex items-center gap-1">
-                              <Clock size={10} /> {u.hora}
-                            </span>
                           </div>
-                          <span className="font-display font-semibold text-[13.5px] text-gray-800 leading-snug group-hover:text-cut-red transition-colors block">
+                          <span className="font-display font-semibold text-[13.5px] text-gray-800 dark:text-zinc-200 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors block">
                             {u.title}
                           </span>
                         </button>
@@ -1295,8 +1334,8 @@ export default function App() {
                   </ul>
                 </div>
 
-                {/* ITEM 6: INDICADORES ECONÔMICOS (Estilo e cor da v1 — bg-cut-dark) */}
-                <div className="bento-item bg-cut-dark text-white rounded-3xl p-5 shadow-sm">
+                {/* INDICADORES ECONÔMICOS (Estilo e cor da v1 — bg-cut-dark) */}
+                <div className="bento-item bg-cut-dark dark:bg-[#181A20] text-white rounded-3xl p-5 shadow-sm border border-transparent dark:border-zinc-800">
                   <div className="flex items-center gap-2 mb-1">
                     <TrendingUp size={18} className="text-cut-red" />
                     <h3 className="font-display font-bold text-lg text-white">Indicadores Econômicos</h3>
@@ -1341,12 +1380,12 @@ export default function App() {
                 </div>
 
                 {/* Fale com a secretaria */}
-                <div id="institucional" className="bento-item bg-white rounded-3xl border border-gray-200/80 shadow-sm p-5">
+                <div id="institucional" className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-sm p-5 transition-colors">
                   <div className="flex items-center gap-2 mb-1 text-cut-red">
                     <Phone size={17} />
-                    <h3 className="font-display font-bold text-lg text-gray-900">Fale com a secretaria</h3>
+                    <h3 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100">Fale com a secretaria</h3>
                   </div>
-                  <p className="text-xs text-gray-500 mb-4">Dúvidas, sugestões ou demandas para a direção nacional.</p>
+                  <p className="text-xs text-gray-500 dark:text-zinc-400 mb-4">Dúvidas, sugestões ou demandas para a direção nacional.</p>
                   <form onSubmit={handleContato} className="space-y-2.5">
                     <input
                       required
@@ -1354,7 +1393,7 @@ export default function App() {
                       onChange={(e) => setContato({ ...contato, nome: e.target.value })}
                       placeholder="Seu nome"
                       aria-label="Seu nome"
-                      className="w-full bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
+                      className="w-full bg-gray-50 dark:bg-[#20232B] border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
                     />
                     <input
                       required
@@ -1363,7 +1402,7 @@ export default function App() {
                       onChange={(e) => setContato({ ...contato, email: e.target.value })}
                       placeholder="Seu e-mail"
                       aria-label="Seu e-mail"
-                      className="w-full bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
+                      className="w-full bg-gray-50 dark:bg-[#20232B] border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
                     />
                     <textarea
                       required
@@ -1372,7 +1411,7 @@ export default function App() {
                       onChange={(e) => setContato({ ...contato, mensagem: e.target.value })}
                       placeholder="Mensagem"
                       aria-label="Mensagem"
-                      className="w-full bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red resize-none"
+                      className="w-full bg-gray-50 dark:bg-[#20232B] border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red resize-none"
                     />
                     <button
                       type="submit"
@@ -1381,15 +1420,15 @@ export default function App() {
                       <Send size={12} /> {contatoEnviado ? 'Mensagem enviada!' : 'Enviar'}
                     </button>
                   </form>
-                  <div className="mt-3 text-[11px] text-gray-500 space-y-0.5">
+                  <div className="mt-3 text-[11px] text-gray-500 dark:text-zinc-400 space-y-0.5">
                     <div>secretaria@cut.org.br</div>
                     <div>(11) 2108-9200</div>
                   </div>
                 </div>
 
                 {/* Siga a CUT */}
-                <div className="bento-item bg-white rounded-3xl border border-gray-200/80 shadow-sm p-5">
-                  <h3 className="font-display font-bold text-lg text-gray-900 mb-3">Siga a CUT</h3>
+                <div className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-sm p-5 transition-colors">
+                  <h3 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 mb-3">Siga a CUT</h3>
                   <div className="grid grid-cols-2 gap-2">
                     {redesSociais.map((r) => (
                       <a
@@ -1397,7 +1436,7 @@ export default function App() {
                         href={r.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex items-center gap-2 bg-gray-100 text-gray-700 hover:text-white px-3 py-2 rounded-xl text-xs font-medium transition-colors ${r.cor}`}
+                        className={`flex items-center gap-2 bg-gray-100 dark:bg-[#20232B] text-gray-700 dark:text-zinc-200 hover:text-white px-3 py-2 rounded-xl text-xs font-medium transition-colors ${r.cor}`}
                       >
                         <SocialGlyph id={r.id} /> {r.nome}
                       </a>
@@ -1521,29 +1560,32 @@ export default function App() {
                   <article
                     key={item.id}
                     onClick={() => openArticle(item)}
-                    className="group relative h-[300px] sm:h-[340px] rounded-2xl overflow-hidden border border-white/25 hover:border-white shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-end"
+                    className="group rounded-2xl overflow-hidden bg-black/25 hover:bg-black/35 backdrop-blur-sm border border-white/20 hover:border-white/70 shadow-lg transition-all duration-300 cursor-pointer flex flex-col"
                   >
-                    <HoverImg src={item.image} alt={item.title} className="absolute inset-0 w-full h-full" />
-                    <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent z-[5] pointer-events-none" />
-
-                    <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                      <span className="bg-white text-gray-900 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full shadow">
-                        {item.category}
-                      </span>
-                      <span className="bg-black/60 backdrop-blur-sm text-white text-xs font-mono px-2.5 py-0.5 rounded-full">
-                        {item.year}
-                      </span>
+                    {/* Foto 16:9 limpa sem texto por cima */}
+                    <div className="relative aspect-video w-full overflow-hidden bg-black/30">
+                      <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
+                      <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-white transition-all duration-500 z-10" />
                     </div>
 
-                    <div className="p-5 relative z-10 photo-headline-overlay">
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-white leading-snug photo-text-shadow">
-                        {item.title}
-                      </h3>
-                      <div className="mt-2.5 flex items-center gap-2.5">
-                        <span className="photo-accent-bar !bg-white" />
-                        <span className="photo-read-cta inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
-                          Ver conteúdo <ArrowRight size={12} />
-                        </span>
+                    {/* Categoria, ano e título fora da foto */}
+                    <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="bg-white text-cut-red-deep text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                            {item.category}
+                          </span>
+                          <span className="text-red-100/90 text-xs font-mono">
+                            {item.year}
+                          </span>
+                        </div>
+                        <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <div className="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-red-100 group-hover:text-white">
+                        <span>Ver conteúdo</span>
+                        <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </article>
@@ -1552,19 +1594,19 @@ export default function App() {
             </section>
 
             {/* ============================================================ */}
-            {/* ITEM 8: ESTADUAIS & RAMOS COM O MESMO DISPLAY SIMÉTRICO      */}
+            {/* ESTADUAIS & RAMOS COM O MESMO DISPLAY SIMÉTRICO              */}
             {/* ============================================================ */}
-            <section id="estaduais" className="py-8 border-t border-gray-200/90">
+            <section id="estaduais" className="py-8 border-t border-gray-200/90 dark:border-zinc-800">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* DISPLAY 1: CUT ESTADUAIS (6 colunas) */}
-                <div className="lg:col-span-6 bg-white rounded-3xl p-6 md:p-7 border border-gray-200/80 shadow-sm flex flex-col justify-between">
+                <div className="lg:col-span-6 bg-white dark:bg-[#181A20] rounded-3xl p-6 md:p-7 border border-gray-200/80 dark:border-zinc-800 shadow-sm flex flex-col justify-between transition-colors">
                   <div>
                     <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
                       <div>
                         <div className="flex items-center gap-1.5 text-cut-red font-semibold text-xs uppercase tracking-wider mb-1">
                           <MapPin size={15} /> Rede Federativa
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900">
+                        <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 dark:text-zinc-100">
                           CUT <span className="text-cut-red">Estaduais</span>
                         </h2>
                       </div>
@@ -1575,7 +1617,7 @@ export default function App() {
                           placeholder="Buscar UF..."
                           value={searchEstado}
                           onChange={(e) => setSearchEstado(e.target.value)}
-                          className="w-full bg-gray-100 pl-8 pr-3 py-1.5 rounded-full text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-cut-red/40"
+                          className="w-full bg-gray-100 dark:bg-[#20232B] pl-8 pr-3 py-1.5 rounded-full text-xs font-medium text-gray-800 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-cut-red/40"
                         />
                       </div>
                     </div>
@@ -1594,7 +1636,7 @@ export default function App() {
                             className={`py-2 rounded-xl font-semibold text-xs transition-all cursor-pointer ${
                               selectedEstado === e.uf
                                 ? 'bg-cut-red text-white shadow-md scale-[1.03]'
-                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                : 'bg-gray-100 dark:bg-[#20232B] text-gray-700 dark:text-zinc-300 hover:bg-gray-200 dark:hover:bg-zinc-700'
                             }`}
                           >
                             {e.uf}
@@ -1604,21 +1646,21 @@ export default function App() {
                   </div>
 
                   {estadoSel && (
-                    <div className="bg-[#F8F8FA] rounded-2xl p-5 border border-gray-200/70">
+                    <div className="bg-[#F8F8FA] dark:bg-[#20232B] rounded-2xl p-5 border border-gray-200/70 dark:border-zinc-700/80">
                       <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-                        <div className="font-display font-bold text-lg text-gray-900">
+                        <div className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100">
                           CUT {estadoSel.nome} ({estadoSel.uf})
                         </div>
-                        <span className="bg-red-50 text-cut-red border border-red-100 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-red-50 dark:bg-red-950/50 text-cut-red dark:text-red-400 border border-red-100 dark:border-red-900/50 text-xs font-semibold px-2.5 py-0.5 rounded-full">
                           {estadoSel.sindicatos} sindicatos filiados
                         </span>
                       </div>
-                      <div className="text-xs text-gray-600 mb-4">
-                        Presidente estadual: <strong className="text-gray-900 font-semibold">{estadoSel.presidente}</strong> • Região {estadoSel.regiao}
+                      <div className="text-xs text-gray-600 dark:text-zinc-400 mb-4">
+                        Presidente estadual: <strong className="text-gray-900 dark:text-zinc-100 font-semibold">{estadoSel.presidente}</strong> • Região {estadoSel.regiao}
                       </div>
                       <button
                         onClick={() => alert(`Acessando portal regional CUT-${estadoSel.uf}...`)}
-                        className="text-cut-red text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-cut-red dark:text-red-400 text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         Acessar portal CUT-{estadoSel.uf} <ExternalLink size={12} />
                       </button>
@@ -1629,7 +1671,7 @@ export default function App() {
                 {/* DISPLAY 2: RAMOS DE ATUAÇÃO — EXATAMENTE O MESMO PADRÃO INTERATIVO DAS ESTADUAIS (6 colunas) */}
                 <div
                   id="ramos"
-                  className="lg:col-span-6 bg-white rounded-3xl p-6 md:p-7 border border-gray-200/80 shadow-sm flex flex-col justify-between"
+                  className="lg:col-span-6 bg-white dark:bg-[#181A20] rounded-3xl p-6 md:p-7 border border-gray-200/80 dark:border-zinc-800 shadow-sm flex flex-col justify-between transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
@@ -1637,7 +1679,7 @@ export default function App() {
                         <div className="flex items-center gap-1.5 text-cut-red font-semibold text-xs uppercase tracking-wider mb-1">
                           <Layers size={15} /> Organização por categorias
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900">
+                        <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 dark:text-zinc-100">
                           Ramos de <span className="text-cut-red">Atuação</span>
                         </h2>
                       </div>
@@ -1648,7 +1690,7 @@ export default function App() {
                           placeholder="Buscar ramo..."
                           value={searchRamo}
                           onChange={(e) => setSearchRamo(e.target.value)}
-                          className="w-full bg-gray-100 pl-8 pr-3 py-1.5 rounded-full text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-cut-red/40"
+                          className="w-full bg-gray-100 dark:bg-[#20232B] pl-8 pr-3 py-1.5 rounded-full text-xs font-medium text-gray-800 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-cut-red/40"
                         />
                       </div>
                     </div>
@@ -1668,7 +1710,7 @@ export default function App() {
                             className={`py-2 px-2 rounded-xl font-semibold text-xs transition-all truncate cursor-pointer ${
                               selectedRamo === r.sigla
                                 ? 'bg-cut-red text-white shadow-md scale-[1.03]'
-                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                : 'bg-gray-100 dark:bg-[#20232B] text-gray-700 dark:text-zinc-300 hover:bg-gray-200 dark:hover:bg-zinc-700'
                             }`}
                           >
                             {r.sigla}
@@ -1678,22 +1720,22 @@ export default function App() {
                   </div>
 
                   {ramoSel && (
-                    <div className="bg-[#F8F8FA] rounded-2xl p-5 border border-gray-200/70">
+                    <div className="bg-[#F8F8FA] dark:bg-[#20232B] rounded-2xl p-5 border border-gray-200/70 dark:border-zinc-700/80">
                       <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-                        <div className="font-display font-bold text-lg text-gray-900">
+                        <div className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100">
                           {ramoSel.sigla} • {ramoSel.setor}
                         </div>
-                        <span className="bg-red-50 text-cut-red border border-red-100 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-red-50 dark:bg-red-950/50 text-cut-red dark:text-red-400 border border-red-100 dark:border-red-900/50 text-xs font-semibold px-2.5 py-0.5 rounded-full">
                           {ramoSel.entidades} entidades filiadas
                         </span>
                       </div>
-                      <div className="text-xs text-gray-600 mb-1 line-clamp-1">{ramoSel.nome}</div>
-                      <div className="text-xs text-gray-600 mb-4">
-                        Presidência: <strong className="text-gray-900 font-semibold">{ramoSel.presidente}</strong>
+                      <div className="text-xs text-gray-600 dark:text-zinc-400 mb-1 line-clamp-1">{ramoSel.nome}</div>
+                      <div className="text-xs text-gray-600 dark:text-zinc-400 mb-4">
+                        Presidência: <strong className="text-gray-900 dark:text-zinc-100 font-semibold">{ramoSel.presidente}</strong>
                       </div>
                       <button
                         onClick={() => alert(`Acessando portal do ramo ${ramoSel.sigla}...`)}
-                        className="text-cut-red text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-cut-red dark:text-red-400 text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         Acessar portal {ramoSel.sigla} <ExternalLink size={12} />
                       </button>
@@ -1704,16 +1746,11 @@ export default function App() {
             </section>
 
             {/* ============================================================ */}
-            {/* ITEM 5: ÁREA DE BOLETOS REMOVIDA DA HOME (fica no cabeçalho) */}
+            {/* PARCEIROS COMPACTO (SÓ LOGOS) EM FORMATO SLIDER              */}
             {/* ============================================================ */}
-
-            {/* ============================================================ */}
-            {/* ITEM 13: PARCEIROS COMPACTO (SÓ LOGOS) EM FORMATO SLIDER     */}
-            {/* + Agência Brasil, ICL, OIT e AHEAD                           */}
-            {/* ============================================================ */}
-            <section id="parceiros" className="py-6 border-t border-gray-200/90">
+            <section id="parceiros" className="py-6 border-t border-gray-200/90 dark:border-zinc-800">
               <div className="flex items-center justify-between mb-4 gap-4">
-                <h2 className="font-display font-bold text-lg text-gray-900 flex items-center gap-2.5">
+                <h2 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 flex items-center gap-2.5">
                   <span className="w-1.5 h-5 bg-cut-red rounded-full" />
                   Parceiros
                 </h2>
@@ -1721,14 +1758,14 @@ export default function App() {
                   <button
                     onClick={() => scrollRef(parceirosRef, 'left', 260)}
                     aria-label="Parceiros anteriores"
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
                   >
                     <ChevronLeft size={16} />
                   </button>
                   <button
                     onClick={() => scrollRef(parceirosRef, 'right', 260)}
                     aria-label="Próximos parceiros"
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:bg-cut-red hover:text-white hover:border-cut-red flex items-center justify-center transition-colors shadow-sm cursor-pointer"
                   >
                     <ChevronRight size={16} />
                   </button>
@@ -1747,7 +1784,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     title={p.nome}
                     aria-label={p.nome}
-                    className="group shrink-0 snap-start w-40 sm:w-44 h-16 sm:h-[72px] bg-white rounded-xl border border-gray-200/80 hover:border-cut-red/60 hover:shadow-md px-3.5 py-2.5 flex items-center justify-center transition-all duration-300"
+                    className="group shrink-0 snap-start w-40 sm:w-44 h-16 sm:h-[72px] bg-white rounded-xl border border-gray-200/80 dark:border-zinc-700 hover:border-cut-red/60 hover:shadow-md px-3.5 py-2.5 flex items-center justify-center transition-all duration-300"
                   >
                     <img
                       src={p.logo}
@@ -1773,7 +1810,7 @@ export default function App() {
       )}
 
       {/* ============================================================== */}
-      {/* ITEM 4: RODAPÉ EM VERMELHO ESCURO (NO LUGAR DO PRETO)          */}
+      {/* RODAPÉ EM VERMELHO ESCURO                                      */}
       {/* ============================================================== */}
       <footer className="bg-gradient-to-b from-cut-red-dark to-cut-red-deep text-white pt-14 pb-10 page-gutter border-t border-red-900/50">
         <div className="w-full grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-sm">
@@ -1781,7 +1818,7 @@ export default function App() {
             <button onClick={() => goHome()} className="inline-block mb-3.5 cursor-pointer">
               <img
                 src="/images/logo-cut-oficial.svg"
-                alt="CUT - Central Única dos Trabalhadores"
+                alt="CUT Brasil - Central Única dos Trabalhadores"
                 className="h-14 w-auto drop-shadow-sm"
               />
             </button>
@@ -1796,7 +1833,7 @@ export default function App() {
             </h4>
             <ul className="space-y-2 text-xs text-red-100/80">
               <li><button onClick={() => openPage('noticias', '/noticias')} className="hover:text-white cursor-pointer">Notícias</button></li>
-              <li><button onClick={() => openPage('opiniao', '/opiniao')} className="hover:text-white cursor-pointer">Artigos e Opiniões</button></li>
+              <li><button onClick={() => openPage('opiniao', '/artigos')} className="hover:text-white cursor-pointer">Artigos</button></li>
               <li><button onClick={() => goHome('#campanhas')} className="hover:text-white cursor-pointer">Campanhas</button></li>
               <li><button onClick={() => openPage('multimidia', '/multimidia')} className="hover:text-white cursor-pointer">Multimídia</button></li>
               <li><button onClick={() => goHome('#estaduais')} className="hover:text-white cursor-pointer">Estaduais</button></li>
@@ -1843,22 +1880,56 @@ export default function App() {
         </div>
       </footer>
 
-      {/* ÍCONE FLUTUANTE DE ACESSIBILIDADE */}
+      {/* ÍCONE FLUTUANTE DE ACESSIBILIDADE (COM MODO CLARO x ESCURO) */}
       <div className="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-3">
         {a11yOpen && (
           <div
             role="dialog"
             aria-label="Opções de acessibilidade"
-            className="bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-200 p-4 w-60"
+            className="bg-white dark:bg-[#181A20] text-gray-900 dark:text-zinc-100 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-4 w-64"
           >
             <div className="font-display font-bold text-sm mb-3">Acessibilidade</div>
+
+            {/* Alternador Claro x Escuro */}
+            <div className="mb-3">
+              <span className="text-[11px] font-medium text-gray-500 dark:text-zinc-400 block mb-1.5">
+                Tema de leitura
+              </span>
+              <div className="grid grid-cols-2 gap-1.5 bg-gray-100 dark:bg-[#20232B] p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => setDarkMode(false)}
+                  aria-pressed={!darkMode}
+                  className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    !darkMode
+                      ? 'bg-white text-gray-900 shadow-sm'
+                      : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Sun size={13} className={!darkMode ? 'text-amber-500' : ''} /> Claro
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDarkMode(true)}
+                  aria-pressed={darkMode}
+                  className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    darkMode
+                      ? 'bg-cut-red text-white shadow-sm'
+                      : 'text-gray-600 dark:text-zinc-400 hover:text-gray-900'
+                  }`}
+                >
+                  <Moon size={13} /> Escuro
+                </button>
+              </div>
+            </div>
+
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-medium">Tamanho do texto</span>
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => setFontScale((s) => Math.max(85, s - 10))}
                   aria-label="Diminuir texto"
-                  className="w-8 h-8 rounded-full bg-gray-100 hover:bg-cut-red hover:text-white flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#20232B] hover:bg-cut-red hover:text-white flex items-center justify-center cursor-pointer"
                 >
                   <Minus size={14} />
                 </button>
@@ -1866,7 +1937,7 @@ export default function App() {
                 <button
                   onClick={() => setFontScale((s) => Math.min(140, s + 10))}
                   aria-label="Aumentar texto"
-                  className="w-8 h-8 rounded-full bg-gray-100 hover:bg-cut-red hover:text-white flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#20232B] hover:bg-cut-red hover:text-white flex items-center justify-center cursor-pointer"
                 >
                   <Plus size={14} />
                 </button>
@@ -1876,7 +1947,9 @@ export default function App() {
               onClick={() => setHighContrast((v) => !v)}
               aria-pressed={highContrast}
               className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold mb-2 transition-colors cursor-pointer ${
-                highContrast ? 'bg-cut-red-deep text-white' : 'bg-gray-100 hover:bg-gray-200'
+                highContrast
+                  ? 'bg-cut-red-deep text-white'
+                  : 'bg-gray-100 dark:bg-[#20232B] hover:bg-gray-200 dark:hover:bg-zinc-700'
               }`}
             >
               <Contrast size={14} /> Alto contraste
@@ -1885,8 +1958,9 @@ export default function App() {
               onClick={() => {
                 setFontScale(100);
                 setHighContrast(false);
+                setDarkMode(false);
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-[#20232B] hover:bg-gray-200 dark:hover:bg-zinc-700 cursor-pointer"
             >
               <RotateCcw size={14} /> Restaurar padrão
             </button>

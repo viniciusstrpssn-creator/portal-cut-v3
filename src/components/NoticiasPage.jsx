@@ -148,18 +148,18 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
   return (
     <main className="w-full page-gutter py-7">
       {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90">
-        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90 dark:border-zinc-800">
+        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-cut-red font-semibold hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-cut-red dark:text-red-400 font-semibold hover:underline cursor-pointer"
           >
             <ArrowLeft size={14} /> Início
           </button>
           <ChevronRight size={13} className="text-gray-400" />
-          <span className="uppercase tracking-wider font-semibold text-gray-700">Notícias</span>
+          <span className="uppercase tracking-wider font-semibold text-gray-700 dark:text-zinc-300">Notícias</span>
         </nav>
-        <span className="text-xs text-gray-500 font-medium">
+        <span className="text-xs text-gray-500 dark:text-zinc-400 font-medium">
           {filtered.length} {filtered.length === 1 ? 'matéria encontrada' : 'matérias encontradas'}
         </span>
       </div>
@@ -173,7 +173,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
           <div className="flex items-center gap-2 text-cut-red text-xs font-semibold uppercase tracking-wider mb-1">
             <Newspaper size={15} /> Cobertura Nacional
           </div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 dark:text-white">
             Todas as Notícias
           </h1>
         </div>
@@ -188,7 +188,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filtrar matérias..."
               aria-label="Filtrar matérias"
-              className="w-full bg-white border border-gray-200 rounded-full pl-9 pr-4 py-2 text-xs font-medium text-gray-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
+              className="w-full bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 rounded-full pl-9 pr-4 py-2 text-xs font-medium text-gray-800 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
             />
           </div>
 
@@ -196,7 +196,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
           <div
             role="group"
             aria-label="Modo de visualização"
-            className="inline-flex items-center bg-white border border-gray-200 rounded-full p-1 shadow-sm"
+            className="inline-flex items-center bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 rounded-full p-1 shadow-sm"
           >
             <button
               type="button"
@@ -205,7 +205,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-cut-red text-white shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+                  : 'text-gray-600 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               <LayoutGrid size={14} />
@@ -218,7 +218,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-cut-red text-white shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+                  : 'text-gray-600 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               <List size={14} />
@@ -229,7 +229,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
       </div>
 
       {/* Painel de Filtros: Categorias + Barra Inteligente de Tags */}
-      <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-4 mb-6 space-y-3.5">
+      <div className="bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200/80 dark:border-zinc-800 shadow-sm p-4 mb-6 space-y-3.5 transition-colors">
         {/* Linha 1: Editorias / Categorias */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 shrink-0 mr-1">
@@ -242,7 +242,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               className={`px-3 py-1 rounded-full text-xs font-semibold shrink-0 transition-all cursor-pointer ${
                 selectedCat === cat
                   ? 'bg-cut-red text-white shadow-sm'
-                  : 'bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-cut-red'
+                  : 'bg-gray-100 dark:bg-[#20232B] text-gray-600 dark:text-zinc-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-cut-red dark:hover:text-red-400'
               }`}
             >
               {cat}
@@ -251,7 +251,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
         </div>
 
         {/* Linha 2: Tags em Destaque (Top 6) + Botão para Gaveta Escalável de Todas as Tags */}
-        <div className="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="pt-3 border-t border-gray-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">
               <TagIcon size={12} className="text-cut-red" /> Tags populares:
@@ -266,13 +266,13 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all cursor-pointer ${
                     active
                       ? 'bg-cut-red text-white border-cut-red shadow-sm'
-                      : 'bg-[#FAFAFC] text-gray-700 border-gray-200 hover:border-cut-red/60 hover:text-cut-red'
+                      : 'bg-[#FAFAFC] dark:bg-[#20232B] text-gray-700 dark:text-zinc-300 border-gray-200 dark:border-zinc-700 hover:border-cut-red/60 hover:text-cut-red dark:hover:text-red-400'
                   }`}
                 >
                   <span>#{t.name}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      active ? 'bg-white/20 text-white' : 'bg-gray-200/70 text-gray-500'
+                      active ? 'bg-white/20 text-white' : 'bg-gray-200/70 dark:bg-zinc-700 text-gray-500 dark:text-zinc-300'
                     }`}
                   >
                     {t.count}
@@ -288,8 +288,8 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
             aria-expanded={tagsDrawerOpen}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all shrink-0 cursor-pointer ${
               tagsDrawerOpen
-                ? 'bg-gray-900 text-white border-gray-900'
-                : 'bg-white text-gray-700 border-gray-200 hover:border-cut-red hover:text-cut-red'
+                ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 border-gray-900 dark:border-white'
+                : 'bg-white dark:bg-[#20232B] text-gray-700 dark:text-zinc-200 border-gray-200 dark:border-zinc-700 hover:border-cut-red hover:text-cut-red dark:hover:text-red-400'
             }`}
           >
             <SlidersHorizontal size={13} />
@@ -297,9 +297,9 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
           </button>
         </div>
 
-        {/* Gaveta Expansível de Tags com Busca Interna (solução para dezenas/centenas de tags) */}
+        {/* Gaveta Expansível de Tags com Busca Interna */}
         {tagsDrawerOpen && (
-          <div className="pt-3.5 border-t border-gray-100 animate-fadeIn">
+          <div className="pt-3.5 border-t border-gray-100 dark:border-zinc-800 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
               <div className="relative w-full sm:w-72">
                 <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -308,16 +308,16 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                   value={tagSearch}
                   onChange={(e) => setTagSearch(e.target.value)}
                   placeholder={`Buscar entre ${allTagsWithCount.length} tags...`}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-full pl-8 pr-3 py-1.5 text-xs text-gray-800 focus:outline-none focus:border-cut-red"
+                  className="w-full bg-gray-50 dark:bg-[#20232B] border border-gray-200 dark:border-zinc-700 rounded-full pl-8 pr-3 py-1.5 text-xs text-gray-800 dark:text-zinc-100 focus:outline-none focus:border-cut-red"
                 />
               </div>
-              <div className="flex items-center gap-3 text-[11px] text-gray-500">
+              <div className="flex items-center gap-3 text-[11px] text-gray-500 dark:text-zinc-400">
                 <span>Ordenadas por número de matérias</span>
                 {selectedTags.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setSelectedTags([])}
-                    className="text-cut-red font-semibold hover:underline cursor-pointer"
+                    className="text-cut-red dark:text-red-400 font-semibold hover:underline cursor-pointer"
                   >
                     Limpar tags ({selectedTags.length})
                   </button>
@@ -337,7 +337,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all cursor-pointer ${
                         active
                           ? 'bg-cut-red text-white border-cut-red shadow-sm'
-                          : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-cut-red hover:text-cut-red'
+                          : 'bg-gray-50 dark:bg-[#20232B] text-gray-700 dark:text-zinc-300 border-gray-200 dark:border-zinc-700 hover:border-cut-red hover:text-cut-red dark:hover:text-red-400'
                       }`}
                     >
                       <span>#{t.name}</span>
@@ -362,12 +362,12 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
 
         {/* Chips de Filtros Ativos */}
         {hasActiveFilters && (
-          <div className="pt-3 border-t border-gray-100 flex flex-wrap items-center gap-2 text-xs">
+          <div className="pt-3 border-t border-gray-100 dark:border-zinc-800 flex flex-wrap items-center gap-2 text-xs">
             <span className="text-[11px] text-gray-400 font-medium">Filtros ativos:</span>
             {selectedCat !== 'Todas' && (
               <button
                 onClick={() => setSelectedCat('Todas')}
-                className="inline-flex items-center gap-1 bg-red-50 text-cut-red border border-red-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 bg-red-50 dark:bg-red-950/50 text-cut-red dark:text-red-400 border border-red-200 dark:border-red-900/60 px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
               >
                 Editoria: {selectedCat} <X size={11} />
               </button>
@@ -376,7 +376,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
-                className="inline-flex items-center gap-1 bg-red-50 text-cut-red border border-red-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 bg-red-50 dark:bg-red-950/50 text-cut-red dark:text-red-400 border border-red-200 dark:border-red-900/60 px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
               >
                 #{tag} <X size={11} />
               </button>
@@ -384,14 +384,14 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
             {query.trim() && (
               <button
                 onClick={() => setQuery('')}
-                className="inline-flex items-center gap-1 bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 bg-gray-100 dark:bg-[#20232B] text-gray-700 dark:text-zinc-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
               >
                 Busca: “{query}” <X size={11} />
               </button>
             )}
             <button
               onClick={clearAllFilters}
-              className="ml-auto text-[11px] font-semibold text-gray-500 hover:text-cut-red underline cursor-pointer"
+              className="ml-auto text-[11px] font-semibold text-gray-500 dark:text-zinc-400 hover:text-cut-red underline cursor-pointer"
             >
               Limpar tudo
             </button>
@@ -399,7 +399,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
         )}
       </div>
 
-      {/* LISTAGEM: MODO GRADE OU MODO LISTA */}
+      {/* LISTAGEM: MODO GRADE OU MODO LISTA — TODAS IMAGENS 16:9 E TÍTULOS FORA DA FOTO */}
       {paginatedItems.length > 0 ? (
         viewMode === 'grid' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -412,26 +412,26 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                 <article
                   key={item.slug}
                   onClick={() => onOpenArticle(item)}
-                  className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-cut-red/50 hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  className="group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:border-cut-red/50 hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-zinc-900">
                     <div className="img-hover w-full h-full">
                       <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                     </div>
-                    <span className="absolute top-3 left-3 z-10 bg-cut-red text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full photo-tag-shadow">
-                      {item.category}
-                    </span>
                     <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
                   </div>
 
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[11px] text-gray-400 inline-flex items-center gap-1 mb-1.5">
-                        <Clock size={11} />
-                        {item.hora ? `${item.hora} • ` : ''}
-                        {item.readTime}
-                      </span>
-                      <h2 className="font-display font-semibold text-[15px] md:text-[16px] text-gray-900 leading-snug group-hover:text-cut-red transition-colors">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red dark:text-red-400">
+                          {item.category}
+                        </span>
+                        <span className="text-[10px] text-gray-400 dark:text-zinc-500 inline-flex items-center gap-1 shrink-0">
+                          <Clock size={10} /> {item.readTime}
+                        </span>
+                      </div>
+                      <h2 className="font-display font-semibold text-[15px] md:text-[16px] text-gray-900 dark:text-zinc-100 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
                         {item.title}
                       </h2>
 
@@ -449,7 +449,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                               className={`text-[10px] font-medium px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
                                 selectedTags.includes(t)
                                   ? 'bg-cut-red text-white'
-                                  : 'bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-cut-red'
+                                  : 'bg-gray-100 dark:bg-[#20232B] text-gray-600 dark:text-zinc-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-cut-red dark:hover:text-red-400'
                               }`}
                             >
                               #{t}
@@ -458,7 +458,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                           {extraTagsCount > 0 && (
                             <span
                               title={itemTags.slice(2).map((t) => `#${t}`).join(', ')}
-                              className="text-[10px] font-mono text-gray-400 bg-gray-50 border border-gray-200/70 px-1.5 py-0.5 rounded-full"
+                              className="text-[10px] font-mono text-gray-400 bg-gray-50 dark:bg-[#20232B] border border-gray-200/70 dark:border-zinc-700 px-1.5 py-0.5 rounded-full"
                             >
                               +{extraTagsCount}
                             </span>
@@ -467,7 +467,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                       )}
                     </div>
 
-                    <div className="mt-4 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] font-medium text-cut-red">
+                    <div className="mt-4 pt-2.5 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-[11px] font-medium text-cut-red dark:text-red-400">
                       <span>Ler matéria</span>
                       <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -477,7 +477,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
             })}
           </div>
         ) : (
-          /* MODO LISTA EDITORIAL */
+          /* MODO LISTA EDITORIAL (IMAGENS 16:9) */
           <div className="space-y-3.5">
             {paginatedItems.map((item) => {
               const itemTags = item.tags || [];
@@ -488,34 +488,33 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                 <article
                   key={item.slug}
                   onClick={() => onOpenArticle(item)}
-                  className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-lg hover:border-cut-red/50 transition-all duration-300 flex flex-col sm:flex-row items-stretch"
+                  className="group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-lg hover:border-cut-red/50 transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-stretch"
                 >
-                  <div className="relative sm:w-52 md:w-60 shrink-0 aspect-[16/10] sm:aspect-auto overflow-hidden">
+                  <div className="relative w-full sm:w-64 md:w-72 shrink-0 aspect-video overflow-hidden bg-gray-100 dark:bg-zinc-900">
                     <div className="img-hover w-full h-full">
                       <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                     </div>
                     <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
                   </div>
 
-                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 w-full">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-[11px] mb-1.5">
-                        <span className="bg-red-50 text-cut-red border border-red-100 font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-[10px]">
+                        <span className="bg-red-50 dark:bg-red-950/50 text-cut-red dark:text-red-400 border border-red-100 dark:border-red-900/50 font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-[10px]">
                           {item.category}
                         </span>
-                        <span className="text-gray-400 inline-flex items-center gap-1">
+                        <span className="text-gray-400 dark:text-zinc-500 inline-flex items-center gap-1">
                           <Clock size={11} />
-                          {item.hora ? `${item.hora} • ` : `${item.publishedAt} • `}
                           {item.readTime}
                         </span>
                       </div>
 
-                      <h2 className="font-display font-bold text-base sm:text-lg text-gray-900 leading-snug group-hover:text-cut-red transition-colors">
+                      <h2 className="font-display font-bold text-base sm:text-lg text-gray-900 dark:text-zinc-100 leading-snug group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
                         {item.title}
                       </h2>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-gray-100 dark:border-zinc-800">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {visibleTags.map((t) => (
                           <button
@@ -528,7 +527,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                             className={`text-[10px] font-medium px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
                               selectedTags.includes(t)
                                 ? 'bg-cut-red text-white'
-                                : 'bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-cut-red'
+                                : 'bg-gray-100 dark:bg-[#20232B] text-gray-600 dark:text-zinc-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-cut-red dark:hover:text-red-400'
                             }`}
                           >
                             #{t}
@@ -537,14 +536,14 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                         {extraTagsCount > 0 && (
                           <span
                             title={itemTags.slice(3).map((t) => `#${t}`).join(', ')}
-                            className="text-[10px] font-mono text-gray-400 bg-gray-50 border border-gray-200/70 px-1.5 py-0.5 rounded-full"
+                            className="text-[10px] font-mono text-gray-400 bg-gray-50 dark:bg-[#20232B] border border-gray-200/70 dark:border-zinc-700 px-1.5 py-0.5 rounded-full"
                           >
                             +{extraTagsCount}
                           </span>
                         )}
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-cut-red shrink-0">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-cut-red dark:text-red-400 shrink-0">
                         Ler matéria <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                       </span>
                     </div>
@@ -555,8 +554,8 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
           </div>
         )
       ) : (
-        <div className="bg-white rounded-3xl border border-gray-200 p-10 text-center">
-          <p className="text-sm text-gray-600 mb-3">
+        <div className="bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200 dark:border-zinc-800 p-10 text-center">
+          <p className="text-sm text-gray-600 dark:text-zinc-300 mb-3">
             Nenhuma matéria encontrada para os filtros selecionados.
           </p>
           <button
@@ -570,23 +569,23 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
 
       {/* BARRA DE PAGINAÇÃO */}
       {filtered.length > 0 && (
-        <div className="mt-8 pt-6 border-t border-gray-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 pt-6 border-t border-gray-200/90 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Resumo + Seletor de itens por página */}
-          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-zinc-400">
             <span>
               Exibindo{' '}
-              <strong className="text-gray-800">
+              <strong className="text-gray-800 dark:text-zinc-100">
                 {startIdx + 1}–{Math.min(startIdx + perPage, filtered.length)}
               </strong>{' '}
-              de <strong className="text-gray-800">{filtered.length}</strong> matérias
+              de <strong className="text-gray-800 dark:text-zinc-100">{filtered.length}</strong> matérias
             </span>
-            <span className="text-gray-300">|</span>
+            <span className="text-gray-300 dark:text-zinc-700">|</span>
             <label className="inline-flex items-center gap-1.5">
               <span>Por página:</span>
               <select
                 value={perPage}
                 onChange={(e) => setPerPage(Number(e.target.value))}
-                className="bg-white border border-gray-200 rounded-lg px-2 py-1 text-xs font-semibold text-gray-800 focus:outline-none focus:border-cut-red cursor-pointer"
+                className="bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-xs font-semibold text-gray-800 dark:text-zinc-100 focus:outline-none focus:border-cut-red cursor-pointer"
               >
                 {[8, 12, 16].map((n) => (
                   <option key={n} value={n}>
@@ -603,7 +602,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               type="button"
               onClick={() => goToPage(safePage - 1)}
               disabled={safePage === 1}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-cut-red hover:text-cut-red disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:border-cut-red hover:text-cut-red disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ChevronLeft size={14} /> Anterior
             </button>
@@ -622,7 +621,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
                   className={`w-8 h-8 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     p === safePage
                       ? 'bg-cut-red text-white shadow-sm'
-                      : 'bg-white border border-gray-200 text-gray-700 hover:border-cut-red hover:text-cut-red'
+                      : 'bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:border-cut-red hover:text-cut-red'
                   }`}
                 >
                   {p}
@@ -634,7 +633,7 @@ export default function NoticiasPage({ onBack, onOpenArticle }) {
               type="button"
               onClick={() => goToPage(safePage + 1)}
               disabled={safePage === totalPages}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-cut-red hover:text-cut-red disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#181A20] border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:border-cut-red hover:text-cut-red disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               Próxima <ChevronRight size={14} />
             </button>

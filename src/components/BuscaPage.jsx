@@ -99,30 +99,30 @@ export default function BuscaPage({
   return (
     <main className="w-full page-gutter py-7">
       {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90">
-        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90 dark:border-zinc-800">
+        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-cut-red font-semibold hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-cut-red dark:text-red-400 font-semibold hover:underline cursor-pointer"
           >
             <ArrowLeft size={14} /> Início
           </button>
           <ChevronRight size={13} className="text-gray-400" />
-          <span className="uppercase tracking-wider font-semibold text-gray-700">Busca no Portal</span>
+          <span className="uppercase tracking-wider font-semibold text-gray-700 dark:text-zinc-300">Busca no Portal</span>
         </nav>
         {term && (
-          <span className="text-xs text-gray-500 font-medium">
+          <span className="text-xs text-gray-500 dark:text-zinc-400 font-medium">
             {totalCount} {totalCount === 1 ? 'resultado encontrado' : 'resultados encontrados'}
           </span>
         )}
       </div>
 
       {/* Caixa de Busca Principal */}
-      <div className="bg-white rounded-3xl border border-gray-200/80 shadow-sm p-6 sm:p-7 mb-7">
+      <div className="bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-sm p-6 sm:p-7 mb-7 transition-colors">
         <div className="flex items-center gap-2 text-cut-red text-xs font-semibold uppercase tracking-wider mb-2">
           <Sparkles size={15} /> Busca Inteligente no Portal CUT
         </div>
-        <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 mb-4">
+        <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 dark:text-white mb-4">
           {initialQuery ? `Resultados para “${initialQuery}”` : 'O que você procura no Portal CUT?'}
         </h1>
 
@@ -133,7 +133,7 @@ export default function BuscaPage({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Busque por escala 6x1, salário mínimo, Lula, SP, CNTE, democracia..."
-            className="w-full bg-gray-50 border border-gray-200 rounded-full pl-11 pr-28 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
+            className="w-full bg-gray-50 dark:bg-[#20232B] border border-gray-200 dark:border-zinc-700 rounded-full pl-11 pr-28 py-3 text-sm text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-cut-red/30 focus:border-cut-red"
           />
           <button
             type="submit"
@@ -151,7 +151,7 @@ export default function BuscaPage({
               key={sug}
               type="button"
               onClick={() => onSearchChange(sug)}
-              className="px-3 py-1 rounded-full bg-gray-100 hover:bg-cut-red hover:text-white text-gray-700 font-medium transition-colors cursor-pointer"
+              className="px-3 py-1 rounded-full bg-gray-100 dark:bg-[#20232B] hover:bg-cut-red hover:text-white text-gray-700 dark:text-zinc-300 font-medium transition-colors cursor-pointer"
             >
               {sug}
             </button>
@@ -160,12 +160,12 @@ export default function BuscaPage({
 
         {/* Síntese real baseada apenas nos itens encontrados */}
         {term && totalCount > 0 && (
-          <div className="mt-5 p-4 rounded-2xl bg-red-50/60 border border-red-100 text-xs sm:text-sm text-gray-700 leading-relaxed">
-            <strong className="text-cut-red font-semibold">Resumo da busca:</strong> Encontramos{' '}
+          <div className="mt-5 p-4 rounded-2xl bg-red-50/60 dark:bg-red-950/30 border border-red-100 dark:border-red-900/50 text-xs sm:text-sm text-gray-700 dark:text-zinc-200 leading-relaxed">
+            <strong className="text-cut-red dark:text-red-400 font-semibold">Resumo da busca:</strong> Encontramos{' '}
             <strong>{totalCount}</strong> {totalCount === 1 ? 'registro' : 'registros'} no portal para{' '}
             <em>“{initialQuery}”</em>
             {results.materias.length > 0 && ` — incluindo ${results.materias.length} matéria(s)`}
-            {results.opiniao.length > 0 && `, ${results.opiniao.length} artigo(s) de opinião`}
+            {results.opiniao.length > 0 && `, ${results.opiniao.length} artigo(s)`}
             {results.videos.length > 0 && `, ${results.videos.length} vídeo(s) curto(s)`}
             {results.estaduais.length > 0 && `, ${results.estaduais.length} estadual(is)`}
             {results.ramos.length > 0 && `, ${results.ramos.length} ramo(s)`}
@@ -180,7 +180,7 @@ export default function BuscaPage({
           {[
             { id: 'todos', label: `Todos (${totalCount})` },
             results.materias.length > 0 && { id: 'materias', label: `Notícias (${results.materias.length})` },
-            results.opiniao.length > 0 && { id: 'opiniao', label: `Opinião (${results.opiniao.length})` },
+            results.opiniao.length > 0 && { id: 'opiniao', label: `Artigos (${results.opiniao.length})` },
             results.videos.length > 0 && { id: 'videos', label: `Vídeos (${results.videos.length})` },
             (results.estaduais.length > 0 || results.ramos.length > 0) && {
               id: 'rede',
@@ -196,7 +196,7 @@ export default function BuscaPage({
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all cursor-pointer ${
                   filter === t.id
                     ? 'bg-cut-red text-white shadow-sm'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:border-cut-red hover:text-cut-red'
+                    : 'bg-white dark:bg-[#181A20] text-gray-600 dark:text-zinc-300 border border-gray-200 dark:border-zinc-700 hover:border-cut-red hover:text-cut-red dark:hover:text-red-400'
                 }`}
               >
                 {t.label}
@@ -207,11 +207,11 @@ export default function BuscaPage({
 
       {/* Sem resultados */}
       {term && totalCount === 0 && (
-        <div className="bg-white rounded-3xl border border-gray-200 p-10 text-center">
-          <p className="text-sm font-medium text-gray-700 mb-2">
+        <div className="bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200 dark:border-zinc-800 p-10 text-center">
+          <p className="text-sm font-medium text-gray-700 dark:text-zinc-200 mb-2">
             Nenhum resultado encontrado para “{initialQuery}”.
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-zinc-400">
             Tente outra palavra-chave ou clique em uma das sugestões acima.
           </p>
         </div>
@@ -219,10 +219,10 @@ export default function BuscaPage({
 
       {/* Resultados agrupados */}
       <div className="space-y-8">
-        {/* NOTÍCIAS */}
+        {/* NOTÍCIAS (16:9 + título fora da foto) */}
         {(filter === 'todos' || filter === 'materias') && results.materias.length > 0 && (
           <section>
-            <h2 className="font-display font-bold text-lg text-gray-900 flex items-center gap-2 mb-4">
+            <h2 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 flex items-center gap-2 mb-4">
               <Newspaper size={18} className="text-cut-red" /> Notícias e Multimídia
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -230,9 +230,9 @@ export default function BuscaPage({
                 <article
                   key={m.slug}
                   onClick={() => onOpenArticle(m)}
-                  className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-200/80 hover:border-cut-red/50 shadow-sm hover:shadow-lg transition-all flex flex-col"
+                  className="group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 hover:border-cut-red/50 shadow-sm hover:shadow-lg transition-all flex flex-col"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden">
+                  <div className="relative aspect-video overflow-hidden bg-gray-100 dark:bg-zinc-900">
                     <div className="img-hover w-full h-full">
                       <img src={m.image} alt={m.title} className="w-full h-full object-cover" />
                     </div>
@@ -240,14 +240,14 @@ export default function BuscaPage({
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-cut-red block mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red dark:text-red-400 block mb-1">
                         {m.category}
                       </span>
-                      <h3 className="font-display font-semibold text-base text-gray-900 group-hover:text-cut-red transition-colors leading-snug">
+                      <h3 className="font-display font-semibold text-base text-gray-900 dark:text-zinc-100 group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors leading-snug">
                         {m.title}
                       </h3>
                     </div>
-                    <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-xs font-medium text-cut-red">
+                    <div className="mt-3 pt-2 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-xs font-medium text-cut-red dark:text-red-400">
                       <span>Ler matéria</span>
                       <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -258,23 +258,23 @@ export default function BuscaPage({
           </section>
         )}
 
-        {/* ARTIGOS & OPINIÃO */}
+        {/* ARTIGOS */}
         {(filter === 'todos' || filter === 'opiniao') && results.opiniao.length > 0 && (
           <section>
-            <h2 className="font-display font-bold text-lg text-gray-900 flex items-center gap-2 mb-4">
-              <PenTool size={18} className="text-cut-red" /> Artigos e Opiniões
+            <h2 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 flex items-center gap-2 mb-4">
+              <PenTool size={18} className="text-cut-red" /> Artigos
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {results.opiniao.map((art) => (
                 <article
                   key={art.id}
                   onClick={() => onOpenArticle(art)}
-                  className="group cursor-pointer bg-white rounded-2xl border border-gray-200/80 hover:border-cut-red/50 p-5 shadow-sm hover:shadow-lg transition-all"
+                  className="group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200/80 dark:border-zinc-800 hover:border-cut-red/50 p-5 shadow-sm hover:shadow-lg transition-all"
                 >
-                  <div className="text-xs font-semibold text-cut-red mb-1">
+                  <div className="text-xs font-semibold text-cut-red dark:text-red-400 mb-1">
                     {art.author} • {art.authorRole}
                   </div>
-                  <h3 className="font-serif font-semibold text-lg text-gray-900 group-hover:text-cut-red transition-colors">
+                  <h3 className="font-serif font-semibold text-lg text-gray-900 dark:text-zinc-100 group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
                     “{art.title}”
                   </h3>
                 </article>
@@ -283,10 +283,10 @@ export default function BuscaPage({
           </section>
         )}
 
-        {/* VÍDEOS CURTOS */}
+        {/* VÍDEOS CURTOS (Shorts 9:16) */}
         {(filter === 'todos' || filter === 'videos') && results.videos.length > 0 && (
           <section>
-            <h2 className="font-display font-bold text-lg text-gray-900 flex items-center gap-2 mb-4">
+            <h2 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 flex items-center gap-2 mb-4">
               <Film size={18} className="text-cut-red" /> Vídeos curtos
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -294,7 +294,7 @@ export default function BuscaPage({
                 <button
                   key={v.id}
                   onClick={() => onOpenVideo(v.idx)}
-                  className="group relative aspect-[9/14] rounded-2xl overflow-hidden text-left shadow-md cursor-pointer"
+                  className="group relative aspect-[9/16] rounded-2xl overflow-hidden text-left shadow-md cursor-pointer"
                 >
                   {v.video ? (
                     <video
@@ -330,7 +330,7 @@ export default function BuscaPage({
         {(filter === 'todos' || filter === 'rede') &&
           (results.estaduais.length > 0 || results.ramos.length > 0) && (
             <section>
-              <h2 className="font-display font-bold text-lg text-gray-900 flex items-center gap-2 mb-4">
+              <h2 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 flex items-center gap-2 mb-4">
                 <MapPin size={18} className="text-cut-red" /> Estaduais e Ramos
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -338,15 +338,15 @@ export default function BuscaPage({
                   <button
                     key={e.uf}
                     onClick={() => onSelectEstado(e.uf)}
-                    className="bg-white rounded-2xl border border-gray-200 hover:border-cut-red p-4 text-left shadow-sm hover:shadow-md transition-all cursor-pointer"
+                    className="bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200 dark:border-zinc-800 hover:border-cut-red p-4 text-left shadow-sm hover:shadow-md transition-all cursor-pointer"
                   >
-                    <div className="text-[10px] font-semibold uppercase text-cut-red mb-1">
+                    <div className="text-[10px] font-semibold uppercase text-cut-red dark:text-red-400 mb-1">
                       CUT Estadual • {e.regiao}
                     </div>
-                    <div className="font-display font-bold text-base text-gray-900">
+                    <div className="font-display font-bold text-base text-gray-900 dark:text-zinc-100">
                       CUT {e.nome} ({e.uf})
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">
+                    <div className="text-xs text-gray-500 dark:text-zinc-400 mt-1">
                       Presidente: {e.presidente} • {e.sindicatos} sindicatos
                     </div>
                   </button>
@@ -355,15 +355,15 @@ export default function BuscaPage({
                   <button
                     key={r.sigla}
                     onClick={() => onSelectRamo(r.sigla)}
-                    className="bg-white rounded-2xl border border-gray-200 hover:border-cut-red p-4 text-left shadow-sm hover:shadow-md transition-all cursor-pointer"
+                    className="bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200 dark:border-zinc-800 hover:border-cut-red p-4 text-left shadow-sm hover:shadow-md transition-all cursor-pointer"
                   >
-                    <div className="text-[10px] font-semibold uppercase text-cut-red mb-1 flex items-center gap-1">
+                    <div className="text-[10px] font-semibold uppercase text-cut-red dark:text-red-400 mb-1 flex items-center gap-1">
                       <Layers size={11} /> Ramo de Atuação
                     </div>
-                    <div className="font-display font-bold text-base text-gray-900">
+                    <div className="font-display font-bold text-base text-gray-900 dark:text-zinc-100">
                       {r.sigla} • {r.setor}
                     </div>
-                    <div className="text-xs text-gray-500 mt-1 line-clamp-1">{r.nome}</div>
+                    <div className="text-xs text-gray-500 dark:text-zinc-400 mt-1 line-clamp-1">{r.nome}</div>
                   </button>
                 ))}
               </div>
@@ -373,17 +373,17 @@ export default function BuscaPage({
         {/* INDICADORES ECONÔMICOS */}
         {(filter === 'todos' || filter === 'indicadores') && results.indicadores.length > 0 && (
           <section>
-            <h2 className="font-display font-bold text-lg text-gray-900 flex items-center gap-2 mb-4">
+            <h2 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 flex items-center gap-2 mb-4">
               <TrendingUp size={18} className="text-cut-red" /> Indicadores Econômicos
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {results.indicadores.map((i) => (
-                <div key={i.label} className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between">
+                <div key={i.label} className="bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200 dark:border-zinc-800 p-4 flex items-center justify-between">
                   <div>
-                    <div className="text-sm font-semibold text-gray-800">{i.label}</div>
-                    <div className="text-xs text-gray-400">{i.var}</div>
+                    <div className="text-sm font-semibold text-gray-800 dark:text-zinc-100">{i.label}</div>
+                    <div className="text-xs text-gray-400 dark:text-zinc-500">{i.var}</div>
                   </div>
-                  <div className="font-display font-bold text-xl text-cut-red">{i.valor}</div>
+                  <div className="font-display font-bold text-xl text-cut-red dark:text-red-400">{i.valor}</div>
                 </div>
               ))}
             </div>

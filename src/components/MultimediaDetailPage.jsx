@@ -47,41 +47,41 @@ export default function MultimediaDetailPage({
   return (
     <main className="w-full page-gutter py-7">
       {/* Breadcrumb exclusivo de Multimídia */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90">
-        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200/90 dark:border-zinc-800">
+        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
           <button
             onClick={onBackHome}
-            className="hover:text-cut-red transition-colors cursor-pointer font-medium"
+            className="hover:text-cut-red dark:hover:text-red-400 transition-colors cursor-pointer font-medium"
           >
             Início
           </button>
           <ChevronRight size={13} className="text-gray-400" />
           <button
             onClick={onBackMultimidia}
-            className="text-cut-red font-semibold hover:underline cursor-pointer"
+            className="text-cut-red dark:text-red-400 font-semibold hover:underline cursor-pointer"
           >
             Multimídia
           </button>
           <ChevronRight size={13} className="text-gray-400" />
-          <span className="uppercase tracking-wider font-semibold text-gray-700">{item.category}</span>
+          <span className="uppercase tracking-wider font-semibold text-gray-700 dark:text-zinc-300">{item.category}</span>
         </nav>
 
         <button
           onClick={onBackMultimidia}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-cut-red transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-zinc-300 hover:text-cut-red dark:hover:text-red-400 transition-colors cursor-pointer"
         >
           <ArrowLeft size={14} /> Ver toda a galeria Multimídia
         </button>
       </div>
 
-      {/* PALCO PRINCIPAL FULL-WIDTH — 100% FOCO NA MÍDIA */}
-      <section className="bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden mb-10">
-        {/* Visualizador da Mídia (Tela Larga sem cortar a fotografia) */}
-        <div className="relative bg-[#141416] flex items-center justify-center min-h-[280px] sm:min-h-[420px] lg:min-h-[540px] max-h-[72vh] overflow-hidden group">
+      {/* PALCO PRINCIPAL FULL-WIDTH — 16:9 */}
+      <section className="bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-sm overflow-hidden mb-10 transition-colors">
+        {/* Visualizador da Mídia em proporção 16:9 */}
+        <div className="relative bg-[#141416] aspect-video w-full max-h-[72vh] overflow-hidden group">
           <img
             src={item.image}
             alt={item.title}
-            className="max-h-[72vh] w-full object-contain select-none"
+            className="w-full h-full object-cover select-none"
           />
 
           {/* Selos no topo esquerdo */}
@@ -134,19 +134,19 @@ export default function MultimediaDetailPage({
         <div className="p-6 sm:p-8 lg:p-9">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="max-w-3xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-gray-500 font-medium">
-                <span className="inline-flex items-center gap-1 text-cut-red font-semibold">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-gray-500 dark:text-zinc-400 font-medium">
+                <span className="inline-flex items-center gap-1 text-cut-red dark:text-red-400 font-semibold">
                   <ImageIcon size={14} /> {item.duration || 'Multimídia CUT'}
                 </span>
                 <span>•</span>
                 <span>{item.photoCredit}</span>
               </div>
 
-              <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2.1rem] text-gray-900 leading-tight">
+              <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2.1rem] text-gray-900 dark:text-white leading-tight">
                 {item.title}
               </h1>
 
-              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+              <p className="text-gray-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
                 {item.text}
               </p>
             </div>
@@ -162,9 +162,9 @@ export default function MultimediaDetailPage({
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-gray-100 dark:bg-[#20232B] hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-800 dark:text-zinc-200 px-4 py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
               >
-                {copied ? <Check size={14} className="text-emerald-600" /> : <Share2 size={14} />}
+                {copied ? <Check size={14} className="text-emerald-500" /> : <Share2 size={14} />}
                 <span>{copied ? 'Link copiado' : 'Compartilhar'}</span>
               </button>
             </div>
@@ -172,16 +172,16 @@ export default function MultimediaDetailPage({
         </div>
       </section>
 
-      {/* MAIS EM MULTIMÍDIA (OUTROS REGISTROS DA GALERIA) */}
+      {/* MAIS EM MULTIMÍDIA (16:9 + TÍTULO FORA DA FOTO) */}
       <section className="mb-10">
         <div className="flex items-center justify-between gap-4 mb-5">
-          <h2 className="font-display font-bold text-xl text-gray-900 flex items-center gap-2.5">
+          <h2 className="font-display font-bold text-xl text-gray-900 dark:text-zinc-100 flex items-center gap-2.5">
             <span className="w-1.5 h-6 bg-cut-red rounded-full" />
             Mais em Multimídia
           </h2>
           <button
             onClick={onBackMultimidia}
-            className="text-xs font-semibold text-cut-red hover:underline inline-flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-cut-red dark:text-red-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
             Ver galeria completa <ChevronRight size={14} />
           </button>
@@ -192,31 +192,32 @@ export default function MultimediaDetailPage({
             <article
               key={m.id}
               onClick={() => onOpenMultimedia(m)}
-              className="group relative h-[280px] sm:h-[320px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl ring-2 ring-transparent hover:ring-cut-red/60 transition-all duration-300 cursor-pointer flex flex-col justify-end"
+              className="group bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:border-cut-red/50 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
             >
-              <div className="img-hover absolute inset-0 w-full h-full">
-                <img src={m.image} alt={m.title} className="w-full h-full object-cover" />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 via-black/20 to-transparent z-[5] pointer-events-none" />
-
-              <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                <span className="bg-white text-gray-900 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full shadow">
-                  {m.category}
-                </span>
-                <span className="bg-black/60 backdrop-blur-sm text-white text-xs font-mono px-2.5 py-0.5 rounded-full">
-                  {m.year}
-                </span>
+              <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-zinc-900">
+                <div className="img-hover w-full h-full">
+                  <img src={m.image} alt={m.title} className="w-full h-full object-cover" />
+                </div>
+                <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-cut-red transition-all duration-500 z-10" />
               </div>
 
-              <div className="p-5 relative z-10 photo-headline-overlay">
-                <h3 className="font-display font-bold text-lg sm:text-xl text-white leading-snug photo-text-shadow">
-                  {m.title}
-                </h3>
-                <div className="mt-2.5 flex items-center gap-2.5">
-                  <span className="photo-accent-bar" />
-                  <span className="photo-read-cta inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white photo-text-shadow">
-                    Abrir mídia <ArrowRight size={12} />
-                  </span>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-cut-red dark:text-red-400">
+                      {m.category}
+                    </span>
+                    <span className="text-xs font-mono text-gray-400 dark:text-zinc-500">
+                      {m.year}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-gray-900 dark:text-zinc-100 group-hover:text-cut-red dark:group-hover:text-red-400 leading-snug transition-colors">
+                    {m.title}
+                  </h3>
+                </div>
+                <div className="mt-4 pt-2.5 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-cut-red dark:text-red-400">
+                  <span>Abrir mídia</span>
+                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             </article>
