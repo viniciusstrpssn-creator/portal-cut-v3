@@ -74,42 +74,40 @@ const SectionTitle = ({ children, action, subtitle }) => (
   </div>
 );
 
-/* Card Editorial de Notícia (somente texto — sem foto): foco em categoria, manchete e linha fina */
-const TextNewsCard = ({ item, onOpen, className = '' }) => (
+/* Card de Notícia em "Mais matérias" — copia o layout horizontal da matéria principal (foto à esquerda + badge/manchete/linha fina à direita) */
+const FeaturedMiniCard = ({ item, onOpen, className = '' }) => (
   <article
     onClick={() => onOpen(item)}
-    className={`group relative cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-lg hover:border-cut-red/50 dark:hover:border-cut-red/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between p-5 ${className}`}
+    className={`group cursor-pointer bg-white dark:bg-[#181A20] rounded-2xl border border-gray-200/80 dark:border-zinc-800 shadow-sm hover:shadow-lg hover:border-cut-red/50 dark:hover:border-cut-red/60 hover:-translate-y-0.5 transition-all duration-300 p-4 h-full ${className}`}
   >
-    {/* Filete vermelho CUT no topo que expande suavemente no hover */}
-    <span className="absolute top-0 left-0 h-[3px] w-10 group-hover:w-full bg-cut-red transition-all duration-500" />
-
-    <div>
-      <div className="flex items-center gap-2 mb-2.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-cut-red shrink-0" />
-        <span className="text-[10.5px] font-bold uppercase tracking-wider text-cut-red dark:text-red-400">
-          {item.category}
-        </span>
+    <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch h-full">
+      {/* Foto 16:9 limpa à esquerda com barra vermelha CUT na base */}
+      <div className="sm:col-span-6 flex">
+        <div className="relative aspect-video sm:h-full w-full rounded-xl overflow-hidden bg-gray-900 shadow-sm">
+          <HoverImg src={item.image} alt={item.title} className="w-full h-full" />
+          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none z-[5]" />
+          <div className="absolute bottom-0 inset-x-0 h-[4px] bg-cut-red z-10" />
+        </div>
       </div>
 
-      <h3 className="font-display font-bold text-[16px] sm:text-[17px] text-gray-900 dark:text-zinc-100 leading-[1.3] tracking-tight group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
-        {item.title}
-      </h3>
+      {/* Coluna Direita: Badge vermelha + Manchete + Linha fina */}
+      <div className="sm:col-span-6 flex flex-col justify-center">
+        <div className="mb-2">
+          <span className="inline-block bg-cut-red text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded">
+            {item.category}
+          </span>
+        </div>
 
-      {item.text && (
-        <p className="mt-2.5 text-[13px] sm:text-[13.5px] text-gray-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
-          {item.text}
-        </p>
-      )}
-    </div>
+        <h3 className="font-display font-extrabold text-[15px] sm:text-[15.5px] 2xl:text-[16.5px] text-gray-900 dark:text-white leading-[1.22] tracking-tight group-hover:text-cut-red dark:group-hover:text-red-400 transition-colors">
+          {item.title}
+        </h3>
 
-    <div className="mt-4 pt-3 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between text-[11.5px]">
-      <span className="text-gray-400 dark:text-zinc-500 font-normal">
-        {item.readTime}
-      </span>
-      <span className="inline-flex items-center gap-1 font-semibold text-cut-red dark:text-red-400">
-        <span>Ler matéria</span>
-        <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-      </span>
+        {item.text && (
+          <p className="mt-2 text-xs sm:text-[12.5px] text-gray-600 dark:text-zinc-300 leading-relaxed line-clamp-3">
+            {item.text}
+          </p>
+        )}
+      </div>
     </div>
   </article>
 );
@@ -592,8 +590,8 @@ export default function App() {
                 type="text"
                 value={iaQuery}
                 onChange={(e) => setIaQuery(e.target.value)}
-                placeholder="Buscar no Portal CUT..."
-                aria-label="Busca no Portal CUT"
+                placeholder="Pergunte à IA da CUT..."
+                aria-label="Pergunte à IA da CUT"
                 className="w-full bg-white text-gray-900 placeholder-gray-500 pl-9 pr-20 py-2.5 rounded-full text-xs font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-white/80"
               />
               <button
@@ -634,8 +632,8 @@ export default function App() {
                 autoFocus
                 value={iaQuery}
                 onChange={(e) => setIaQuery(e.target.value)}
-                placeholder="Buscar no Portal CUT..."
-                aria-label="Busca no Portal CUT"
+                placeholder="Pergunte à IA da CUT..."
+                aria-label="Pergunte à IA da CUT"
                 className="w-full bg-white text-gray-900 placeholder-gray-500 pl-9 pr-20 py-2.5 rounded-full text-xs font-medium shadow focus:outline-none"
               />
               <button
@@ -710,7 +708,7 @@ export default function App() {
                 type="text"
                 value={iaQuery}
                 onChange={(e) => setIaQuery(e.target.value)}
-                placeholder="Buscar notícias, temas, UFs..."
+                placeholder="Pergunte à IA da CUT..."
                 className="w-full bg-white dark:bg-[#1C1F26] border border-gray-200 dark:border-zinc-700 rounded-xl pl-10 pr-16 py-2.5 text-xs font-medium text-gray-800 dark:text-zinc-100 shadow-sm focus:outline-none focus:border-cut-red"
               />
               <button
@@ -985,15 +983,13 @@ export default function App() {
           </section>
 
           {/* CONTEÚDO PRINCIPAL — PORTAL CUT v3.2 */}
-          <main ref={gridRef} className="w-full page-gutter py-7">
+          <main ref={gridRef} className="w-full page-gutter pt-4 pb-7">
             {/* ============ NOTÍCIAS + SIDEBAR ============ */}
             <section id="noticias" className="grid grid-cols-1 xl:grid-cols-12 gap-7 mb-12">
               {/* COLUNA PRINCIPAL (9 colunas) */}
               <div className="xl:col-span-9 space-y-10">
-                {/* 1. DESTAQUE PRINCIPAL ESTILO AGÊNCIA BRASIL (FOTO 16:9 À ESQUERDA + MANCHETE/LINHA FINA/VEJA TAMBÉM À DIREITA) + 4 DESTAQUES ABAIXO */}
+                {/* 1. DESTAQUE PRINCIPAL ESTILO AGÊNCIA BRASIL (SEM TÍTULO ACIMA — MAIS PRÓXIMO DO BANNER SUPERIOR) + 4 DESTAQUES ABAIXO */}
                 <div>
-                  <SectionTitle>Matérias em destaque</SectionTitle>
-
                   <div className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 p-5 sm:p-6 shadow-sm transition-colors">
                     {/* BLOCO PRINCIPAL (MATÉRIA ÚNICA): FOTO 16:9 À ESQUERDA + TEXTO À DIREITA */}
                     {/* Em tela cheia (>= 2xl): "Veja Também" fica ao lado da imagem. Ao reduzir a tela (< 2xl): desce para faixa horizontal sem deixar espaço vazio sob a foto */}
@@ -1137,13 +1133,13 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* 2. MAIS MATÉRIAS (SOMENTE TEXTO — 4 CARDS EM GRADE 2x2) */}
+                {/* 2. MAIS MATÉRIAS (4 CARDS EM 2x2 COM FOTO E LAYOUT DA MATÉRIA PRINCIPAL) */}
                 <div className="bento-item">
                   <SectionTitle>Mais matérias</SectionTitle>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     {maisMateriasItems.map((m) => (
-                      <TextNewsCard key={m.id} item={m} onOpen={openArticle} />
+                      <FeaturedMiniCard key={m.id} item={m} onOpen={openArticle} />
                     ))}
                   </div>
                 </div>
@@ -1278,7 +1274,7 @@ export default function App() {
               <aside
                 ref={asideRef}
                 style={asideStickyTop !== null ? { top: `${asideStickyTop}px` } : undefined}
-                className="xl:col-span-3 space-y-6 xl:mt-[3.1rem] xl:sticky xl:self-start"
+                className="xl:col-span-3 space-y-6 xl:sticky xl:self-start"
               >
                 {/* ÚLTIMAS NOTÍCIAS NA SIDEBAR DIREITA (SEM HORÁRIO/TEMPO DE POSTAGEM) */}
                 <div className="bento-item bg-white dark:bg-[#181A20] rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-sm p-5 transition-colors">
